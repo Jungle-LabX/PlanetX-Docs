@@ -6,6 +6,7 @@ import { DocsToc } from "./DocsToc";
 import { MarkdownContent } from "./MarkdownContent";
 import { SiteHeader } from "./SiteHeader";
 import { DocumentationDownloads } from "./DocumentationDownloads";
+import { currentRelease } from "@/content/release";
 
 export function DocsPage({ doc }: { doc: DocRecord }) {
   const alternate = getAlternateDoc(doc);
@@ -28,7 +29,7 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
       <div className="docs-utility-bar">
         <div>
           <strong>PlanetX Docs</strong>
-          <span className="version-badge">v1.0</span>
+          <span className="version-badge">v{currentRelease.version}</span>
         </div>
         <div>
           <span>{isKorean ? "문서 언어" : "Language"}: {doc.lang.toUpperCase()}</span>

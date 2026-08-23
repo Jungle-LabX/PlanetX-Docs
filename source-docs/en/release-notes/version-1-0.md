@@ -2,6 +2,8 @@
 
 PlanetX 1.0.1 is now available on Fab. This maintenance release improves Browser Monitor recovery, PlanetX Mode transform editing, and presentation control.
 
+- **Released:** August 23, 2026
+
 ## Fixes
 
 - **External Browser Monitor:** a missing browser acknowledgement no longer makes the Monitor endpoint or an external bake appear to have failed. Browser launch is best-effort and the endpoint remains available for recovery.

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DocLanguage } from "@/content/docs";
 import { BrandMark } from "./BrandMark";
+import { currentRelease } from "@/content/release";
 
 const footerCopy = {
   en: {
@@ -16,7 +17,7 @@ const footerCopy = {
     about: "About Us",
     support: "Report an issue",
     disclaimer: "PlanetX was independently developed by LabX while participating in the Epic Project, a developer-support program of the KRAFTON JUNGLE GameTech Lab. All rights, title, and interest in the product are exclusively vested in LabX. KRAFTON was not involved in its development or distribution and assumes no responsibility or liability for consequences arising from its use.",
-    rights: "© 2026 LabX. PlanetX documentation version 1.0.",
+    rights: `© 2026 LabX. PlanetX documentation version ${currentRelease.version}.`,
   },
   ko: {
     tagline: "Unreal Engine을 위한 행성 규모 World 워크플로 도구.",
@@ -28,7 +29,7 @@ const footerCopy = {
     about: "소개",
     support: "문제 신고",
     disclaimer: "PlanetX는 KRAFTON JUNGLE GameTech Lab의 개발자 지원 프로그램인 Epic Project 참여 과정에서 LabX가 독립적으로 개발한 제품입니다. 제품에 관한 모든 권리와 소유권은 LabX에 있으며, KRAFTON은 개발 및 유통에 관여하지 않았고 제품 사용으로 발생하는 결과에 대해 책임을 부담하지 않습니다.",
-    rights: "© 2026 LabX. PlanetX 문서 버전 1.0.",
+    rights: `© 2026 LabX. PlanetX 문서 버전 ${currentRelease.version}.`,
   },
 } as const;
 

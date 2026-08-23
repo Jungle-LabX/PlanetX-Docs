@@ -2,6 +2,8 @@
 
 PlanetX 1.0.1이 이제 Fab에 공개되었습니다. 이번 유지보수 릴리스는 Browser Monitor 복구, PlanetX Mode Transform 편집, presentation 제어를 개선합니다.
 
+- **공개일:** 2026년 8월 23일
+
 ## 수정 사항
 
 - **외부 Browser Monitor:** 브라우저 acknowledgement가 없더라도 Monitor endpoint나 외부 Bake가 실패한 것처럼 처리되지 않습니다. 브라우저 실행은 best-effort이며 endpoint는 복구를 위해 계속 사용할 수 있습니다.

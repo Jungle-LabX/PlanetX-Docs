@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { StandalonePage } from "../components/StandalonePage";
 import { getDoc } from "@/content/docs";
+import { currentRelease } from "@/content/release";
 
 export const metadata: Metadata = {
-  title: "PlanetX 1.0.1",
-  description: "PlanetX 1.0.1 maintenance release, now available on Fab.",
+  title: `PlanetX ${currentRelease.version}`,
+  description: `PlanetX ${currentRelease.version} maintenance release, now available on Fab.`,
   alternates: { canonical: "/release-notes" },
 };
 

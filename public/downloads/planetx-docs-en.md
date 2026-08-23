@@ -1,6 +1,6 @@
 # PlanetX Official Documentation
 
-Version 1.0 · Last reviewed 2026-08-23
+Version 1.0.1 · Last reviewed 2026-08-23
 
 ## Welcome to the PlanetX Documentation!
 
@@ -4748,6 +4748,8 @@ Record the reproduction World, Planet/Binding/Section IDs, asset validation, Pro
 ## PlanetX 1.0.1
 
 PlanetX 1.0.1 is now available on Fab. This maintenance release improves Browser Monitor recovery, PlanetX Mode transform editing, and presentation control.
+
+- **Released:** August 23, 2026
 
 ### Fixes
 

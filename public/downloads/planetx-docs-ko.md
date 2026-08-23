@@ -1,6 +1,6 @@
 # PlanetX 공식 문서
 
-Version 1.0 · Last reviewed 2026-08-23
+Version 1.0.1 · Last reviewed 2026-08-23
 
 ## PlanetX 문서에 오신 것을 환영합니다!
 
@@ -4953,6 +4953,8 @@ Memory는 runtime resource와 budget을, Resources는 수량을, Proxy는 렌더
 ## PlanetX 1.0.1
 
 PlanetX 1.0.1이 이제 Fab에 공개되었습니다. 이번 유지보수 릴리스는 Browser Monitor 복구, PlanetX Mode Transform 편집, presentation 제어를 개선합니다.
+
+- **공개일:** 2026년 8월 23일
 
 ### 수정 사항
 

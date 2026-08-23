@@ -21,7 +21,9 @@ test("server-renders the PlanetX product landing page", async () => {
   assert.match(html, /Reveal the planet/);
   assert.match(html, /Download on FAB/);
   assert.match(html, /Watch Demo/);
-  assert.match(html, /PlanetX 1\.0/);
+  assert.match(html, /PlanetX 1\.0\.1/);
+  assert.match(html, /Current release/);
+  assert.match(html, /Updated(?:<!-- -->|\s)*Aug 23, 2026/);
   assert.equal((html.match(/https:\/\/www\.fab\.com\/listings\/d64ca545-302a-4158-9abd-f806904a4178/g) ?? []).length, 2);
   assert.equal((html.match(/https:\/\/www\.youtube\.com\/watch\?v=N1WJU_jtTic/g) ?? []).length, 2);
   assert.doesNotMatch(html, /df90e367-3ad4-4bd9-aa6f-3f230b0637a6|Fab link pending/);
@@ -102,8 +104,24 @@ test("renders standalone product information outside the documentation hierarchy
   assert.match(htmlPages[2], /Release Notes/);
   assert.match(htmlPages[2], /Fixes/);
   assert.match(htmlPages[2], /Global presentation/);
+  assert.match(htmlPages[2], /August 23, 2026/);
   assert.match(htmlPages[3], /About LabX/);
   assert.equal(htmlPages[3].includes("https://github.com/Jungle-LabX/PlanetX-Source"), true);
+});
+
+test("publishes a version-aware, dismissible release announcement", async () => {
+  const [releaseSource, announcementSource, layoutSource] = await Promise.all([
+    readFile(new URL("../content/release.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/ReleaseAnnouncement.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+  ]);
+  assert.match(releaseSource, /version: "1\.0\.1"/);
+  assert.match(releaseSource, /releasedOn: "2026-08-23"/);
+  assert.match(announcementSource, /planetx-release-dismissed:/);
+  assert.match(announcementSource, /planetx-release-snoozed-until:/);
+  assert.match(announcementSource, /tomorrow\.setHours\(24, 0, 0, 0\)/);
+  assert.match(announcementSource, /오늘 하루 보지 않기/);
+  assert.match(layoutSource, /<ReleaseAnnouncement \/>/);
 });
 
 test("uses the canonical global navigation order", async () => {

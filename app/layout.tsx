@@ -4,6 +4,7 @@ import { SearchDialog } from "./components/SearchDialog";
 import { BackToTop } from "./components/BackToTop";
 import { SiteFooter } from "./components/SiteFooter";
 import { MainContentFocus } from "./components/MainContentFocus";
+import { ReleaseAnnouncement } from "./components/ReleaseAnnouncement";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
 const siteRoot = `${(process.env.NEXT_PUBLIC_SITE_URL ?? `http://localhost:3000${basePath}`).replace(/\/$/, "")}/`;
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <MainContentFocus />
         <SearchDialog />
+        <ReleaseAnnouncement />
         <BackToTop />
       </body>
     </html>

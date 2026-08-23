@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { BrandMark } from "./BrandMark";
 import { SiteHeader } from "./SiteHeader";
+import { currentRelease, formatReleaseDate } from "@/content/release";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -37,18 +38,20 @@ const copy = {
     notes: "Notes",
     engineBaseline: "Unreal Engine 5.8",
     supported: "SUPPORTED",
-    engineNote: "PlanetX 1.0 targets Unreal Engine 5.8 projects on Win64.",
+    engineNote: `PlanetX ${currentRelease.version} targets Unreal Engine 5.8 projects on Win64.`,
     required: "REQUIRED",
     dependencyNote: "GeometryProcessing and PCG are required plugin dependencies.",
     partitionNote: "Use the documented source-discovery and partitioned Bake workflow.",
-    compatibilityNote: "PlanetX 1.0 supports Unreal Engine 5.8 on Win64 and requires GeometryProcessing and PCG.",
+    compatibilityNote: `PlanetX ${currentRelease.version} supports Unreal Engine 5.8 on Win64 and requires GeometryProcessing and PCG.`,
     docsKicker: "Documentation",
     docsTitle: "From your first proxy to runtime integration.",
     docsBody: "Follow the Editor workflow, review supported content, integrate runtime Actors, and resolve common failure states.",
     openDocs: "Open documentation",
     otherLanguageDocs: "한국어 문서",
     acquisitionKicker: "Get PlanetX",
-    acquisitionBody: "Get PlanetX 1.0 on Fab or watch the complete workflow demo.",
+    acquisitionBody: `Get PlanetX ${currentRelease.version} on Fab or watch the complete workflow demo.`,
+    latestRelease: "Current release",
+    releasedOn: "Updated",
     fabCta: "View on Fab",
   },
   ko: {
@@ -72,18 +75,20 @@ const copy = {
     notes: "비고",
     engineBaseline: "Unreal Engine 5.8",
     supported: "지원",
-    engineNote: "PlanetX 1.0은 Unreal Engine 5.8 Win64 프로젝트를 대상으로 합니다.",
+    engineNote: `PlanetX ${currentRelease.version}은 Unreal Engine 5.8 Win64 프로젝트를 대상으로 합니다.`,
     required: "필수",
     dependencyNote: "GeometryProcessing과 PCG가 필수 Plugin 의존성입니다.",
     partitionNote: "문서화된 Source 탐색과 분할 Bake 워크플로를 사용합니다.",
-    compatibilityNote: "PlanetX 1.0은 Unreal Engine 5.8 Win64를 지원하며 GeometryProcessing과 PCG가 필요합니다.",
+    compatibilityNote: `PlanetX ${currentRelease.version}은 Unreal Engine 5.8 Win64를 지원하며 GeometryProcessing과 PCG가 필요합니다.`,
     docsKicker: "문서",
     docsTitle: "첫 Proxy 생성부터 Runtime 통합까지.",
     docsBody: "Editor 워크플로, 지원 콘텐츠, Runtime Actor 통합, 자주 발생하는 오류 해결 방법을 한곳에서 확인하세요.",
     openDocs: "한국어 문서 열기",
     otherLanguageDocs: "English docs",
     acquisitionKicker: "PlanetX 시작하기",
-    acquisitionBody: "Fab에서 PlanetX 1.0을 확인하거나 전체 워크플로 Demo를 시청하세요.",
+    acquisitionBody: `Fab에서 PlanetX ${currentRelease.version}을 확인하거나 전체 워크플로 Demo를 시청하세요.`,
+    latestRelease: "현재 Release",
+    releasedOn: "업데이트",
     fabCta: "Fab에서 보기",
   },
 } as const;
@@ -214,6 +219,12 @@ export function LandingPage() {
           <div className="hero-stars hero-stars--near" aria-hidden="true" />
 
           <div className="hero-copy">
+            <Link className="hero-release" href={currentRelease.href} aria-label={`${text.latestRelease} ${currentRelease.version}`}>
+              <span>{text.latestRelease}</span>
+              <strong>v{currentRelease.version}</strong>
+              <time dateTime={currentRelease.releasedOn}>{text.releasedOn} {formatReleaseDate(language)}</time>
+              <i aria-hidden="true">→</i>
+            </Link>
             <span className="eyebrow">{text.heroEyebrow}</span>
             <h1 id="hero-title">{text.heroTitleA}<br /><em>{text.heroTitleB}</em></h1>
             <p>{text.heroBody}</p>
@@ -335,9 +346,9 @@ export function LandingPage() {
           <div className="section-heading" data-reveal><span className="section-kicker">{text.compatibilityKicker}</span><h2>{text.compatibilityTitle}</h2></div>
           <div className="compatibility-table" role="table" aria-label="PlanetX compatibility" data-reveal>
             <div role="row" className="compatibility-table__head"><span role="columnheader">{text.planetX}</span><span role="columnheader">{text.unreal}</span><span role="columnheader">{text.status}</span><span role="columnheader">{text.notes}</span></div>
-            <div role="row"><strong role="cell">1.0</strong><span role="cell">{text.engineBaseline}</span><span role="cell"><b className="status status--verified">{text.supported}</b></span><span role="cell">{text.engineNote}</span></div>
-            <div role="row"><strong role="cell">1.0</strong><span role="cell">GeometryProcessing + PCG</span><span role="cell"><b className="status status--verified">{text.required}</b></span><span role="cell">{text.dependencyNote}</span></div>
-            <div role="row"><strong role="cell">1.0</strong><span role="cell">World Partition</span><span role="cell"><b className="status status--verified">{text.supported}</b></span><span role="cell">{text.partitionNote}</span></div>
+            <div role="row"><strong role="cell">{currentRelease.version}</strong><span role="cell">{text.engineBaseline}</span><span role="cell"><b className="status status--verified">{text.supported}</b></span><span role="cell">{text.engineNote}</span></div>
+            <div role="row"><strong role="cell">{currentRelease.version}</strong><span role="cell">GeometryProcessing + PCG</span><span role="cell"><b className="status status--verified">{text.required}</b></span><span role="cell">{text.dependencyNote}</span></div>
+            <div role="row"><strong role="cell">{currentRelease.version}</strong><span role="cell">World Partition</span><span role="cell"><b className="status status--verified">{text.supported}</b></span><span role="cell">{text.partitionNote}</span></div>
           </div>
           <p className="compatibility-note">{text.compatibilityNote}</p>
         </section>
@@ -349,7 +360,7 @@ export function LandingPage() {
 
         <section className="acquisition-cta" id="get-planetx" data-reveal>
           <BrandMark className="acquisition-cta__mark" size={92} title="PlanetX orbital mark" />
-          <div><span className="section-kicker">{text.acquisitionKicker}</span><h2>PlanetX 1.0</h2><p>{text.acquisitionBody}</p></div>
+          <div><span className="section-kicker">{text.acquisitionKicker}</span><h2>PlanetX {currentRelease.version}</h2><p>{text.acquisitionBody}</p></div>
           <div className="acquisition-cta__actions">
             <a className="button button--primary" href={FAB_LISTING_URL} target="_blank" rel="noreferrer">{text.fabCta}<span>↗</span></a>
             <a className="button button--ghost" href={DEMO_VIDEO_URL} target="_blank" rel="noreferrer">{text.demoCta}<span>▶</span></a>

@@ -30,7 +30,7 @@ PlanetX provides World Partition-aware options, including validated-HLOD prefere
 
 ## Which Unreal Engine versions are supported?
 
-PlanetX 1.0 targets Unreal Engine 5.8 and Win64, and requires GeometryProcessing and PCG. Review [Compatibility and Limitations](/docs/en/compatibility-limitations) before integrating it into a project.
+PlanetX 1.0.1 targets Unreal Engine 5.8 and Win64, and requires GeometryProcessing and PCG. Review [Compatibility and Limitations](/docs/en/compatibility-limitations) before integrating it into a project.
 
 ## What should I include in a problem report?
 
