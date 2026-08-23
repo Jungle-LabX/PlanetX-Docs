@@ -613,7 +613,7 @@ html[data-theme="light"] .hero-planet { background: radial-gradient(circle at 28
   .site-footer__disclaimer { font-size: 12px; }.mermaid-diagram__canvas { justify-content: start; padding-inline: 18px; }.markdown-body { font-size: 16px; }.docs-sidebar { grid-template-columns: 1fr; }
   .standalone-page main { width: min(calc(100% - 32px), 1040px); padding: 64px 0 96px; }.standalone-hero { padding-bottom: 38px; }.standalone-hero h1 { font-size: 50px; }.standalone-hero p { font-size: 16px; }.about-sections article { grid-template-columns: 38px 1fr; gap: 15px; }.about-sections article p { grid-column: 2; }
   .back-to-top { right: 14px; bottom: 14px; width: 50px; height: 50px; border-radius: 14px; }.back-to-top > small { display: none; }
-  .release-announcement { right: 14px; bottom: 76px; width: calc(100vw - 28px); padding: 18px 42px 17px 18px; }
+  .release-announcement { right: 14px; bottom: 76px; left: 14px; width: auto; padding: 18px 42px 17px 18px; }
 }
 
 @media (max-width: 440px) {
