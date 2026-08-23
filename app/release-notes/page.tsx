@@ -3,8 +3,8 @@ import { StandalonePage } from "../components/StandalonePage";
 import { getDoc } from "@/content/docs";
 
 export const metadata: Metadata = {
-  title: "PlanetX 1.0.1 - Pending",
-  description: "Pending PlanetX 1.0.1 maintenance update. Fab currently distributes PlanetX 1.0 Mercury.",
+  title: "PlanetX 1.0.1",
+  description: "PlanetX 1.0.1 maintenance release, now available on Fab.",
   alternates: { canonical: "/release-notes" },
 };
 

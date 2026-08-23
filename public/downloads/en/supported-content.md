@@ -6,7 +6,7 @@ Before using PlanetX, please review the supported Unreal Engine version and plat
 
 | Item | Supported range |
 | --- | --- |
-| Plugin version | 1.0 |
+| Plugin version | 1.0.1 |
 | Unreal Engine | Unreal Engine 5.8 |
 | Supported platforms | Windows 64-bit (Win64) |
 | Required plugins | GeometryProcessing, PCG |

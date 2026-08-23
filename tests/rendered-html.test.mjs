@@ -75,7 +75,7 @@ test("statically renders legacy aliases with canonical document metadata", async
   assert.match(overviewHtml, /rel="canonical" href="[^"]*\/docs\/en\/introduction"/);
   assert.match(apiHtml, /UPlanetXSubsystem/);
   assert.match(apiHtml, /rel="canonical" href="[^"]*\/docs\/ko\/api-overview"/);
-  assert.match(releaseHtml, /Version 1\.0 Mercury/);
+  assert.match(releaseHtml, /Version 1\.0\.1/);
   assert.match(releaseHtml, /rel="canonical" href="[^"]*\/docs\/en\/version-1-0"/);
 });
 
@@ -98,9 +98,9 @@ test("renders standalone product information outside the documentation hierarchy
   assert.match(htmlPages[1], /Landscape Material compatibility/);
   assert.match(htmlPages[1], /Electric Dreams reproduction/);
   assert.match(htmlPages[1], /PlanetX Mode visibility filtering/);
-  assert.match(htmlPages[1], /Next maintenance update/);
+  assert.match(htmlPages[1], /Published Fab release/);
   assert.match(htmlPages[2], /Release Notes/);
-  assert.match(htmlPages[2], /Planned fixes/);
+  assert.match(htmlPages[2], /Fixes/);
   assert.match(htmlPages[2], /Global presentation/);
   assert.match(htmlPages[3], /About LabX/);
   assert.equal(htmlPages[3].includes("https://github.com/Jungle-LabX/PlanetX-Source"), true);
@@ -136,7 +136,7 @@ test("publishes page and complete-edition documentation downloads", async () => 
   assert.match(englishMarkdown, /^# PlanetX Official Documentation/m);
   assert.match(koreanMarkdown, /^# PlanetX /m);
   assert.equal((englishMarkdown.match(/^## /gm) ?? []).length, 48);
-  assert.match(englishMarkdown, /^## PlanetX 1\.0\.1 - Pending$/m);
+  assert.match(englishMarkdown, /^## PlanetX 1\.0\.1$/m);
   assert.doesNotMatch(englishMarkdown, /^## (Frequently Asked Questions|Known Issues)$/m);
 
   const manifest = JSON.parse(await readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"));

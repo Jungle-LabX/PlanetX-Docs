@@ -1,14 +1,13 @@
 # Known Issues
 
-This page lists active limitations. The pending 1.0.1 update does not resolve the items below unless its published release notes explicitly say otherwise.
+This page lists active limitations that remain in the current Fab release.
 
 ## Current status
 
-- **Published Fab release:** PlanetX 1.0 Mercury
-- **Next maintenance update:** 1.0.1
+- **Published Fab release:** PlanetX 1.0.1
 - **Report issues:** [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)
 
-The pending 1.0.1 update is planned to address Browser Monitor failure reporting, native transform-gizmo fallback, and opt-in Global Presentation. See [Release Notes](/release-notes). These changes are not available in the current Fab build.
+PlanetX 1.0.1 includes Browser Monitor recovery handling, native transform-gizmo fallback, and opt-in Global Presentation. See [Release Notes](/release-notes).
 
 ## Active issues
 

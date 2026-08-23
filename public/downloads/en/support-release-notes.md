@@ -1,8 +1,8 @@
-# PlanetX 1.0.1 - Pending
+# PlanetX 1.0.1
 
-Pending maintenance update. Fab currently distributes PlanetX 1.0 Mercury; the changes below are not available in the Fab build until 1.0.1 is published.
+PlanetX 1.0.1 is now available on Fab. This maintenance release improves Browser Monitor recovery, PlanetX Mode transform editing, and presentation control.
 
-## Planned fixes
+## Fixes
 
 - **External Browser Monitor:** a missing browser acknowledgement no longer makes the Monitor endpoint or an external bake appear to have failed. Browser launch is best-effort and the endpoint remains available for recovery.
 - **PlanetX Mode transform gizmo:** ordinary Actors and multi-selection now fall back to Unreal Engine's native transform gizmo. PlanetX keeps its specialized gizmo for one selected Actor with a Coordinate Component.
@@ -10,6 +10,6 @@ Pending maintenance update. Fab currently distributes PlanetX 1.0 Mercury; the c
 
 ## Compatibility note
 
-- Existing content remains **Domain Only** by default and preserves the 1.0 presentation behavior.
+- Existing content remains **Domain Only** by default and preserves its prior presentation behavior.
 - Use **Global** only for Actors that intentionally need their authored presentation preserved across all three states.
 - Global is not bidirectional Representation Domain conversion. Ground and Orbit remain the coordinate and loading contracts.

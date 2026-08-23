@@ -130,7 +130,7 @@
       "id": "release-notes",
       "titles": { "en": "Release Notes", "ko": "릴리스 정보" },
       "documents": [
-        { "slug": "version-1-0", "titles": { "en": "Version 1.0 Mercury", "ko": "Version 1.0 Mercury" } }
+        { "slug": "version-1-0", "titles": { "en": "Version 1.0.1", "ko": "버전 1.0.1" } }
       ]
     },
     {
