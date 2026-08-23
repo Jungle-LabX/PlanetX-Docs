@@ -39,7 +39,8 @@ const aboutCopy = {
     independentTitle: "Independent development",
     independentBody: "PlanetX was independently developed by LabX while participating in the Epic Project, a developer-support program of the KRAFTON JUNGLE GameTech Lab. All rights, title, and interest in the product are exclusively vested in LabX. KRAFTON was not involved in its development or distribution and assumes no responsibility or liability for consequences arising from its use.",
     docs: "Read the documentation",
-    github: "View the project on GitHub",
+    docsGithub: "View documentation source on GitHub",
+    sourceGithub: "View plugin source on GitHub",
   },
   ko: {
     productTitle: "만들고 있는 것",
@@ -49,7 +50,8 @@ const aboutCopy = {
     independentTitle: "독립 개발 안내",
     independentBody: "PlanetX는 KRAFTON JUNGLE GameTech Lab의 개발자 지원 프로그램인 Epic Project 참여 기간에 LabX가 독립적으로 개발한 제품입니다. 제품에 관한 모든 권리와 소유권은 LabX에 있으며, KRAFTON은 개발 및 유통에 관여하지 않았고 제품 사용으로 발생하는 결과에 책임을 지지 않습니다.",
     docs: "문서 보기",
-    github: "GitHub에서 프로젝트 보기",
+    docsGithub: "GitHub에서 문서 소스 보기",
+    sourceGithub: "GitHub에서 플러그인 소스 보기",
   },
 } as const;
 
@@ -104,7 +106,8 @@ export function StandalonePage({ kind, documents, initialLanguage = "en" }: Stan
             <article className="about-sections__legal"><span>03</span><h2>{about.independentTitle}</h2><p>{about.independentBody}</p></article>
             <nav className="about-actions" aria-label={language === "ko" ? "LabX 관련 링크" : "LabX links"}>
               <Link className="button button--primary" href="/docs#main-content">{about.docs}</Link>
-              <a className="button button--text" href="https://github.com/Jungle-LabX/PlanetX-Docs" target="_blank" rel="noreferrer">{about.github} ↗</a>
+              <a className="button button--text" href="https://github.com/Jungle-LabX/PlanetX-Docs" target="_blank" rel="noreferrer">{about.docsGithub} ↗</a>
+              <a className="button button--text" href="https://github.com/Jungle-LabX/PlanetX-Source" target="_blank" rel="noreferrer">{about.sourceGithub} ↗</a>
             </nav>
           </div>
         ) : document ? (

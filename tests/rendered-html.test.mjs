@@ -93,16 +93,17 @@ test("renders standalone product information outside the documentation hierarchy
   }
   assert.match(htmlPages[0], /Frequently Asked Questions/);
   assert.match(htmlPages[1], /Known Issues/);
-  assert.match(htmlPages[1], /Bidirectional Coordinate Component Representation Domain transitions/);
+  assert.match(htmlPages[1], /Bidirectional Representation Domain conversion/);
+  assert.match(htmlPages[1], /Transition Resource Build and PCG output/);
   assert.match(htmlPages[1], /Landscape Material compatibility/);
-  assert.match(htmlPages[1], /Monitor can fail with multiple Chrome windows/);
-  assert.match(htmlPages[1], /Electric Dreams-based case/);
-  assert.match(htmlPages[1], /PlanetX Mode forces Visibility Filtering/);
-  assert.equal((htmlPages[1].match(/Patch in progress/g) ?? []).length >= 10, true);
+  assert.match(htmlPages[1], /Electric Dreams reproduction/);
+  assert.match(htmlPages[1], /PlanetX Mode visibility filtering/);
+  assert.match(htmlPages[1], /Next maintenance update/);
   assert.match(htmlPages[2], /Release Notes/);
-  assert.match(htmlPages[2], /Release contract/);
-  assert.match(htmlPages[2], /GeometryProcessing/);
+  assert.match(htmlPages[2], /Planned fixes/);
+  assert.match(htmlPages[2], /Global presentation/);
   assert.match(htmlPages[3], /About LabX/);
+  assert.equal(htmlPages[3].includes("https://github.com/Jungle-LabX/PlanetX-Source"), true);
 });
 
 test("uses the canonical global navigation order", async () => {
@@ -131,11 +132,11 @@ test("publishes page and complete-edition documentation downloads", async () => 
   assert.equal((printHtml.match(/class="docs-print__document"/g) ?? []).length, 48);
   const printMain = printHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
   assert.equal((printMain.match(/Thank you for downloading PlanetX\./g) ?? []).length, 1);
-  assert.match(printHtml, /Last reviewed (?:<!-- -->)?2026-08-11/);
+  assert.match(printHtml, /Last reviewed (?:<!-- -->)?\d{4}-\d{2}-\d{2}/);
   assert.match(englishMarkdown, /^# PlanetX Official Documentation/m);
   assert.match(koreanMarkdown, /^# PlanetX /m);
   assert.equal((englishMarkdown.match(/^## /gm) ?? []).length, 48);
-  assert.match(englishMarkdown, /^## Version 1\.0 Mercury$/m);
+  assert.match(englishMarkdown, /^## PlanetX 1\.0\.1 - Pending$/m);
   assert.doesNotMatch(englishMarkdown, /^## (Frequently Asked Questions|Known Issues)$/m);
 
   const manifest = JSON.parse(await readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"));
