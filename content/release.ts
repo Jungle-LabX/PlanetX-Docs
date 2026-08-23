@@ -5,9 +5,13 @@ export const currentRelease = {
 } as const;
 
 export function formatReleaseDate(language: "en" | "ko") {
-  return new Intl.DateTimeFormat(language === "ko" ? "ko-KR" : "en-US", {
+  if (language === "ko") {
+    return currentRelease.releasedOn.replace(/-/g, ".");
+  }
+
+  return new Intl.DateTimeFormat("en-US", {
     year: "numeric",
-    month: language === "ko" ? "numeric" : "short",
+    month: "short",
     day: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${currentRelease.releasedOn}T00:00:00Z`));
