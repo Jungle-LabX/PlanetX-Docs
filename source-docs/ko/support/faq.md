@@ -26,11 +26,11 @@ PlanetX는 제작한 Unreal Engine Level을 곡면 행성 표면 및 Bake된 Pro
 
 ## World Partition을 지원하나요?
 
-PlanetX는 검증된 HLOD 우선 사용과 자동 출력 크기 계산 등 World Partition 대응 옵션을 제공합니다. World Partition, Data Layer, Spatial Loading 정책은 프로젝트별로 검증해야 합니다.
+에디터에서 World Partition 소스를 검색해 분할 베이크할 수 있습니다. 런타임에 World Partition 지표로 진입하는 기능은 지원하지 않습니다. World Partition, Data Layer, Spatial Loading 정책은 프로젝트별로 검증해야 합니다.
 
 ## 어떤 Unreal Engine 버전을 지원하나요?
 
-PlanetX 1.0.1은 Unreal Engine 5.8과 Win64를 대상으로 하며 GeometryProcessing 및 PCG가 필요합니다. 프로젝트에 통합하기 전에 [호환성과 제한사항](/docs/ko/compatibility-limitations)을 확인하세요.
+PlanetX 1.0.2은 Unreal Engine 5.8과 Win64를 대상으로 하며 GeometryProcessing 및 PCG가 필요합니다. 프로젝트에 통합하기 전에 [호환성과 제한사항](/docs/ko/compatibility-limitations)을 확인하세요.
 
 ## 문제 보고에 무엇을 포함해야 하나요?
 

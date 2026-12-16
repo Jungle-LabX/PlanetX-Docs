@@ -17,13 +17,20 @@ test("server-renders the PlanetX product landing page", async () => {
   const response = await render("/");
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.match(html, /Author the ground/);
-  assert.match(html, /Reveal the planet/);
-  assert.match(html, /Download on FAB/);
-  assert.match(html, /Watch Demo/);
-  assert.match(html, /PlanetX 1\.0\.1/);
+  assert.match(html, /Your level,/);
+  assert.match(html, /from orbit/);
+  assert.match(html, /View on Fab/);
+  assert.match(html, /Watch demo/);
+  assert.match(html, /PlanetX (?:<!-- -->)?1\.0\.2/);
   assert.match(html, /Current release/);
-  assert.match(html, /Updated(?:<!-- -->|\s)*Aug 23, 2026/);
+  assert.match(html, /Coming Soon/);
+  assert.match(html, /1\.1\.0/);
+  assert.match(html, /World Partition/);
+  assert.match(html, /Runtime entry into a World Partition ground level is not supported/);
+  assert.match(html, /<canvas[^>]+role="slider"/);
+  assert.match(html, /type="range"/);
+  assert.match(html, /href="[^"]+\/quick-start-same-world#main-content"/);
+  assert.match(html, /Download the Windows demo/);
   assert.equal((html.match(/https:\/\/www\.fab\.com\/listings\/d64ca545-302a-4158-9abd-f806904a4178/g) ?? []).length, 2);
   assert.equal((html.match(/https:\/\/www\.youtube\.com\/watch\?v=N1WJU_jtTic/g) ?? []).length, 2);
   assert.doesNotMatch(html, /df90e367-3ad4-4bd9-aa6f-3f230b0637a6|Fab link pending/);
@@ -77,7 +84,7 @@ test("statically renders legacy aliases with canonical document metadata", async
   assert.match(overviewHtml, /rel="canonical" href="[^"]*\/docs\/en\/introduction"/);
   assert.match(apiHtml, /UPlanetXSubsystem/);
   assert.match(apiHtml, /rel="canonical" href="[^"]*\/docs\/ko\/api-overview"/);
-  assert.match(releaseHtml, /Version 1\.0\.1/);
+  assert.match(releaseHtml, /Version 1\.0\.2/);
   assert.match(releaseHtml, /rel="canonical" href="[^"]*\/docs\/en\/version-1-0"/);
 });
 
@@ -105,23 +112,28 @@ test("renders standalone product information outside the documentation hierarchy
   assert.match(htmlPages[2], /Fixes/);
   assert.match(htmlPages[2], /Global presentation/);
   assert.match(htmlPages[2], /August 23, 2026/);
+  assert.match(htmlPages[2], /1\.0\.1/);
+  assert.match(htmlPages[2], /PlanetX 1\.0\.2/);
   assert.match(htmlPages[3], /About LabX/);
   assert.equal(htmlPages[3].includes("https://github.com/Jungle-LabX/PlanetX-Source"), true);
 });
 
-test("publishes a version-aware, dismissible release announcement", async () => {
-  const [releaseSource, announcementSource, layoutSource] = await Promise.all([
-    readFile(new URL("../content/release.ts", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/ReleaseAnnouncement.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
+test("keeps the upcoming release inline and separate from current documentation", async () => {
+  const [home, release, guide, manifest] = await Promise.all([
+    render("/"), render("/release-notes/"), render("/docs/ko/compatibility-limitations/"),
+    readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"),
   ]);
-  assert.match(releaseSource, /version: "1\.0\.1"/);
-  assert.match(releaseSource, /releasedOn: "2026-08-23"/);
-  assert.match(announcementSource, /planetx-release-dismissed:/);
-  assert.match(announcementSource, /planetx-release-snoozed-until:/);
-  assert.match(announcementSource, /tomorrow\.setHours\(24, 0, 0, 0\)/);
-  assert.match(announcementSource, /오늘 하루 보지 않기/);
-  assert.match(layoutSource, /<ReleaseAnnouncement \/>/);
+  assert.equal(JSON.parse(manifest).productVersion, "1.0.2");
+  for (const response of [home, release]) {
+    const html = await response.text();
+    assert.match(html, /id="upcoming"/);
+    assert.match(html, /Coming Soon/);
+    assert.doesNotMatch(html, /class="release-announcement/);
+  }
+  const html = await guide.text();
+  assert.match(html, /1\.0\.2/);
+  assert.doesNotMatch(html, /id="upcoming"/);
+  assert.match(html, /World Partition/);
 });
 
 test("uses the canonical global navigation order", async () => {
@@ -154,7 +166,7 @@ test("publishes page and complete-edition documentation downloads", async () => 
   assert.match(englishMarkdown, /^# PlanetX Official Documentation/m);
   assert.match(koreanMarkdown, /^# PlanetX /m);
   assert.equal((englishMarkdown.match(/^## /gm) ?? []).length, 48);
-  assert.match(englishMarkdown, /^## PlanetX 1\.0\.1$/m);
+  assert.match(englishMarkdown, /^## PlanetX 1\.0\.2$/m);
   assert.doesNotMatch(englishMarkdown, /^## (Frequently Asked Questions|Known Issues)$/m);
 
   const manifest = JSON.parse(await readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"));

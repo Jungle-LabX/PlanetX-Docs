@@ -25,7 +25,7 @@ export function BackToTop() {
     <button
       type="button"
       className={`back-to-top${visible ? " is-visible" : ""}`}
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}
       aria-label={isKorean ? "페이지 맨 위로 이동" : "Back to top"}
       title={isKorean ? "맨 위로" : "Back to top"}
       tabIndex={visible ? 0 : -1}

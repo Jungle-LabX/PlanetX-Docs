@@ -50,11 +50,12 @@ export function MarkdownContent({ content }: { content: string }) {
     h2: heading(2),
     h3: heading(3),
     h4: heading(4),
-    a({ href = "", children, ...props }) {
+    a({ href = "", children }) {
+      if (href.startsWith("#")) return <a href={href}>{children}</a>;
       if (href.startsWith("/")) {
         return <Link href={href}>{children}</Link>;
       }
-      return <a href={href} target="_blank" rel="noreferrer" {...props}>{children}</a>;
+      return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
     },
     pre({ children }) {
       const child = React.Children.only(children) as ReactElement<{

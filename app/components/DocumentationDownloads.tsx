@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import type { DocLanguage } from "@/content/docs";
 
 type DocumentationDownloadsProps = {
@@ -12,17 +11,7 @@ type DocumentationDownloadsProps = {
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
 
 export function DocumentationDownloads({ language = "en", slug, scope }: DocumentationDownloadsProps) {
-  const [activeLanguage, setActiveLanguage] = useState<DocLanguage>(language);
-
-  useEffect(() => {
-    if (scope !== "collection") return;
-    const stored = window.sessionStorage.getItem("planetx-language");
-    if (stored === "en" || stored === "ko") {
-      const frame = window.requestAnimationFrame(() => setActiveLanguage(stored));
-      return () => window.cancelAnimationFrame(frame);
-    }
-  }, [language, scope]);
-
+  const activeLanguage = language;
   const isKorean = activeLanguage === "ko";
   const markdownHref = scope === "collection"
     ? `${basePath}/downloads/planetx-docs-${activeLanguage}.md`

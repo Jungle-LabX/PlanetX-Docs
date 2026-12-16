@@ -1,6 +1,6 @@
 # PlanetX 공식 문서
 
-Version 1.0.1 · Last reviewed 2026-08-23
+Version 1.0.2 · Last reviewed 2026-08-23
 
 ## PlanetX 문서에 오신 것을 환영합니다!
 
@@ -145,11 +145,12 @@ PlanetX를 사용하기 전에 지원하는 Unreal Engine 버전과 플랫폼, P
 
 | 항목 | 지원 범위 |
 | --- | --- |
-| 플러그인 버전 | 1.0.1 |
+| 플러그인 버전 | 1.0.2 |
 | Unreal Engine | Unreal Engine 5.8 |
 | 지원 플랫폼 | Windows 64-bit (Win64) |
 | 필수 플러그인 | GeometryProcessing, PCG |
 | 콘텐츠 포함 | 지원 |
+| World Partition | 에디터에서 소스 검색과 분할 베이크를 지원합니다. 런타임 지표 진입은 지원하지 않습니다. |
 
 PlanetX의 행성 제작, Proxy Bake, Planet Asset Editor의 **Preview** 탭 등의 제작 도구는 Unreal Editor에서 사용합니다.  
 완성된 게임에서는 필요한 Planet Asset과 Bake된 행성 및 Proxy 데이터를 Runtime에서 사용합니다.
@@ -4950,19 +4951,25 @@ Memory는 runtime resource와 budget을, Resources는 수량을, Proxy는 렌더
 
 문제를 재현한 World, Planet/Binding/Section ID, Asset validation result, Proxy Bake revision과 omission, Travel Result error, 관련 Stat/Dump를 함께 기록하세요. 경로에 민감 정보가 있을 수 있으므로 외부 공유 전 redaction을 확인합니다.
 
-## PlanetX 1.0.1
+## PlanetX 1.0.2
 
-PlanetX 1.0.1이 이제 Fab에 공개되었습니다. 이번 유지보수 릴리스는 Browser Monitor 복구, PlanetX Mode Transform 편집, presentation 제어를 개선합니다.
+현재 Fab 버전은 PlanetX 1.0.2입니다. 이 가이드는 Unreal Engine 5.8의 Windows 64비트 프로젝트를 기준으로 합니다.
 
-- **공개일:** 2026년 8월 23일
+### 1.0.2 설치 확인
 
-### 수정 사항
+Unreal Editor에서 **편집 → 플러그인**을 열어 PlanetX 버전을 확인하세요. **GeometryProcessing**과 **PCG**가 모두 활성화되어 있어야 합니다. 기존 프로젝트를 옮긴 경우 Planet Asset이 참조하는 프록시와 생성 재질도 함께 복사되었는지 확인하세요.
+
+### 1.0.1
+
+**공개일** 2026년 8월 23일
+
+#### 수정 사항
 
 - **외부 Browser Monitor:** 브라우저 acknowledgement가 없더라도 Monitor endpoint나 외부 Bake가 실패한 것처럼 처리되지 않습니다. 브라우저 실행은 best-effort이며 endpoint는 복구를 위해 계속 사용할 수 있습니다.
 - **PlanetX Mode Transform Gizmo:** 일반 Actor와 다중 선택은 Unreal Engine Native Transform Gizmo로 fallback됩니다. PlanetX 전용 Gizmo는 Coordinate Component가 있는 Actor 하나를 선택한 경우에만 사용합니다.
 - **Global Presentation:** `UPlanetXCoordinateComponent`에 **Presentation Scope**가 추가되었습니다. Actor가 Ground, Orbit, Transition에서 계속 보여야 하면 **Global**로 설정하세요. 이는 presentation 전용이며 Representation Domain, coordinate, Proxy Bake 대상 여부, physical-frame 소유권은 바꾸지 않습니다.
 
-### 호환성 참고
+#### 호환성 참고
 
 - 기존 콘텐츠는 기본값 **Domain Only**를 유지하며 기존 presentation 동작을 보존합니다.
 - 세 상태에서 authored presentation을 의도적으로 유지해야 하는 Actor에만 **Global**을 사용하세요.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "productVersion": "1.0.1",
+  "productVersion": "1.0.2",
   "lastReviewed": "2026-08-23",
   "defaultSlug": "quick-start-same-world",
   "aliases": {
@@ -130,7 +130,7 @@
       "id": "release-notes",
       "titles": { "en": "Release Notes", "ko": "릴리스 정보" },
       "documents": [
-        { "slug": "version-1-0", "titles": { "en": "Version 1.0.1", "ko": "버전 1.0.1" } }
+        { "slug": "version-1-0", "titles": { "en": "Version 1.0.2", "ko": "버전 1.0.2" } }
       ]
     },
     {

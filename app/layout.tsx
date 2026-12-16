@@ -4,7 +4,6 @@ import { SearchDialog } from "./components/SearchDialog";
 import { BackToTop } from "./components/BackToTop";
 import { SiteFooter } from "./components/SiteFooter";
 import { MainContentFocus } from "./components/MainContentFocus";
-import { ReleaseAnnouncement } from "./components/ReleaseAnnouncement";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH?.replace(/\/$/, "") ?? "";
 const siteRoot = `${(process.env.NEXT_PUBLIC_SITE_URL ?? `http://localhost:3000${basePath}`).replace(/\/$/, "")}/`;
@@ -26,13 +25,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "PlanetX",
-    title: "PlanetX — Build the ground. Reveal the planet.",
+    title: "PlanetX — Your level, from orbit.",
     description: "Planet-scale world workflow for Unreal Engine.",
-    images: [{ url: socialImageUrl, width: 1734, height: 907, alt: "PlanetX — Build the ground. Reveal the planet." }],
+    images: [{ url: socialImageUrl, width: 1734, height: 907, alt: "PlanetX — Your level, from orbit." }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PlanetX — Build the ground. Reveal the planet.",
+    title: "PlanetX — Your level, from orbit.",
     description: "Planet-scale world workflow for Unreal Engine.",
     images: [socialImageUrl],
   },
@@ -54,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var stored=localStorage.getItem('planetx-theme');var theme=stored==='light'||stored==='dark'?stored:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme='dark';}})();`,
+            __html: `(function(){try{var stored=localStorage.getItem('planetx-theme');var theme=stored==='light'||stored==='dark'?stored:'dark';document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme='dark';}})();`,
           }}
         />
       </head>
@@ -64,7 +63,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SiteFooter />
         <MainContentFocus />
         <SearchDialog />
-        <ReleaseAnnouncement />
         <BackToTop />
       </body>
     </html>

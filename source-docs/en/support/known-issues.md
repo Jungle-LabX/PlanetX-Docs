@@ -4,10 +4,14 @@ This page lists active limitations that remain in the current Fab release.
 
 ## Current status
 
-- **Published Fab release:** PlanetX 1.0.1
+- **Published Fab release:** PlanetX 1.0.2
 - **Report issues:** [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)
 
-PlanetX 1.0.1 includes Browser Monitor recovery handling, native transform-gizmo fallback, and opt-in Global Presentation. See [Release Notes](/release-notes).
+See the [release notes](/release-notes) for earlier changes.
+
+## Missing generated files
+
+If a padding preview or **Apply & Build** fails after a project move, check the first missing package in the Output Log. Verify that the proxies, generated materials and runtime visuals match the revision referenced by the Planet Asset. Keep the project intact. Renaming another revision or deleting the generated folder can break references. If you cannot recover the original files, keep a copy of the project and contact support with the log.
 
 ## Active issues
 
@@ -21,7 +25,7 @@ PCG-generated resources can be absent from a Transition Resource when the genera
 
 ### Section Proxy at lower scalability presets
 
-Section Proxy visibility can depend on scalability, runtime budget, authored cull distance, residency, or generated-resource availability. Validate the project's target presets in PIE and packaged Win64; a general lower-preset fallback is not part of 1.0.1.
+Section Proxy visibility can depend on scalability, runtime budget, authored cull distance, residency, or generated-resource availability. Validate the project's target presets in PIE and packaged Win64 before relying on lower presets.
 
 ### Runtime distance culling with PCG and Landscape content
 
@@ -31,13 +35,13 @@ In the Electric Dreams reproduction, PCG- and Landscape-derived Section Proxies 
 
 PlanetX Mode can still apply its presentation filtering in the editor. The 1.0.1 native-gizmo fallback does not add persisted user-controlled visibility filters. Exit PlanetX Mode when project-owned visibility filtering is required.
 
-### Landscape Material compatibility — excluded from 1.0.1
+### Landscape Material compatibility
 
-Complex or project-specific Landscape Material Graphs can diverge after Proxy Bake. Full arbitrary-graph fidelity is not part of 1.0.1; use and validate a dedicated proxy material where needed.
+Complex or project-specific Landscape Material Graphs can diverge after Proxy Bake. Use and validate a dedicated proxy material where needed.
 
-### Multi-island padding — excluded from 1.0.1
+### Multi-island padding
 
-General padding reconstruction for disconnected islands is not part of 1.0.1. Split the source or provide explicit spacing when independent island padding is required.
+Split the source or provide explicit spacing when independent island padding is required.
 
 ## Before reporting
 

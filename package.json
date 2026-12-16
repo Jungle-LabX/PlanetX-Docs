@@ -11,7 +11,7 @@
     "dev": "node scripts/run-vinext.mjs dev",
     "prebuild": "npm run docs:generate && npm run docs:check",
     "build": "node scripts/run-vinext.mjs build",
-    "build:pages": "npm run docs:generate && npm run docs:check && next build",
+    "build:pages": "npm run docs:generate && npm run docs:check && next build && node scripts/pages-segments.mjs",
     "start": "node scripts/run-vinext.mjs start",
     "docs:generate": "node scripts/compile-docs.mjs",
     "docs:check": "node scripts/check-docs.mjs",

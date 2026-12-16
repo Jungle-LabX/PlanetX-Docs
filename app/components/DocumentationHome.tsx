@@ -3,81 +3,79 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DocLanguage } from "@/content/docs";
-import docsManifest from "@/source-docs/docs-manifest.json";
+import manifest from "@/source-docs/docs-manifest.json";
+import { currentRelease, assetRoot } from "@/content/release";
 import { DocumentationDownloads } from "./DocumentationDownloads";
 import { SiteHeader } from "./SiteHeader";
 
-const homeCopy = {
-  en: {
-    eyebrow: "PlanetX Documentation · Version 1.0",
-    title: <>Build your first proxy.<br />Connect the full journey.</>,
-    intro: "Choose a language to open the official technical documentation. Both editions provide the same reviewed public scope across 48 guides.",
-    paths: [
-      ["New to PlanetX?", "Follow the Same World path from installation through your first playable planet.", "Start Here", "quick-start-same-world"],
-      ["Integrating runtime?", "Understand Planet, Coordinate, Movement, and Travel responsibilities.", "Runtime Integration", "runtime-integration"],
-      ["Solving a failure?", "Start from setup checks, then follow the guide for the visible symptom.", "Troubleshooting", "setup-configuration"],
-    ],
-  },
-  ko: {
-    eyebrow: "PlanetX 공식 문서 · 버전 1.0",
-    title: <>첫 Proxy를 만들고.<br />전체 여정을 연결하세요.</>,
-    intro: "언어를 선택해 공식 기술 문서를 확인하세요. 두 언어판 모두 검토된 공개 범위 48개 문서를 동일하게 제공합니다.",
-    paths: [
-      ["PlanetX를 처음 사용하나요?", "설치부터 첫 플레이 가능한 행성까지 Same World 경로를 따라갑니다.", "여기서 시작", "quick-start-same-world"],
-      ["Runtime을 통합하나요?", "Planet, Coordinate, Movement와 Travel의 책임 범위를 확인합니다.", "Runtime 통합", "runtime-integration"],
-      ["오류를 해결하고 있나요?", "설정 점검부터 시작해 증상에 맞는 안내를 따릅니다.", "문제 해결", "setup-configuration"],
-    ],
-  },
-} as const;
-
-const defaultDocSlug = docsManifest.defaultSlug;
-const coreDocCount = docsManifest.categories.reduce(
-  (total, category) => total + category.documents.length,
-  0,
-);
+const guides = {
+  en: [
+    ["First bake", "Connect a level, bake a proxy and test your first landing in one world.", "quick-start-same-world"],
+    ["Two separate levels", "Carry the player’s position and motion from orbit into a different level.", "quick-start-level-handoff"],
+    ["Runtime integration", "Connect planet actors, coordinates, movement and travel.", "runtime-integration"],
+    ["Troubleshooting", "Find the first failed step and check its inputs before trying again.", "proxy-bake-troubleshooting"],
+  ],
+  ko: [
+    ["첫 베이크", "한 월드에서 레벨을 연결하고 프록시를 베이크한 뒤 착륙을 테스트합니다.", "quick-start-same-world"],
+    ["분리된 레벨 연결", "궤도와 지표가 서로 다른 레벨일 때 위치와 이동 정보를 전달합니다.", "quick-start-level-handoff"],
+    ["런타임 통합", "행성 액터와 좌표, 이동, 레벨 전환 기능을 연결합니다.", "runtime-integration"],
+    ["베이크 문제 해결", "처음 실패한 단계를 찾고 입력 상태를 확인한 뒤 다시 시도합니다.", "proxy-bake-troubleshooting"],
+  ],
+};
+const count = manifest.categories.reduce((sum, section) => sum + section.documents.length, 0);
 
 export function DocumentationHome() {
   const [language, setLanguage] = useState<DocLanguage>("en");
-
   useEffect(() => {
     const stored = window.sessionStorage.getItem("planetx-language");
     if (stored !== "en" && stored !== "ko") return;
-    const frame = window.requestAnimationFrame(() => setLanguage(stored));
-    return () => window.cancelAnimationFrame(frame);
+    const frame = requestAnimationFrame(() => setLanguage(stored));
+    return () => cancelAnimationFrame(frame);
   }, []);
-
-  const text = homeCopy[language];
-  const alternateLanguage = language === "ko" ? "en" : "ko";
+  const ko = language === "ko";
 
   return (
     <div className="docs-home">
-      <SiteHeader
-        tone="light"
-        language={language}
-        alternateHref={`/docs/${alternateLanguage}/${defaultDocSlug}#main-content`}
-      />
+      <SiteHeader language={language} onLanguageChange={setLanguage} />
       <main id="main-content" tabIndex={-1}>
-        <span className="eyebrow">{text.eyebrow}</span>
-        <h1>{text.title}</h1>
-        <p>{text.intro}</p>
-        <DocumentationDownloads language={language} scope="collection" />
-        <div className="docs-home__languages">
-          <Link href={`/docs/en/${defaultDocSlug}#main-content`} onClick={() => window.sessionStorage.setItem("planetx-language", "en")}>
-            <span>EN</span><div><strong>English</strong><small>{coreDocCount} documentation guides · reviewed public edition</small></div><i>→</i>
-          </Link>
-          <Link href={`/docs/ko/${defaultDocSlug}#main-content`} onClick={() => window.sessionStorage.setItem("planetx-language", "ko")}>
-            <span>KO</span><div><strong>한국어</strong><small>기술 문서 {coreDocCount}개 · 영어판과 동일한 공개 범위</small></div><i>→</i>
-          </Link>
-        </div>
-        <div className="docs-home__paths">
-          {text.paths.map(([title, description, label, slug], index) => (
-            <article key={slug}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h2>{title}</h2>
-              <p>{description}</p>
-              <Link href={`/docs/${language}/${slug}#main-content`}>{label} →</Link>
-            </article>
-          ))}
+        <header className="docs-cover" style={{ backgroundImage: `url("${assetRoot}/images/docs/overview-introduction-0.png")` }}>
+          <div>
+            <p className="kicker">PlanetX {currentRelease.version}</p>
+            <h1>{ko ? "기술 문서" : "Documentation"}</h1>
+            <p>{ko ? `설치부터 첫 착륙까지, ${count}개 가이드를 한국어와 영어로 제공합니다.` : `${count} documentation guides in English and Korean, from installation to your first landing.`}</p>
+            <button type="button" className="docs-search" onClick={() => window.dispatchEvent(new CustomEvent("planetx:open-search"))}>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              {ko ? "문서와 용어 검색" : "Search guides and terms"}
+            </button>
+          </div>
+        </header>
+        <div className="editorial">
+          <section className="section-grid docs-start">
+            <div>
+              <h2>{ko ? "어디서 시작할까요?" : "Where to start"}</h2>
+              <div className="row-links">{(["en","ko"] as const).map(lang => (
+                <Link className="arrow" key={lang} lang={lang} href={`/docs/${lang}/${manifest.defaultSlug}#main-content`}>
+                  {lang === "ko" ? "한국어 문서" : "English guides"}
+                </Link>
+              ))}</div>
+              <DocumentationDownloads language={language} scope="collection" />
+            </div>
+            <nav className="guide-links" aria-label={ko ? "추천 가이드" : "Suggested guides"}>
+              {guides[language].map(([title, body, slug]) =>
+                <Link key={slug} className="arrow" href={`/docs/${language}/${slug}#main-content`}>
+                  <span><strong>{title}</strong><small>{body}</small></span>
+                </Link>)}
+            </nav>
+          </section>
+          <section className="guide-directory">
+            <h2>{ko ? "문서 찾아보기" : "Browse all guides"}</h2>
+            {manifest.categories.map(category =>
+              <details key={category.id}>
+                <summary>{category.titles[language]}</summary>
+                <ul>{category.documents.map(doc =>
+                  <li key={doc.slug}><Link href={`/docs/${language}/${doc.slug}#main-content`}>{doc.titles[language]}</Link></li>)}</ul>
+              </details>)}
+          </section>
         </div>
       </main>
     </div>

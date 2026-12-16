@@ -1,373 +1,229 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { BrandMark } from "./BrandMark";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import type { DocLanguage } from "@/content/docs";
+import { assetRoot, currentRelease, links, upcomingRelease } from "@/content/release";
 import { SiteHeader } from "./SiteHeader";
-import { currentRelease, formatReleaseDate } from "@/content/release";
+import { ReleaseAnnouncement } from "./ReleaseAnnouncement";
+import { FlightMesh } from "./FlightMesh";
+import { ImageLightbox } from "./ImageLightbox";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-type Language = "en" | "ko";
-
-const FAB_LISTING_URL = "https://www.fab.com/listings/d64ca545-302a-4158-9abd-f806904a4178";
-const DEMO_VIDEO_URL = "https://www.youtube.com/watch?v=N1WJU_jtTic";
-
-const copy = {
-  en: {
-    heroEyebrow: "Planet-scale world workflow for Unreal Engine",
-    heroTitleA: "Author the ground.",
-    heroTitleB: "Reveal the planet.",
-    heroBody: "PlanetX projects an authored flat Level onto a spherical planet proxy, then connects the Ground, Transition, and Orbit representations used by your game.",
-    primaryCta: "Start building",
-    secondaryCta: "Download on FAB",
-    demoCta: "Watch Demo",
-    statePrompt: "Select a state",
-    proxyKicker: "Proxy Bake",
-    proxyTitle: "Project flat terrain onto a spherical world.",
-    proxyBody: "Proxy Bake classifies the selected source, shows Source Review and Output Plan, then generates a curved Orbit proxy. Anything that needs a manual decision remains visible before Bake.",
-    proxyLink: "Explore the editor workflow",
-    compatibilityKicker: "Compatibility",
-    compatibilityTitle: "Verified facts stay separate from pending claims.",
-    planetX: "PlanetX",
-    unreal: "Unreal Engine",
-    status: "Status",
-    notes: "Notes",
-    engineBaseline: "Unreal Engine 5.8",
-    supported: "SUPPORTED",
-    engineNote: `PlanetX ${currentRelease.version} targets Unreal Engine 5.8 projects on Win64.`,
-    required: "REQUIRED",
-    dependencyNote: "GeometryProcessing and PCG are required plugin dependencies.",
-    partitionNote: "Use the documented source-discovery and partitioned Bake workflow.",
-    compatibilityNote: `PlanetX ${currentRelease.version} supports Unreal Engine 5.8 on Win64 and requires GeometryProcessing and PCG.`,
-    docsKicker: "Documentation",
-    docsTitle: "From your first proxy to runtime integration.",
-    docsBody: "Follow the Editor workflow, review supported content, integrate runtime Actors, and resolve common failure states.",
-    openDocs: "Open documentation",
-    otherLanguageDocs: "한국어 문서",
-    acquisitionKicker: "Get PlanetX",
-    acquisitionBody: `Get PlanetX ${currentRelease.version} on Fab or watch the complete workflow demo.`,
-    latestRelease: "Current release",
-    releasedOn: "Updated",
-    fabCta: "View on Fab",
-  },
+const intro = {
   ko: {
-    heroEyebrow: "Unreal Engine용 행성 규모 World 워크플로",
-    heroTitleA: "평면 Level을 만들고.",
-    heroTitleB: "행성으로 펼치세요.",
-    heroBody: "PlanetX는 제작한 평면 Level을 구면 행성 Proxy로 투영하고, 게임에서 사용하는 Ground, Transition, Orbit 표현을 하나의 흐름으로 연결합니다.",
-    primaryCta: "시작하기",
-    secondaryCta: "FAB에서 다운로드",
-    demoCta: "Demo 영상 보기",
-    statePrompt: "상태 선택",
-    proxyKicker: "Proxy Bake",
-    proxyTitle: "평면 지형을 구면 행성에 투영합니다.",
-    proxyBody: "Proxy Bake는 선택한 Source를 분류하고 Source Review와 Output Plan을 보여준 뒤 곡면 Orbit Proxy를 생성합니다. 직접 판단해야 할 항목은 Bake 전에 그대로 표시됩니다.",
-    proxyLink: "Editor 워크플로 보기",
-    compatibilityKicker: "호환성",
-    compatibilityTitle: "검증된 사실과 확인 중인 항목을 구분합니다.",
-    planetX: "PlanetX",
-    unreal: "Unreal Engine",
-    status: "상태",
-    notes: "비고",
-    engineBaseline: "Unreal Engine 5.8",
-    supported: "지원",
-    engineNote: `PlanetX ${currentRelease.version}은 Unreal Engine 5.8 Win64 프로젝트를 대상으로 합니다.`,
-    required: "필수",
-    dependencyNote: "GeometryProcessing과 PCG가 필수 Plugin 의존성입니다.",
-    partitionNote: "문서화된 Source 탐색과 분할 Bake 워크플로를 사용합니다.",
-    compatibilityNote: `PlanetX ${currentRelease.version}은 Unreal Engine 5.8 Win64를 지원하며 GeometryProcessing과 PCG가 필요합니다.`,
-    docsKicker: "문서",
-    docsTitle: "첫 Proxy 생성부터 Runtime 통합까지.",
-    docsBody: "Editor 워크플로, 지원 콘텐츠, Runtime Actor 통합, 자주 발생하는 오류 해결 방법을 한곳에서 확인하세요.",
-    openDocs: "한국어 문서 열기",
-    otherLanguageDocs: "English docs",
-    acquisitionKicker: "PlanetX 시작하기",
-    acquisitionBody: `Fab에서 PlanetX ${currentRelease.version}을 확인하거나 전체 워크플로 Demo를 시청하세요.`,
-    latestRelease: "현재 Release",
-    releasedOn: "업데이트",
-    fabCta: "Fab에서 보기",
+    eyebrow: "Unreal Engine용 PlanetX",
+    title: ["하나의 레벨로", "궤도에서 지표까지"],
+    body: ["기존 레벨을 베이크해 우주에서 보이는 행성을 만드세요.", "착륙하면 원래 레벨의 지형과 게임플레이가 이어집니다."],
+    start: "첫 베이크 가이드", fab: "Fab에서 보기", watch: "데모 영상",
+    views: ["궤도", "접근", "지표"],
+    captions: [
+      "멀리서는 베이크한 프록시가 행성의 윤곽을 보여 줍니다.",
+      "행성에 다가가면 구면 위의 산맥이 착륙할 지형으로 이어집니다.",
+      "착륙하면 직접 제작한 레벨에서 플레이합니다.",
+    ],
+    scenes: ["우주에서 본 푸른 행성의 수평선", "행성의 곡면을 따라 펼쳐진 설산", "지표 높이에서 바라본 산봉우리와 계곡"],
+    bakeTitle: "레벨을 행성에 담는 과정",
+    bakeLink: "Proxy Bake 가이드",
+    steps: [
+      ["소스 검토", "Scan Sources로 레벨을 읽고 Source Review에서 수동 검토가 필요한 항목을 확인하세요. Output Plan에서 출력 구역을 검토한 뒤 베이크합니다."],
+      ["행성 미리 보기", "Planet Asset의 Preview에서 지표 재질과 프록시의 위치를 확인하세요. Apply & Build로 런타임에 사용할 비주얼을 생성하고 저장합니다."],
+      ["왕복 테스트", "에디터에서 플레이를 시작해 행성에 접근하고 지표로 내려가세요. 다시 궤도로 올라갈 때도 같은 구역이 이어지는지 확인합니다."],
+    ],
+    stepAlt: ["검색한 소스와 수동 검토 결과가 표시된 Proxy Bake 창", "행성 재질을 설정하고 Apply & Build를 실행하는 Preview 탭", "Unreal Editor에서 플레이 중인 행성"],
+    docsTitle: "프로젝트에 맞는 시작점",
+    docsLinks: ["전체 문서", "English docs", "설치", "런타임 통합", "베이크 문제 해결"],
+    paths: [
+      ["한 월드 안에서 이동", "궤도와 지표를 하나의 월드에 두고 표현을 전환합니다. 처음 왕복을 만들어 볼 때 권장합니다.", "Same World 시작하기"],
+      ["두 레벨을 연결", "궤도와 지표 레벨을 따로 관리할 때 위치와 방향, 이동 정보를 프로젝트의 레벨 로딩 코드로 넘깁니다.", "Level Handoff 시작하기"],
+    ],
+    current: "현재 버전", compatibility: "설치 전 확인할 사항",
+    requirements: ["대상 환경", "필수 플러그인", "World Partition"],
+    partition: "에디터에서 소스를 검색하고 구역을 나눠 베이크할 수 있습니다. 런타임에 World Partition 지표로 진입하는 기능은 지원하지 않습니다.",
+    limits: "지원 범위와 제한 사항", notes: "릴리스 노트",
+    included: "기본 행성 메시, 재질, 텍스처는 플러그인과 함께 제공됩니다. 데모 영상에 등장하는 추가 환경, 탈것, 캐릭터와 효과는 별도입니다.",
+    demo: "Windows 데모 다운로드",
   },
-} as const;
-
-const planetaryStates = {
-  en: [
-    { name: "Orbit", code: "STATE 01", title: "Frame the entire planet", body: "The generated proxy provides a coherent long-distance representation for navigation and presentation." },
-    { name: "Transition", code: "STATE 02", title: "Resolve the surface handoff", body: "The Transition lifecycle connects Section state, runtime context, actor pose, and travel state." },
-    { name: "Ground", code: "STATE 03", title: "Restore authored detail", body: "The Ground Level resumes responsibility for local interaction, visual detail, and gameplay." },
-  ],
-  ko: [
-    { name: "Orbit", code: "상태 01", title: "행성 전체를 한눈에 표시합니다", body: "생성된 Proxy가 탐색과 연출에 필요한 일관된 원거리 표현을 제공합니다." },
-    { name: "Transition", code: "상태 02", title: "Surface 전환을 조율합니다", body: "Transition 수명 주기가 Section 상태, Runtime Context, Actor Pose, Travel 상태를 연결합니다." },
-    { name: "Ground", code: "상태 03", title: "제작한 디테일을 복원합니다", body: "Ground Level이 로컬 상호작용, 시각 디테일, 게임플레이를 다시 담당합니다." },
-  ],
-} as const;
-
-const projectionCopy = {
   en: {
-    source: "01 · Authored source",
-    sourceDetail: "Flat terrain grid",
-    projection: "02 · Surface projection",
-    projectionDetail: "Radius + section frame",
-    output: "03 · Orbit representation",
-    outputDetail: "Curved proxy surface",
-    caption: "Proxy Bake projects reviewed Ground geometry onto the planet radius while preserving its Section structure.",
+    eyebrow: "PlanetX for Unreal Engine",
+    title: ["Your level,", "from orbit."],
+    body: ["Bake your existing level into a planet you can see from space.", "Land in the world you built, with its terrain and gameplay intact."],
+    start: "First bake guide", fab: "View on Fab", watch: "Watch demo",
+    views: ["Orbit", "Transition", "Ground"],
+    captions: [
+      "A baked proxy gives your planet its silhouette from space.",
+      "As you approach, the mountain range leads you to the landing site.",
+      "On the ground, play in the original level you built.",
+    ],
+    scenes: ["The blue horizon of a planet seen from space", "Snowy mountains following the curve of the planet", "Mountains and valleys seen near the surface"],
+    bakeTitle: "From a level to a planet",
+    bakeLink: "Proxy Bake guide",
+    steps: [
+      ["Review the sources", "Run Scan Sources. Check any items flagged for manual review in Source Review, then inspect the partitions in Output Plan before baking."],
+      ["Preview the planet", "Check the surface material and the placement of your proxy in Planet Asset Preview. Run Apply & Build and save the visuals for runtime."],
+      ["Fly down and back", "Play in the editor. Approach the planet, land and return to orbit. Check that the same section lines up in both directions."],
+    ],
+    stepAlt: ["Proxy Bake showing the sources found and manual review results", "Planet Asset Preview with the surface material and Apply & Build", "Playing the completed planet in Unreal Editor"],
+    docsTitle: "Choose how your levels connect",
+    docsLinks: ["All guides", "한국어 문서", "Installation", "Runtime integration", "Bake troubleshooting"],
+    paths: [
+      ["Travel within one world", "Keep the planet and ground in one world and switch between representations. Start here for your first round trip.", "Start with Same World"],
+      ["Connect two levels", "Keep orbit and ground in separate levels. Pass position, orientation and movement to your project’s level loader.", "Start with Level Handoff"],
+    ],
+    current: "Current release", compatibility: "Before you install",
+    requirements: ["Platform", "Required plugins", "World Partition"],
+    partition: "Scan sources and bake partitions in the editor. Runtime entry into a World Partition ground level is not supported.",
+    limits: "Compatibility and limitations", notes: "Release notes",
+    included: "The plugin includes a planet mesh, materials and textures. Extra environments, vehicles, characters and effects shown in the demo are not included.",
+    demo: "Download the Windows demo",
   },
-  ko: {
-    source: "01 · Ground Source",
-    sourceDetail: "평면 지형 Grid",
-    projection: "02 · Surface Projection",
-    projectionDetail: "행성 반지름 + Section Frame",
-    output: "03 · Orbit 표현",
-    outputDetail: "곡면 Proxy Surface",
-    caption: "Proxy Bake는 검토가 끝난 Ground Geometry를 Section 구조와 함께 행성 반지름 위로 투영합니다.",
-  },
-} as const;
+};
+
+const pictures = ["overview-introduction-0", "overview-key-features-0", "overview-key-features-3"];
+const editor = ["qs-07-scan-success", "qs-10-preview-settings", "qs-15-pie-result"];
+const imagePath = (name: string) => `${assetRoot}/images/docs/${name}.png`;
+const firstGuide = "quick-start-same-world";
 
 export function LandingPage() {
-  const root = useRef<HTMLDivElement>(null);
-  const [language, setLanguage] = useState<Language>("en");
-  const [activeState, setActiveState] = useState(0);
-  const text = copy[language];
-  const state = planetaryStates[language][activeState];
-  const projection = projectionCopy[language];
+  const [language, setLanguage] = useState<DocLanguage>("en");
+  const [position, setPosition] = useState({ travel: 0, dragging: false });
+  const stage = Math.round(position.travel / 50);
+  const setStage = (index: number) => setPosition({ travel: index * 50, dragging: false });
+  const [step, setStep] = useState(0);
+  const [mode, setMode] = useState(0);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const tabs = useRef<HTMLDivElement>(null);
+  const text = intro[language];
+  const ko = language === "ko";
+  const other = ko ? "en" : "ko";
+  const guide = (slug: string) => `/docs/${language}/${slug}#main-content`;
 
   useEffect(() => {
-    const storedLanguage = window.sessionStorage.getItem("planetx-language");
-    let frame = 0;
-    if (storedLanguage === "ko" || storedLanguage === "en") {
-      frame = window.requestAnimationFrame(() => setLanguage(storedLanguage));
-    }
-    return () => window.cancelAnimationFrame(frame);
+    const stored = window.sessionStorage.getItem("planetx-language");
+    if (stored !== "ko" && stored !== "en") return;
+    const frame = requestAnimationFrame(() => setLanguage(stored));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
-  useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
-
-  useGSAP(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-
-    gsap.from(".hero-copy > *", {
-      y: 28,
-      opacity: 0,
-      duration: 0.82,
-      stagger: 0.08,
-      ease: "power3.out",
-    });
-    gsap.from(".hero-camera-rig", { scale: 0.82, opacity: 0, rotate: -8, duration: 1.2, ease: "power3.out" });
-    gsap.to(".hero-camera-rig", {
-      yPercent: 7,
-      rotate: 4,
-      ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 },
-    });
-    const projectionTimeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: ".projection-demo",
-        start: "top 78%",
-        end: "bottom 42%",
-        scrub: 1,
-      },
-    });
-    projectionTimeline
-      .fromTo(".projection-source__terrain", { rotateX: 54, y: 34, scale: 1.03 }, { rotateX: 67, y: 0, scale: 0.9, ease: "none" }, 0)
-      .fromTo(".projection-ray", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 0.72, stagger: 0.045, ease: "none" }, 0.08)
-      .fromTo(".projection-sphere", { scale: 0.72, rotate: -18, opacity: 0.28 }, { scale: 1, rotate: 8, opacity: 1, ease: "none" }, 0)
-      .fromTo(".projection-sphere__surface", { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", ease: "none" }, 0.12)
-      .fromTo(".projection-progress__bar", { scaleX: 0 }, { scaleX: 1, ease: "none" }, 0);
-    gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-      gsap.from(element, {
-        y: 38,
-        opacity: 0,
-        duration: 0.78,
-        ease: "power2.out",
-        scrollTrigger: { trigger: element, start: "top 86%", once: true },
-      });
-    });
-  }, { scope: root, dependencies: [language], revertOnUpdate: true });
-
-  const stateAngle = useMemo(() => `${activeState * 120 - 18}deg`, [activeState]);
-
-  const changeLanguage = (nextLanguage: Language) => {
-    window.sessionStorage.setItem("planetx-language", nextLanguage);
-    setLanguage(nextLanguage);
-    setActiveState(0);
-  };
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (!root.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
-    root.current.style.setProperty("--pointer-x", x.toFixed(3));
-    root.current.style.setProperty("--pointer-y", y.toFixed(3));
-  };
-
   return (
-    <div ref={root} id="site-top" className="landing" tabIndex={-1} onPointerMove={handlePointerMove}>
-      <SiteHeader tone="dark" language={language} onLanguageChange={changeLanguage} />
-
-      <main id="main-content">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-aurora" aria-hidden="true" />
-          <div className="hero-stars hero-stars--far" aria-hidden="true" />
-          <div className="hero-stars hero-stars--near" aria-hidden="true" />
-
+    <div className="landing" id="site-top" tabIndex={-1}>
+      <SiteHeader language={language} onLanguageChange={setLanguage} />
+      <main id="main-content" tabIndex={-1}>
+        <section className="hero" aria-labelledby="intro-title">
           <div className="hero-copy">
-            <Link className="hero-release" href={currentRelease.href} aria-label={`${text.latestRelease} ${currentRelease.version}`}>
-              <span>{text.latestRelease}</span>
-              <strong>v{currentRelease.version}</strong>
-              <time dateTime={currentRelease.releasedOn}>{text.releasedOn} {formatReleaseDate(language)}</time>
-              <i aria-hidden="true">→</i>
-            </Link>
-            <span className="eyebrow">{text.heroEyebrow}</span>
-            <h1 id="hero-title">{text.heroTitleA}<br /><em>{text.heroTitleB}</em></h1>
-            <p>{text.heroBody}</p>
-            <div className="hero-actions">
-              <Link className="button button--primary" href={`/docs/${language}/quick-start-same-world#main-content`}>{text.primaryCta}<span>↗</span></Link>
-              <a className="button button--ghost" href={FAB_LISTING_URL} target="_blank" rel="noreferrer">{text.secondaryCta}<span>↗</span></a>
-              <a className="button button--ghost" href={DEMO_VIDEO_URL} target="_blank" rel="noreferrer">{text.demoCta}<span>▶</span></a>
+            <p className="kicker">{text.eyebrow}</p>
+            <h1 id="intro-title">{text.title.map(line => <span key={line}>{line}</span>)}</h1>
+            <p className="lead">{text.body.map(line => <span key={line}>{line} </span>)}</p>
+            <div className="hero-links">
+              <Link className="button button--primary" href={guide(firstGuide)}>{text.start}</Link>
+              <a className="outbound" href={links.fab} target="_blank" rel="noreferrer">{text.fab}</a>
+              <a className="watch" title={text.watch} href={links.video} target="_blank" rel="noreferrer" aria-label={`${text.watch} · YouTube`}>
+                <svg viewBox="0 0 22 22" width="20" height="20" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="9.75" stroke="currentColor" strokeWidth="1.3"/><path d="m9 7 6 4-6 4z" fill="currentColor"/>
+                </svg><span>{text.watch}</span>
+              </a>
             </div>
           </div>
-
-          <div className="hero-visual" data-camera-state={activeState} aria-label={`${state.name}: ${state.title}`}>
-            <div className="hero-camera-rig">
-              <div className="hero-orbital-shell" style={{ "--state-angle": stateAngle } as React.CSSProperties}>
-              <div className="orbit-plane orbit-plane--wide"><i /><i /><i /></div>
-              <div className="orbit-plane orbit-plane--tilted"><i /></div>
-              <div className="hero-planet">
-                <span className="planet-atmosphere" />
-                <span className="planet-grid" />
-                <span className="planet-continent planet-continent--one" />
-                <span className="planet-continent planet-continent--two" />
-                <span className="planet-light" />
-                <span className="planet-scan" />
+          <div className="field" onPointerDown={e => {
+            if (!e.isPrimary || e.button !== 0) return;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            swipe.current = { x: e.clientX, y: e.clientY };
+          }} onPointerUp={e => {
+            if (!swipe.current || !e.isPrimary) return;
+            const dx = e.clientX - swipe.current.x;
+            if (Math.abs(dx) > Math.max(32, Math.abs(e.clientY - swipe.current.y))) {
+              setStage((stage + (dx < 0 ? 1 : 2)) % 3);
+            }
+            swipe.current = null;
+          }} onPointerCancel={() => { swipe.current = null; }}>
+            {pictures.map((name,index) => (
+              <div key={name} className={`shot scene-${index}${stage === index ? " selected" : ""}`} aria-hidden={stage !== index}>
+                <Image src={imagePath(name)} alt={text.scenes[index]} fill draggable={false}
+                  loading={index === 0 ? "eager" : "lazy"} fetchPriority={index === 0 ? "high" : "low"} />
               </div>
-              <div className="hero-transition-land" aria-hidden="true">
-                <svg className="hero-transition-land__mesh" viewBox="0 0 420 230" role="presentation">
-                  <defs>
-                    <linearGradient id="transition-surface" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stopColor="var(--accent)" stopOpacity=".3" />
-                      <stop offset="1" stopColor="#071929" stopOpacity=".82" />
-                    </linearGradient>
-                  </defs>
-                  <path className="hero-transition-land__surface" d="M56 42 Q210 -4 364 42 Q388 108 376 184 Q210 118 44 184 Q32 108 56 42Z" />
-                  <g className="hero-transition-land__grid">
-                    <path d="M49 76 Q210 20 371 76" />
-                    <path d="M44 112 Q210 48 376 112" />
-                    <path d="M42 148 Q210 79 378 148" />
-                    <path d="M104 29 Q75 108 88 197" />
-                    <path d="M157 11 Q143 105 151 151" />
-                    <path d="M210 2 L210 118" />
-                    <path d="M263 11 Q277 105 269 151" />
-                    <path d="M316 29 Q345 108 332 197" />
-                  </g>
-                  <path className="hero-transition-land__ridge" d="M55 165 L93 126 L127 145 L174 78 L213 126 L253 96 L298 149 L347 116 L377 181 Q210 119 44 184Z" />
-                </svg>
-                <i className="hero-transition-land__beacon" />
-              </div>
-              <div className="orbital-node orbital-node--active"><span>{activeState + 1}</span></div>
-              </div>
-            </div>
-            <div className="hero-ground-plane" aria-hidden="true">
-              <div className="hero-ground-plane__grid" />
-              <span className="hero-ground-plane__ridge hero-ground-plane__ridge--one" />
-              <span className="hero-ground-plane__ridge hero-ground-plane__ridge--two" />
-              <i className="hero-ground-plane__beacon" />
-            </div>
-            <div className="hero-telemetry hero-telemetry--top"><small>STATE</small><strong>{state.name.toUpperCase()}</strong></div>
-            <div className="hero-state-dock" aria-label={text.statePrompt}>
-              {planetaryStates[language].map((item, index) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  className={index === activeState ? "is-active" : undefined}
-                  onClick={() => setActiveState(index)}
-                  aria-pressed={index === activeState}
-                >
-                  <span>0{index + 1}</span>{item.name}
-                </button>
+            ))}
+          </div>
+          <div className="hero-controls">
+            <div role="tablist" ref={tabs} aria-label={ko ? "행성 시점" : "Planet views"}>
+              {text.views.map((view, i) => (
+                <button key={i} type="button" role="tab" id={`scene-${i}`} aria-controls="view-description"
+                  aria-selected={stage === i} tabIndex={stage === i ? 0 : -1}
+                  onClick={() => setStage(i)} onKeyDown={e => {
+                    const index = ({ ArrowLeft:(i+2)%3, ArrowRight:(i+1)%3, Home:0, End:2 } as Record<string,number>)[e.key];
+                    if (index === undefined) return;
+                    e.preventDefault(); setStage(index);
+                    tabs.current?.querySelectorAll("button")[index].focus();
+                  }}>{view}</button>
               ))}
             </div>
-            <div className="hero-state-summary" aria-live="polite">
-              <small>{state.code}</small>
-              <strong>{state.title}</strong>
-              <p>{state.body}</p>
-            </div>
+            <p id="view-description" role="tabpanel" aria-labelledby={`scene-${stage}`} aria-live="polite">{text.captions[stage]}</p>
           </div>
         </section>
-
-        <section className="proxy-section">
-          <div className="proxy-copy" data-reveal>
-            <span className="section-kicker">{text.proxyKicker}</span>
-            <h2>{text.proxyTitle}</h2>
-            <p>{text.proxyBody}</p>
-            <Link className="text-link" href={`/docs/${language}/proxy-bake-editor#main-content`}>{text.proxyLink}<span>↗</span></Link>
+        <div className="editorial">
+          <div className="version-row">
+            <Link href={currentRelease.href}>{text.current} <strong>PlanetX {currentRelease.version}</strong></Link>
+            <a href="#upcoming">PlanetX {upcomingRelease} <span lang="en">Coming Soon</span><span aria-hidden="true">↓</span></a>
           </div>
-          <div className="projection-demo" data-reveal>
-            <div className="projection-demo__stage" aria-label={projection.caption}>
-              <div className="projection-source">
-                <div className="projection-source__terrain">
-                  <span className="projection-source__contour projection-source__contour--one" />
-                  <span className="projection-source__contour projection-source__contour--two" />
-                  <span className="projection-source__contour projection-source__contour--three" />
-                </div>
+          <FlightMesh language={language} {...position} onChange={setPosition} />
+          <section className="workflow section-grid" aria-labelledby="workflow-title">
+            <div>
+              <p className="kicker">Proxy Bake</p>
+              <h2 id="workflow-title">{text.bakeTitle}</h2>
+              <div className="steps">
+                {text.steps.map(([label, detail], i) => (
+                  <div key={i}>
+                    <h3><button type="button" aria-pressed={i===step} aria-controls="workflow-photo" onClick={() => setStep(i)}>
+                      {label}<span aria-hidden="true">{i===step ? "−" : "+"}</span>
+                    </button></h3>
+                    {i===step && <p>{detail}</p>}
+                  </div>
+                ))}
               </div>
-              <div className="projection-rays" aria-hidden="true">
-                <i className="projection-ray" /><i className="projection-ray" /><i className="projection-ray" />
-                <i className="projection-ray" /><i className="projection-ray" /><i className="projection-ray" />
-                <i className="projection-ray" />
-              </div>
-              <div className="projection-sphere">
-                <div className="projection-sphere__surface">
-                  <span className="projection-sphere__land projection-sphere__land--one" />
-                  <span className="projection-sphere__land projection-sphere__land--two" />
-                </div>
-                <span className="projection-sphere__atmosphere" />
-              </div>
-              <span className="projection-demo__radius">R = 6,371 KM</span>
+              <Link className="arrow" href={guide("proxy-bake-editor")}>{text.bakeLink}</Link>
             </div>
-            <div className="projection-progress" aria-hidden="true"><i className="projection-progress__bar" /></div>
-            <div className="projection-legend">
-              <span><small>{projection.source}</small><strong>{projection.sourceDetail}</strong></span>
-              <span><small>{projection.projection}</small><strong>{projection.projectionDetail}</strong></span>
-              <span><small>{projection.output}</small><strong>{projection.outputDetail}</strong></span>
+            <figure id="workflow-photo">
+              <ImageLightbox key={step} src={imagePath(editor[step])} alt={text.stepAlt[step]} />
+            </figure>
+          </section>
+          <section className="integration section-grid" aria-labelledby="start-title">
+            <div>
+              <p className="kicker">{ko ? "문서" : "Documentation"}</p>
+              <h2 id="start-title">{text.docsTitle}</h2>
+              <div className="switches">
+                {["Same World", "Level Handoff"].map((path,i) =>
+                  <button type="button" key={path} aria-pressed={i===mode} onClick={() => setMode(i)}>{path}</button>)}
+              </div>
+              <div className="mode-guide" aria-live="polite">
+                <h3>{text.paths[mode][0]}</h3><p>{text.paths[mode][1]}</p>
+                <Link className="arrow" href={guide(mode ? "quick-start-level-handoff" : firstGuide)}>{text.paths[mode][2]}</Link>
+              </div>
             </div>
-            <p className="projection-demo__caption">{projection.caption}</p>
-          </div>
-        </section>
-
-        <section className="compatibility-section" id="compatibility">
-          <div className="section-heading" data-reveal><span className="section-kicker">{text.compatibilityKicker}</span><h2>{text.compatibilityTitle}</h2></div>
-          <div className="compatibility-table" role="table" aria-label="PlanetX compatibility" data-reveal>
-            <div role="row" className="compatibility-table__head"><span role="columnheader">{text.planetX}</span><span role="columnheader">{text.unreal}</span><span role="columnheader">{text.status}</span><span role="columnheader">{text.notes}</span></div>
-            <div role="row"><strong role="cell">{currentRelease.version}</strong><span role="cell">{text.engineBaseline}</span><span role="cell"><b className="status status--verified">{text.supported}</b></span><span role="cell">{text.engineNote}</span></div>
-            <div role="row"><strong role="cell">{currentRelease.version}</strong><span role="cell">GeometryProcessing + PCG</span><span role="cell"><b className="status status--verified">{text.required}</b></span><span role="cell">{text.dependencyNote}</span></div>
-            <div role="row"><strong role="cell">{currentRelease.version}</strong><span role="cell">World Partition</span><span role="cell"><b className="status status--verified">{text.supported}</b></span><span role="cell">{text.partitionNote}</span></div>
-          </div>
-          <p className="compatibility-note">{text.compatibilityNote}</p>
-        </section>
-
-        <section className="docs-cta" data-reveal>
-          <div><span className="section-kicker">{text.docsKicker}</span><h2>{text.docsTitle}</h2></div>
-          <div><p>{text.docsBody}</p><div className="docs-cta__actions"><Link className="button button--light" href={`/docs/${language}/quick-start-same-world#main-content`}>{text.openDocs}</Link><Link className="button button--outline-light" href={`/docs/${language === "en" ? "ko" : "en"}/quick-start-same-world#main-content`}>{text.otherLanguageDocs}</Link></div></div>
-        </section>
-
-        <section className="acquisition-cta" id="get-planetx" data-reveal>
-          <BrandMark className="acquisition-cta__mark" size={92} title="PlanetX orbital mark" />
-          <div><span className="section-kicker">{text.acquisitionKicker}</span><h2>PlanetX {currentRelease.version}</h2><p>{text.acquisitionBody}</p></div>
-          <div className="acquisition-cta__actions">
-            <a className="button button--primary" href={FAB_LISTING_URL} target="_blank" rel="noreferrer">{text.fabCta}<span>↗</span></a>
-            <a className="button button--ghost" href={DEMO_VIDEO_URL} target="_blank" rel="noreferrer">{text.demoCta}<span>▶</span></a>
-          </div>
-        </section>
+            <nav aria-label={text.docsLinks[0]} className="guide-links">
+              {["installation", "runtime-integration", "proxy-bake-troubleshooting"].map((slug,i) =>
+                <Link className="arrow" key={slug} href={guide(slug)}>{text.docsLinks[i+2]}</Link>)}
+              <Link className="arrow" href="/docs#main-content">{text.docsLinks[0]}</Link>
+              <Link className="arrow" lang={other} href={`/docs/${other}/${firstGuide}#main-content`}>{text.docsLinks[1]}</Link>
+            </nav>
+          </section>
+          <section className="requirements section-grid" aria-labelledby="requirements-title">
+            <div>
+              <p className="kicker">PlanetX {currentRelease.version}</p>
+              <h2 id="requirements-title">{text.compatibility}</h2>
+              <p>{text.included}</p>
+              <a className="outbound" href={links.demo} target="_blank" rel="noreferrer">{text.demo}</a>
+            </div>
+            <div>
+              <dl className="lined-list">
+                {[`${currentRelease.engine} · ${currentRelease.platform}`, "GeometryProcessing, PCG", text.partition].map((desc,i) =>
+                  <div key={i}><dt>{text.requirements[i]}</dt><dd>{desc}</dd></div>)}
+              </dl>
+              <div className="row-links"><Link className="arrow" href={guide("compatibility-limitations")}>{text.limits}</Link>
+                <Link className="arrow" href={currentRelease.href}>{text.notes}</Link></div>
+            </div>
+          </section>
+          <ReleaseAnnouncement language={language} />
+        </div>
       </main>
-
     </div>
   );
 }

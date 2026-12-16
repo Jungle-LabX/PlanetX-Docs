@@ -18,7 +18,6 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
   return (
     <div className="docs-site">
       <SiteHeader
-        tone="light"
         language={doc.lang}
         persistLanguage
         alternateHref={alternate
@@ -26,37 +25,23 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
           : `/docs/${doc.lang === "en" ? "ko" : "en"}/${defaultDocSlug}#main-content`}
       />
 
-      <div className="docs-utility-bar">
-        <div>
-          <strong>PlanetX Docs</strong>
-          <span className="version-badge">v{currentRelease.version}</span>
-        </div>
-        <div>
-          <span>{isKorean ? "문서 언어" : "Language"}: {doc.lang.toUpperCase()}</span>
-          <span>{isKorean ? "최종 감사" : "Last audited"}: {doc.lastReviewed}</span>
-        </div>
-      </div>
-
       <div className="docs-layout">
         <DocsSidebar lang={doc.lang} activeSlug={doc.slug} />
 
         <main className="docs-main" id="main-content" tabIndex={-1}>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link href="/">PlanetX</Link><span>/</span>
-            <Link href="/docs#main-content">Docs</Link><span>/</span>
-            <span aria-current="page">{title}</span>
+            <Link href="/docs#main-content">{isKorean ? "문서" : "Docs"}</Link><span>/</span>
+            <span aria-current="page">{category}</span>
           </nav>
 
           <header className="doc-header">
             <div className="doc-header__eyebrow">
-              <span>{category}</span>
-              <span className={`review-state review-state--${doc.verificationStatus}`}>
-                {doc.verificationStatus === "verified"
-                  ? (isKorean ? "원문 검증 완료" : "Source verified")
-                  : (isKorean ? "제품 검증 필요" : "Product review required")}
-              </span>
+              <Link href={currentRelease.href}>PlanetX {currentRelease.version}</Link>
+              {doc.verificationStatus !== "verified" && <span>{isKorean ? "제품 검토 필요" : "Product review required"}</span>}
             </div>
-            <h1>{title}</h1>
+            <h1>{title.split(/(Same World|Level Handoff|Proxy Bake|World Partition)/g).map((part,i) =>
+              i % 2 ? <span key={i} className="term">{part}</span> : part)}</h1>
             <DocumentationDownloads language={doc.lang} slug={doc.slug} scope="page" />
             {doc.translation.status === "language-only" ? (
               <aside className="translation-note">
@@ -70,8 +55,8 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
 
           <footer className="doc-footer">
             <div className="doc-provenance">
-              <span>{isKorean ? "원본" : "Source"}: <code>{doc.sourceFile}</code></span>
-              <span>{isKorean ? "검토일" : "Reviewed"}: {doc.lastReviewed}</span>
+              <span>{isKorean ? "원본" : "Source"} <code>{doc.sourceFile}</code></span>
+              <span>{isKorean ? "원문 검토일" : "Source reviewed"} {doc.lastReviewed}</span>
             </div>
             <nav className="doc-pagination" aria-label="Document pagination">
               {adjacent.previous ? (
@@ -90,7 +75,7 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
           </footer>
         </main>
 
-        <DocsToc headings={doc.headings} />
+        <DocsToc headings={doc.headings} korean={isKorean} />
       </div>
     </div>
   );

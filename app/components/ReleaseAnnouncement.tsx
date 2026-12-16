@@ -1,93 +1,33 @@
-"use client";
-
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { upcomingRelease } from "@/content/release";
 import type { DocLanguage } from "@/content/docs";
-import { currentRelease, formatReleaseDate } from "@/content/release";
 
-const sessionDismissKey = `planetx-release-dismissed:${currentRelease.version}`;
-const snoozeKey = `planetx-release-snoozed-until:${currentRelease.version}`;
+const preview = {
+  ko: [
+    ["베이크와 복구", "저장에 실패하면 이전 결과를 보호하고, 원인을 확인한 뒤 같은 세션에서 다시 시도할 수 있도록 개선하고 있습니다."],
+    ["지형과 식생", "분할 경계에서 일부 인스턴스가 빠지거나 지형 색이 회색으로 저장되는 문제를 다루고 있습니다."],
+    ["첫 하강", "지표와 그래픽 파이프라인의 준비 상태를 확인해 첫 하강에서 지형이 갑자기 바뀌는 현상을 줄이고 있습니다."],
+  ],
+  en: [
+    ["Bake recovery", "We’re improving how PlanetX protects the previous bake after a failed save so you can diagnose the issue and retry in the same session."],
+    ["Terrain and foliage", "We’re addressing missing instances along partition edges and baked landscapes that lose their original color."],
+    ["First descent", "We’re checking surface and rendering readiness before the handoff to reduce visible changes as you approach the ground."],
+  ],
+};
 
-const copy = {
-  en: {
-    eyebrow: "New release",
-    title: `PlanetX ${currentRelease.version} is available`,
-    body: "Monitor recovery, native transform editing, and Global Presentation are now included.",
-    released: "Released",
-    details: "See what changed",
-    snooze: "Hide for today",
-    close: "Close release notice",
-  },
-  ko: {
-    eyebrow: "새 Release",
-    title: `PlanetX ${currentRelease.version} 공개`,
-    body: "Monitor 복구, Native Transform 편집, Global Presentation 개선 사항이 반영되었습니다.",
-    released: "공개일",
-    details: "변경 사항 보기",
-    snooze: "오늘 하루 보지 않기",
-    close: "Release 알림 닫기",
-  },
-} as const;
-
-function getPageLanguage(): DocLanguage {
-  const stored = window.sessionStorage.getItem("planetx-language");
-  if (stored === "en" || stored === "ko") return stored;
-  return document.documentElement.lang === "ko" ? "ko" : "en";
-}
-
-export function ReleaseAnnouncement() {
-  const [language, setLanguage] = useState<DocLanguage>("en");
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const updateLanguage = () => setLanguage(getPageLanguage());
-    updateLanguage();
-
-    const snoozedUntil = Number(window.localStorage.getItem(snoozeKey) ?? 0);
-    const dismissedForSession = window.sessionStorage.getItem(sessionDismissKey) === "true";
-    const showTimer = window.setTimeout(() => {
-      if (!dismissedForSession && (!Number.isFinite(snoozedUntil) || snoozedUntil <= Date.now())) {
-        setVisible(true);
-      }
-    }, 700);
-
-    const languageObserver = new MutationObserver(updateLanguage);
-    languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    return () => {
-      window.clearTimeout(showTimer);
-      languageObserver.disconnect();
-    };
-  }, []);
-
-  const dismissForSession = () => {
-    window.sessionStorage.setItem(sessionDismissKey, "true");
-    setVisible(false);
-  };
-
-  const snoozeForToday = () => {
-    const tomorrow = new Date();
-    tomorrow.setHours(24, 0, 0, 0);
-    window.localStorage.setItem(snoozeKey, String(tomorrow.getTime()));
-    setVisible(false);
-  };
-
-  if (!visible) return null;
-
-  const text = copy[language];
-
+export function ReleaseAnnouncement({ language }: { language: DocLanguage }) {
+  const ko = language === "ko";
   return (
-    <aside className="release-announcement" aria-label={text.title} aria-live="polite">
-      <button className="release-announcement__close" type="button" onClick={dismissForSession} aria-label={text.close}>×</button>
-      <div className="release-announcement__meta">
-        <span>{text.eyebrow}</span>
-        <time dateTime={currentRelease.releasedOn}>{text.released} {formatReleaseDate(language)}</time>
+    <section id="upcoming" className="upcoming" aria-labelledby="upcoming-title">
+      <div>
+        <p className="kicker" lang="en">Coming Soon</p>
+        <h2 id="upcoming-title">PlanetX {upcomingRelease}</h2>
+        <p>{ko ? "다음 업데이트에서 준비 중인 변경 사항입니다." : "A look at what’s in development for the next update."}</p>
       </div>
-      <strong>{text.title}</strong>
-      <p>{text.body}</p>
-      <div className="release-announcement__actions">
-        <Link href={currentRelease.href} onClick={dismissForSession}>{text.details}<span aria-hidden="true">→</span></Link>
-        <button type="button" onClick={snoozeForToday}>{text.snooze}</button>
-      </div>
-    </aside>
+      <dl className="lined-list">
+        {preview[language].map(([title, description]) => (
+          <div key={title}><dt>{title}</dt><dd>{description}</dd></div>
+        ))}
+      </dl>
+    </section>
   );
 }

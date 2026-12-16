@@ -79,6 +79,15 @@ export function SearchDialog() {
         show();
       }
       if (event.key === "Escape") closeDialog();
+      if (event.key !== "Tab" || !inputRef.current) return;
+      const elements = inputRef.current.closest(".search-dialog")?.querySelectorAll<HTMLElement>("button,a[href],input");
+      if (!elements?.length) return;
+      const first = elements[0], last = elements[elements.length-1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault(); last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault(); first.focus();
+      }
     };
     window.addEventListener("planetx:open-search", show);
     window.addEventListener("keydown", onKey);
@@ -148,7 +157,7 @@ export function SearchDialog() {
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="search-dialog__input-row">
-          <span aria-hidden="true">⌕</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
           <label className="sr-only" htmlFor="docs-search">{labels.input}</label>
           <input
             id="docs-search"
@@ -161,7 +170,7 @@ export function SearchDialog() {
           <button type="button" onClick={closeDialog} aria-label="Close search">Esc</button>
         </div>
         <h2 id="search-dialog-title" className="sr-only">{labels.dialog}</h2>
-        <div className="search-results" role="listbox" aria-label={labels.results}>
+        <div className="search-results" role="navigation" aria-label={labels.results}>
           {results.length ? results.map((result) => (
             <Link
               key={result.id}

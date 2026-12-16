@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { DocLanguage, DocRecord } from "@/content/docs";
 import { getCanonicalDocDescription, getCanonicalDocTitle } from "@/content/navigation";
 import { MarkdownContent } from "./MarkdownContent";
+import { ReleaseAnnouncement } from "./ReleaseAnnouncement";
 import { SiteHeader } from "./SiteHeader";
 
 type StandaloneKind = "known-issues" | "faq" | "release-notes" | "about";
@@ -35,7 +36,7 @@ const aboutCopy = {
     productTitle: "What we are building",
     productBody: "PlanetX connects a familiar flat Level-authoring workflow to a curved planetary representation. The plugin keeps Ground detail where it belongs and provides the data needed to hand off through Transition into Orbit.",
     approachTitle: "How we work",
-    approachBody: "We favor explicit states, reviewable Editor steps, and honest compatibility claims. Product behavior and documentation are developed together so Unreal Engine users can see what PlanetX owns—and what remains game-owned.",
+    approachBody: "Artists work in Unreal Editor and check each bake before integrating it. Game teams keep control of their level loading, player movement and network logic.",
     independentTitle: "Independent development",
     independentBody: "PlanetX was independently developed by LabX while participating in the Epic Project, a developer-support program of the KRAFTON JUNGLE GameTech Lab. All rights, title, and interest in the product are exclusively vested in LabX. KRAFTON was not involved in its development or distribution and assumes no responsibility or liability for consequences arising from its use.",
     docs: "Read the documentation",
@@ -46,7 +47,7 @@ const aboutCopy = {
     productTitle: "만들고 있는 것",
     productBody: "PlanetX는 익숙한 평면 Level 제작 워크플로를 곡면 행성 표현과 연결합니다. Ground의 디테일은 그대로 유지하고, Transition을 거쳐 Orbit으로 전환하는 데 필요한 데이터를 제공합니다.",
     approachTitle: "개발 원칙",
-    approachBody: "명시적인 상태, 검토 가능한 Editor 단계, 검증된 호환성 정보에 집중합니다. PlanetX가 담당하는 영역과 게임이 담당해야 하는 영역을 UE 사용자가 분명히 파악할 수 있도록 제품과 문서를 함께 개발합니다.",
+    approachBody: "아티스트는 언리얼 에디터에서 베이크 결과를 확인할 수 있습니다. 레벨 로딩, 플레이어 이동과 네트워크 구성은 프로젝트 팀이 직접 관리합니다.",
     independentTitle: "독립 개발 안내",
     independentBody: "PlanetX는 KRAFTON JUNGLE GameTech Lab의 개발자 지원 프로그램인 Epic Project 참여 기간에 LabX가 독립적으로 개발한 제품입니다. 제품에 관한 모든 권리와 소유권은 LabX에 있으며, KRAFTON은 개발 및 유통에 관여하지 않았고 제품 사용으로 발생하는 결과에 책임을 지지 않습니다.",
     docs: "문서 보기",
@@ -91,19 +92,20 @@ export function StandalonePage({ kind, documents, initialLanguage = "en" }: Stan
 
   return (
     <div className={`standalone-page standalone-page--${kind}`}>
-      <SiteHeader tone="light" language={language} onLanguageChange={changeLanguage} />
+      <SiteHeader language={language} onLanguageChange={changeLanguage} />
       <main id="main-content" tabIndex={-1}>
         <header className="standalone-hero">
-          <span className="eyebrow">{copy.eyebrow}</span>
+          <span className="kicker">{kind === "release-notes" ? copy.title : copy.eyebrow}</span>
           <h1>{title}</h1>
           <p>{intro}</p>
         </header>
 
+        {kind === "release-notes" && <ReleaseAnnouncement language={language} />}
         {kind === "about" ? (
           <div className="about-sections">
-            <article><span>01</span><h2>{about.productTitle}</h2><p>{about.productBody}</p></article>
-            <article><span>02</span><h2>{about.approachTitle}</h2><p>{about.approachBody}</p></article>
-            <article className="about-sections__legal"><span>03</span><h2>{about.independentTitle}</h2><p>{about.independentBody}</p></article>
+            <article><h2>{about.productTitle}</h2><p>{about.productBody}</p></article>
+            <article><h2>{about.approachTitle}</h2><p>{about.approachBody}</p></article>
+            <article className="about-sections__legal"><h2>{about.independentTitle}</h2><p>{about.independentBody}</p></article>
             <nav className="about-actions" aria-label={language === "ko" ? "LabX 관련 링크" : "LabX links"}>
               <Link className="button button--primary" href="/docs#main-content">{about.docs}</Link>
               <a className="button button--text" href="https://github.com/Jungle-LabX/PlanetX-Docs" target="_blank" rel="noreferrer">{about.docsGithub} ↗</a>

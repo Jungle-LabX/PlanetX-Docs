@@ -6,11 +6,12 @@ Before using PlanetX, please review the supported Unreal Engine version and plat
 
 | Item | Supported range |
 | --- | --- |
-| Plugin version | 1.0.1 |
+| Plugin version | 1.0.2 |
 | Unreal Engine | Unreal Engine 5.8 |
 | Supported platforms | Windows 64-bit (Win64) |
 | Required plugins | GeometryProcessing, PCG |
 | Content included | Supported |
+| World Partition | Source discovery and partitioned baking in the editor. Runtime entry into a World Partition ground level is unsupported. |
 
 Planet authoring, Proxy Bake, the Planet Asset Editor **Preview** tab, and other authoring tools are used in Unreal Editor.
 The packaged game uses the required Planet Assets together with the baked planet and Proxy data at runtime.

@@ -1,29 +1,20 @@
 "use client";
 
-type Theme = "light" | "dark";
-
-export function ThemeToggle() {
-  const toggleTheme = () => {
-    const currentTheme: Theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-    const nextTheme: Theme = currentTheme === "dark" ? "light" : "dark";
-    document.documentElement.dataset.theme = nextTheme;
-    document.documentElement.style.colorScheme = nextTheme;
-    window.localStorage.setItem("planetx-theme", nextTheme);
-  };
-
+export function ThemeToggle({ korean }: { korean: boolean }) {
+  function toggleTheme() {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    root.style.colorScheme = next;
+    window.localStorage.setItem("planetx-theme", next);
+  }
   return (
-    <button
-      className="theme-toggle"
-      type="button"
-      onClick={toggleTheme}
-      aria-label="Toggle light and dark mode"
-      title="Toggle color theme"
-    >
-      <span className="theme-toggle__track" aria-hidden="true">
-        <span className="theme-toggle__sun">☼</span>
-        <span className="theme-toggle__moon">◐</span>
-        <span className="theme-toggle__thumb" />
-      </span>
+    <button className="theme-toggle" type="button" onClick={toggleTheme}
+      aria-label={korean ? "밝은 테마와 어두운 테마 전환" : "Toggle light and dark mode"}>
+      <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.7" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />
+      </svg>
     </button>
   );
 }

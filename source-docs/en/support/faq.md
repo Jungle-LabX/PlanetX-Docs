@@ -26,11 +26,11 @@ Use **Same World** when both representations can coexist in one World and your g
 
 ## Does PlanetX support World Partition?
 
-PlanetX provides World Partition-aware options, including validated-HLOD preference and automatic output sizing. The World Partition, Data Layer, and spatial-loading policy must still be verified for each project.
+In the editor, you can scan World Partition sources and bake partitions. Runtime entry into a World Partition ground level is unsupported. The World Partition, Data Layer, and spatial-loading policy must still be verified for each project.
 
 ## Which Unreal Engine versions are supported?
 
-PlanetX 1.0.1 targets Unreal Engine 5.8 and Win64, and requires GeometryProcessing and PCG. Review [Compatibility and Limitations](/docs/en/compatibility-limitations) before integrating it into a project.
+PlanetX 1.0.2 targets Unreal Engine 5.8 and Win64, and requires GeometryProcessing and PCG. Review [Compatibility and Limitations](/docs/en/compatibility-limitations) before integrating it into a project.
 
 ## What should I include in a problem report?
 

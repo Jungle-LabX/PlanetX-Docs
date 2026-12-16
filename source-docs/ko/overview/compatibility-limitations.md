@@ -6,11 +6,12 @@ PlanetX를 사용하기 전에 지원하는 Unreal Engine 버전과 플랫폼, P
 
 | 항목 | 지원 범위 |
 | --- | --- |
-| 플러그인 버전 | 1.0.1 |
+| 플러그인 버전 | 1.0.2 |
 | Unreal Engine | Unreal Engine 5.8 |
 | 지원 플랫폼 | Windows 64-bit (Win64) |
 | 필수 플러그인 | GeometryProcessing, PCG |
 | 콘텐츠 포함 | 지원 |
+| World Partition | 에디터에서 소스 검색과 분할 베이크를 지원합니다. 런타임 지표 진입은 지원하지 않습니다. |
 
 PlanetX의 행성 제작, Proxy Bake, Planet Asset Editor의 **Preview** 탭 등의 제작 도구는 Unreal Editor에서 사용합니다.  
 완성된 게임에서는 필요한 Planet Asset과 Bake된 행성 및 Proxy 데이터를 Runtime에서 사용합니다.
