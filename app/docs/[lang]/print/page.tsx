@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { currentRelease } from "@/content/release";
+import { releaseTitle } from "@/content/release";
 import { notFound } from "next/navigation";
 import { MarkdownContent } from "@/app/components/MarkdownContent";
 import { PrintControls } from "@/app/components/PrintControls";
@@ -39,7 +39,7 @@ export default async function DocumentationPrintPage({ params }: PrintPageProps)
           <span>PlanetX · LabX</span>
           <h1>{isKorean ? "PlanetX 공식 문서" : "PlanetX Official Documentation"}</h1>
           <p>{isKorean ? "현재 한국어 세션의 전체 공개 문서" : "Complete public documentation for the current English session"}</p>
-          <small>PlanetX {currentRelease.version} · {(isKorean ? "원문 검토일 " : "Last reviewed ") + docsLastReviewed}</small>
+          <small>{releaseTitle(language)} · {(isKorean ? "원문 검토일 " : "Last reviewed ") + docsLastReviewed}</small>
         </header>
         {documents.map((doc) => (
           <article className="docs-print__document" key={doc.id}>

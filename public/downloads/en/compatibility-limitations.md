@@ -6,26 +6,27 @@ Before using PlanetX, please review the supported Unreal Engine version and plat
 
 | Item | Supported range |
 | --- | --- |
-| Plugin version | 1.0.2 |
-| Unreal Engine | Unreal Engine 5.8 |
+| Plugin version | 1.1.0 · In Fab review |
+| Unreal Engine | 5.7, 5.8, 5.9 |
 | Supported platforms | Windows 64-bit (Win64) |
 | Required plugins | GeometryProcessing, PCG |
 | Content included | Supported |
-| World Partition | Source discovery and partitioned baking in the editor. Runtime entry into a World Partition ground level is unsupported. |
 
 Planet authoring, Proxy Bake, the Planet Asset Editor **Preview** tab, and other authoring tools are used in Unreal Editor.
 The packaged game uses the required Planet Assets together with the baked planet and Proxy data at runtime.
 
+We built and ran Win64 projects on UE 5.7.4, 5.8.4 and 5.9.0. We reopened a PlanetX 1.0.1 sample made in UE 5.8 on both 5.8 and 5.9. Keep a copy of your project and its baked assets before upgrading. Older engine versions may be unable to open assets saved by a newer version.
+
 ## Recommended system specifications
 
-Because PlanetX runs on top of Unreal Engine Editor, we recommend a CPU and GPU that meet or exceed the **recommended specifications for Unreal Engine 5.8**.
+Because PlanetX runs on top of Unreal Engine Editor, we recommend a CPU and GPU that meet or exceed the **recommended specifications for your engine version**.
 
 Proxy Bake and the Planet Asset Editor **Preview** tab may hold geometry from large Levels and intermediate generated data in memory. We therefore recommend providing more system memory than a typical Unreal Engine project may require.
 
 | Component | Minimum | Recommended |
 | --- | --- | --- |
-| CPU | Unreal Engine 5.8 recommended specification | Unreal Engine 5.8 recommended specification or better |
-| GPU | Unreal Engine 5.8 recommended specification | Unreal Engine 5.8 recommended specification or better |
+| CPU | Recommended specification for your engine version | Recommended specification for your engine version or better |
+| GPU | Recommended specification for your engine version | Recommended specification for your engine version or better |
 | System memory | **32 GB RAM** | **64 GB RAM or more** |
 
 > **Memory notice**
@@ -60,6 +61,10 @@ Content that changes shape at runtime or requires a separate representation is n
 When PlanetX encounters an unsupported visual element, it records the omission in the Bake results whenever possible rather than silently ignoring it.
 
 If Proxy Bake finishes as **Completed With Warnings**, the Proxy itself was generated successfully, but some content may have been excluded. Please review the result and its warnings.
+
+## World Partition
+
+The editor can scan World Partition sources and bake partitioned proxies. Runtime entry into a World Partition ground level is unsupported. Use a non-partitioned ground level to test entry. See the [Electric Dreams measurements](/docs/en/benchmarks-1-1) for the scope of each test.
 
 ## Scope of runtime representations
 

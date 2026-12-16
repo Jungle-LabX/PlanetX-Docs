@@ -6,7 +6,7 @@ import { DocsToc } from "./DocsToc";
 import { MarkdownContent } from "./MarkdownContent";
 import { SiteHeader } from "./SiteHeader";
 import { DocumentationDownloads } from "./DocumentationDownloads";
-import { currentRelease } from "@/content/release";
+import { release, releaseTitle } from "@/content/release";
 
 export function DocsPage({ doc }: { doc: DocRecord }) {
   const alternate = getAlternateDoc(doc);
@@ -28,7 +28,7 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
       <div className="docs-layout">
         <DocsSidebar lang={doc.lang} activeSlug={doc.slug} />
 
-        <main className="docs-main" id="main-content" tabIndex={-1}>
+        <main className="docs-main" data-doc={doc.slug} id="main-content" tabIndex={-1}>
           <nav className="breadcrumbs" aria-label="Breadcrumb">
             <Link href="/">PlanetX</Link><span>/</span>
             <Link href="/docs#main-content">{isKorean ? "문서" : "Docs"}</Link><span>/</span>
@@ -37,7 +37,9 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
 
           <header className="doc-header">
             <div className="doc-header__eyebrow">
-              <Link href={currentRelease.href}>PlanetX {currentRelease.version}</Link>
+              {doc.slug === "version-1-0"
+                ? <Link href={release.href}>{isKorean ? "이전 버전 기록" : "Version history"}</Link>
+                : <Link href={release.href}>{releaseTitle(doc.lang)}</Link>}
               {doc.verificationStatus !== "verified" && <span>{isKorean ? "제품 검토 필요" : "Product review required"}</span>}
             </div>
             <h1>{title.split(/(Same World|Level Handoff|Proxy Bake|World Partition)/g).map((part,i) =>

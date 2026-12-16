@@ -1,7 +1,13 @@
 {
   "version": 1,
-  "productVersion": "1.0.2",
-  "lastReviewed": "2026-08-23",
+  "productVersion": "1.1.0",
+  "previousVersion": "1.0.1",
+  "releaseStatus": "in-review",
+  "statusLabels": {
+    "in-review": { "en": "In Fab review", "ko": "Fab 심사 중" },
+    "released": { "en": "Released", "ko": "출시됨" }
+  },
+  "lastReviewed": "2026-12-17",
   "defaultSlug": "quick-start-same-world",
   "aliases": {
     "quick-start": "quick-start-same-world",
@@ -21,7 +27,7 @@
     "runtime-actor-integration": "runtime-integration"
   },
   "standaloneRoutes": {
-    "version-1-0": "/release-notes",
+    "version-1-1": "/release-notes",
     "faq": "/faq",
     "known-issues": "/known-issues"
   },
@@ -130,7 +136,10 @@
       "id": "release-notes",
       "titles": { "en": "Release Notes", "ko": "릴리스 정보" },
       "documents": [
-        { "slug": "version-1-0", "titles": { "en": "Version 1.0.2", "ko": "버전 1.0.2" } }
+        { "slug": "version-1-1", "titles": { "en": "What’s new in 1.1.0", "ko": "1.1.0 변경 사항" } },
+        { "slug": "benchmarks-1-1", "titles": { "en": "Electric Dreams benchmarks", "ko": "Electric Dreams 성능 측정" } },
+        { "slug": "upgrade-1-1", "titles": { "en": "Upgrading from 1.0.1", "ko": "1.0.1에서 업그레이드" } },
+        { "slug": "version-1-0", "titles": { "en": "Version 1.0.1", "ko": "버전 1.0.1" } }
       ]
     },
     {

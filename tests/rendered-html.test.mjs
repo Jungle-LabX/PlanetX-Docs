@@ -21,9 +21,9 @@ test("server-renders the PlanetX product landing page", async () => {
   assert.match(html, /from orbit/);
   assert.match(html, /View on Fab/);
   assert.match(html, /Watch demo/);
-  assert.match(html, /PlanetX (?:<!-- -->)?1\.0\.2/);
-  assert.match(html, /Current release/);
-  assert.match(html, /Coming Soon/);
+  assert.match(html, /PlanetX (?:<!-- -->)?1\.0\.1/);
+  assert.match(html, /Current release|Previous release/);
+  assert.doesNotMatch(html, /Coming Soon/);
   assert.match(html, /1\.1\.0/);
   assert.match(html, /World Partition/);
   assert.match(html, /Runtime entry into a World Partition ground level is not supported/);
@@ -84,7 +84,7 @@ test("statically renders legacy aliases with canonical document metadata", async
   assert.match(overviewHtml, /rel="canonical" href="[^"]*\/docs\/en\/introduction"/);
   assert.match(apiHtml, /UPlanetXSubsystem/);
   assert.match(apiHtml, /rel="canonical" href="[^"]*\/docs\/ko\/api-overview"/);
-  assert.match(releaseHtml, /Version 1\.0\.2/);
+  assert.match(releaseHtml, /Version 1\.0\.1/);
   assert.match(releaseHtml, /rel="canonical" href="[^"]*\/docs\/en\/version-1-0"/);
 });
 
@@ -107,33 +107,67 @@ test("renders standalone product information outside the documentation hierarchy
   assert.match(htmlPages[1], /Landscape Material compatibility/);
   assert.match(htmlPages[1], /Electric Dreams reproduction/);
   assert.match(htmlPages[1], /PlanetX Mode visibility filtering/);
-  assert.match(htmlPages[1], /Published Fab release/);
+  assert.match(htmlPages[1], /ChaosDebugDrawActor/);
   assert.match(htmlPages[2], /Release Notes/);
-  assert.match(htmlPages[2], /Fixes/);
-  assert.match(htmlPages[2], /Global presentation/);
-  assert.match(htmlPages[2], /August 23, 2026/);
+  assert.match(htmlPages[2], /WriteGeneratedVisualSnapshot/);
+  assert.match(htmlPages[2], /Electric Dreams/);
   assert.match(htmlPages[2], /1\.0\.1/);
-  assert.match(htmlPages[2], /PlanetX 1\.0\.2/);
+  assert.match(htmlPages[2], /PlanetX 1\.0\.1/);
+  const history = await (await render("/docs/en/version-1-0/")).text();
+  assert.match(history, /Global presentation/);
+  assert.match(history, /August 23, 2026/);
   assert.match(htmlPages[3], /About LabX/);
   assert.equal(htmlPages[3].includes("https://github.com/Jungle-LabX/PlanetX-Source"), true);
 });
 
-test("keeps the upcoming release inline and separate from current documentation", async () => {
-  const [home, release, guide, manifest] = await Promise.all([
-    render("/"), render("/release-notes/"), render("/docs/ko/compatibility-limitations/"),
-    readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"),
-  ]);
-  assert.equal(JSON.parse(manifest).productVersion, "1.0.2");
-  for (const response of [home, release]) {
-    const html = await response.text();
-    assert.match(html, /id="upcoming"/);
-    assert.match(html, /Coming Soon/);
-    assert.doesNotMatch(html, /class="release-announcement/);
+test("keeps the Fab status consistent across the site and offline guides", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"));
+  const state = manifest.statusLabels[manifest.releaseStatus];
+  assert.equal(manifest.productVersion, "1.1.0");
+  for (const url of ["/", "/release-notes/", "/docs/", "/docs/ko/compatibility-limitations/", "/docs/en/print/"]) {
+    const html = await (await render(url)).text();
+    assert.ok(html.includes(url.includes("/ko/") ? state.ko : state.en), url);
+    assert.doesNotMatch(html, /Coming Soon|\{\{releaseStatus\}\}/);
   }
-  const html = await guide.text();
-  assert.match(html, /1\.0\.2/);
-  assert.doesNotMatch(html, /id="upcoming"/);
-  assert.match(html, /World Partition/);
+  for (const lang of ["en", "ko"]) {
+    const edition = await readFile(new URL(`../public/downloads/planetx-docs-${lang}.md`, import.meta.url), "utf8");
+    assert.ok(edition.includes(state[lang]));
+    assert.doesNotMatch(edition, /Coming Soon|\{\{releaseStatus\}\}/);
+  }
+});
+
+test("names the previous Fab version consistently in both languages and downloads", async () => {
+  const manifest = JSON.parse(await readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"));
+  assert.equal(manifest.previousVersion, "1.0.1");
+  const generated = await readFile(new URL("../content/generated-docs.json", import.meta.url), "utf8");
+  assert.doesNotMatch(generated, /\b1\.0\.2\b/);
+  for (const lang of ["en", "ko"]) {
+    const history = await (await render(`/docs/${lang}/version-1-0/`)).text();
+    assert.match(history, /<h1[^>]*>PlanetX 1\.0\.1<\/h1>/);
+    for (const slug of ["version-1-0", "version-1-1", "upgrade-1-1", "benchmarks-1-1", "installation"]) {
+      const md = await readFile(new URL(`../public/downloads/${lang}/${slug}.md`, import.meta.url), "utf8");
+      assert.ok(md.includes(manifest.previousVersion), slug);
+      assert.doesNotMatch(md, /\b1\.0\.2\b/);
+    }
+  }
+});
+
+test("publishes scoped Electric Dreams comparisons in both languages", async () => {
+  const bake = JSON.parse(await readFile(new URL("../content/forest-bake.json", import.meta.url), "utf8"));
+  for (const lang of ["en", "ko"]) {
+    const html = await (await render(`/docs/${lang}/benchmarks-1-1/`)).text();
+    for (const key of ["ElectricDreams_PCGForest", "ElectricDreams_PCGCloseRange", "Epic Games", "i5-13600KF", "RTX 4070", "32 GiB", "572,150", "50.4 ms", "621.40"]) {
+      assert.ok(html.includes(key), key);
+    }
+    for (const run of [bake.previous, bake.current]) {
+      for (const value of [run.seconds, run.newBytes / 1e6, run.workingSetBytes / 2 ** 30]) {
+        assert.ok(html.includes(value.toFixed(3)), value.toFixed(3));
+      }
+    }
+    const upgrade = await (await render(`/docs/${lang}/upgrade-1-1/`)).text();
+    assert.match(upgrade, /Full Validate/);
+    assert.match(upgrade, /Repair in Editor/);
+  }
 });
 
 test("uses the canonical global navigation order", async () => {
@@ -155,18 +189,18 @@ test("publishes page and complete-edition documentation downloads", async () => 
   assert.equal(home.status, 200);
   const homeHtml = await home.text();
   assert.match(homeHtml, /downloads\/planetx-docs-en\.md/);
-  assert.match(homeHtml, /48(?:<!-- -->)? documentation guides/);
+  assert.match(homeHtml, /51(?:<!-- -->)? documentation guides/);
   assert.equal(englishPrint.status, 200);
   const printHtml = await englishPrint.text();
   assert.match(printHtml, /Complete documentation PDF/);
-  assert.equal((printHtml.match(/class="docs-print__document"/g) ?? []).length, 48);
+  assert.equal((printHtml.match(/class="docs-print__document"/g) ?? []).length, 51);
   const printMain = printHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
   assert.equal((printMain.match(/Thank you for downloading PlanetX\./g) ?? []).length, 1);
   assert.match(printHtml, /Last reviewed (?:<!-- -->)?\d{4}-\d{2}-\d{2}/);
   assert.match(englishMarkdown, /^# PlanetX Official Documentation/m);
   assert.match(koreanMarkdown, /^# PlanetX /m);
-  assert.equal((englishMarkdown.match(/^## /gm) ?? []).length, 48);
-  assert.match(englishMarkdown, /^## PlanetX 1\.0\.2$/m);
+  assert.equal((englishMarkdown.match(/^## /gm) ?? []).length, 51);
+  assert.match(englishMarkdown, /^## PlanetX 1\.0\.1$/m);
   assert.doesNotMatch(englishMarkdown, /^## (Frequently Asked Questions|Known Issues)$/m);
 
   const manifest = JSON.parse(await readFile(new URL("../source-docs/docs-manifest.json", import.meta.url), "utf8"));

@@ -61,3 +61,9 @@ Solar System Scope와 INOVE는 PlanetX를 보증하거나 후원하지 않으며
 ## 그 밖의 구성 요소
 
 위에 명시한 행성 표면 텍스처와 우주 배경 텍스처 외에 PlanetX가 사용하는 외부 저작물은 없습니다. 그 밖의 소스 코드, Material, Mesh, 아이콘, 문서, Proxy Bake Monitor 웹 리소스는 모두 LabX가 직접 제작했습니다. 문서 사이트는 외부 스크립트, 폰트, 스타일시트를 내려받지 않으며 네트워크 연결 없이 동작합니다.
+
+## Electric Dreams 화면과 테스트 장면
+
+[성능 측정](../release-notes/benchmarks-1-1.md)과 릴리스 노트에 표시한 PCG Forest 및 PCG Close Range 장면은 Epic Games의 [Electric Dreams Environment](https://www.fab.com/listings/d79688f5-29be-4fb2-a650-2d4a813f5306)를 사용합니다. LabX가 PlanetX를 적용해 Unreal Engine에서 직접 촬영했습니다. 샘플 프로젝트와 원본 에셋은 플러그인에 포함되지 않습니다.
+
+PlanetX는 Unreal® Engine을 사용합니다. Unreal®은 미국 및 기타 국가에서 Epic Games, Inc.의 상표 또는 등록 상표입니다. Unreal® Engine © 1998–2026 Epic Games, Inc. 모든 권리 보유. LabX는 Epic Games와 독립적으로 PlanetX를 개발했습니다.

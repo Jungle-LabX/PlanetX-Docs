@@ -1,12 +1,12 @@
 # 설치
 
-PlanetX는 Fab을 통해 Unreal Engine에 설치할 수 있습니다.
+**PlanetX 1.1.0 · Fab 심사 중**. 먼저 Fab에 표시되는 버전과 엔진 지원 범위를 확인하세요. 이전 공개 버전인 [PlanetX 1.0.1](/docs/ko/version-1-0)은 UE 5.8용입니다. [기존 프로젝트 업그레이드](/docs/ko/upgrade-1-1)를 참고하세요.
 
 ## 사전 조건
 
 PlanetX를 설치하기 전에 다음 환경을 확인해 주세요.
 
-- Unreal Engine 5.8
+- Windows 64비트에서 Unreal Engine 5.7, 5.8 또는 5.9
 - GeometryProcessing 플러그인
 - PCG 플러그인
 
@@ -20,7 +20,7 @@ PlanetX는 필요한 Unreal Engine 플러그인을 함께 활성화하도록 구
 2. **Unreal Engine > Library**로 이동합니다.
 3. **Fab Library**에서 PlanetX를 찾습니다.
 4. **Install to Engine**을 클릭합니다.
-5. PlanetX를 사용할 Unreal Engine 5.8 설치를 선택합니다.
+5. 프로젝트에서 사용하는 엔진과 같은 버전을 선택합니다. 예를 들어 UE 5.7 프로젝트에는 5.7용 플러그인을 설치합니다.
 6. 설치가 완료되면 Unreal Editor를 실행합니다.
 
 Fab Library에는 PlanetX가 지원하는 Unreal Engine 버전만 설치 대상으로 표시됩니다.
@@ -31,6 +31,8 @@ Fab Library에는 PlanetX가 지원하는 Unreal Engine 버전만 설치 대상�
 ## 수동 설치
 
 Fab을 사용하지 않고 별도로 제공된 PlanetX 패키지를 설치해야 하는 경우에는 프로젝트의 `Plugins` 디렉터리에 직접 설치할 수 있습니다.
+
+소스 패키지에는 미리 컴파일한 바이너리가 없습니다. 프로젝트와 같은 엔진 버전의 패키지를 준비하고 해당 버전에서 사용할 수 있는 C++ 빌드 도구와 Windows SDK를 설치하세요.
 
 1. Unreal Editor를 종료합니다.
 2. PlanetX 디렉터리를 다음 위치에 복사합니다.

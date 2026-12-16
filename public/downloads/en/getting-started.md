@@ -1,6 +1,8 @@
 # Start Here — Same World Quick Start
 
-This is the official first-use and product-review path. It starts from Unreal Engine's built-in **Open World** Level template, saves that Level as `GroundLevel`, connects it to PlanetX as a **Same World Section**, and verifies the runtime transition into the actual Ground content.
+Create `GroundLevel` from the Unreal Engine **Open World** template, connect a **Same World Section** and bake your first proxy. This guide shows how representations change within one world.
+
+> This workflow bakes the landscape in the open editor world. Runtime entry into a World Partition ground level is unsupported. To test ground entry, start with a non-partitioned ground level. See [compatibility](/docs/en/compatibility-limitations) before choosing a map.
 
 When finished, you will have:
 
@@ -20,7 +22,7 @@ When finished, you will have:
 
 Please prepare:
 
-- An Unreal Engine 5.8 project with PlanetX installed and enabled
+- An Unreal Engine 5.7, 5.8 or 5.9 project with PlanetX installed and enabled
 
 You do not need a prepared Ground Level. Step 2 creates a new Level from Unreal Engine's built-in **Open World** template and saves it as `GroundLevel`. The Open World template supplies the reproducible Landscape source used by this guide. Step 11 then prepares the Player Actor used for the runtime transition test.
 
@@ -55,7 +57,7 @@ The first Proxy Bake automatically creates the required Section and Level Pair f
 
 Choose **File > New Level**, select Unreal Engine's built-in **Open World** template, and save it immediately as `GroundLevel`.
 
-The Open World template supplies a World Partition Landscape and is the reproducible Ground source used by this Quick Start. After this workflow succeeds, you can repeat it with your own gameplay Level.
+The Open World template provides a World Partition landscape for the editor bake. If you plan to test runtime entry, open your prepared non-partitioned ground level instead.
 
 Before opening Proxy Bake, confirm that the Level tab shows `GroundLevel` rather than `Untitled` and save once more.
 
@@ -608,6 +610,8 @@ Resolve Validation Errors before starting PIE. PlanetX may block PIE for certain
 ---
 
 ## 15. Verify the Orbit ↔ Ground transition in PIE
+
+If you followed the bake with the World Partition template, check the orbit preview. The ground entry steps below require a non-partitioned ground level.
 
 Select **Play** to start PIE.
 

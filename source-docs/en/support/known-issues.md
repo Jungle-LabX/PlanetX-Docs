@@ -1,13 +1,15 @@
 # Known Issues
 
-This page lists active limitations that remain in the current Fab release.
+Check the limitations that apply to your scene and the version installed in the editor.
 
 ## Current status
 
-- **Published Fab release:** PlanetX 1.0.2
+- **PlanetX 1.1.0 · {{releaseStatus}}** · [Changes](/docs/en/version-1-1) · [1.0.1 release notes](/docs/en/version-1-0)
 - **Report issues:** [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)
 
-See the [release notes](/release-notes) for earlier changes.
+## First descent and existing bakes
+
+Earlier preview preparation in 1.1.0 still allows progressive foliage loading and long frames on a first visit. See the [descent measurements](/docs/en/benchmarks-1-1). After rebaking, use **Apply & Build** and save to refresh boundary blending. For ChaosDebugDrawActor or partition errors on 1.0.1, see [Proxy Bake issues](/docs/en/proxy-bake-troubleshooting).
 
 ## Missing generated files
 

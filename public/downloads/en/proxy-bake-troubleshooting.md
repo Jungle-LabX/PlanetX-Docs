@@ -1,5 +1,19 @@
 # Proxy Bake Issues
 
+## First External Level bake stops during save
+
+Check the actor name after `Generated RuntimePreviewWorld is impure` and the first failing pass. If `ChaosDebugDrawActor` appears during `PlanetAssetCommitAndSave` on UE 5.8.4, retry with the same settings on 1.1.0. It handles transient helpers without deleting the generated folder or changing a console variable. For other persistent actors, check their names, classes and origins.
+
+If the editor closed in `WriteGeneratedVisualSnapshot`, look for the first bake error before the crash. Keep the editor log, crash context and bake report. In 1.1.0 the report resolves the Planet Asset again after rollback.
+
+## Partition clipping area conservation failed
+
+For a small error near a boundary, retry on 1.1.0 with the original layout and grid. One reported 2 × 2 case measured 0.015240 cm² against a limit of 0.010000 cm². If it persists, record the source number, grid, error and allowance. Keep the check enabled so actual loss or duplication can be investigated.
+
+## Reporting a failure
+
+Remove private data and local paths. Include your UE and PlanetX versions, execution mode, presentation, quality, partition count, first failing pass and full error text. See the [1.1.0 release notes](/docs/en/version-1-1) for what we verified.
+
 ## Scan Sources is disabled
 
 Confirm a valid Planet Asset, Section, and Source World. Stop PIE and ensure another external worker does not own the operation. If an External Level Section is opened from a different Level, the editor can request a move to the required Level.

@@ -1,13 +1,15 @@
 # 알려진 문제
 
-이 페이지는 현재 Fab 릴리스에 남아 있는 활성 제한 사항을 정리합니다.
+PlanetX 사용 시 확인할 제한 사항과 버전별 대응 방법을 정리했습니다.
 
 ## 현재 상태
 
-- **Fab 공개 버전:** PlanetX 1.0.2
+- **PlanetX 1.1.0 · {{releaseStatus}}** · [변경 사항](/docs/ko/version-1-1) · [1.0.1 릴리스 노트](/docs/ko/version-1-0)
 - **문제 신고:** [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)
 
-이전 버전의 변경 내역은 [릴리스 노트](/release-notes)에서 확인하세요.
+## 첫 하강과 기존 베이크
+
+1.1.0은 프리뷰를 더 일찍 준비하지만 첫 방문에는 식생이 순차 표시되거나 긴 프레임이 남을 수 있습니다. [실제 하강 측정](/docs/ko/benchmarks-1-1)을 참고하세요. 재베이크 후 경계 블렌딩을 갱신하려면 **Apply & Build** 후 저장하세요. 1.0.1에서 첫 저장 중 ChaosDebugDrawActor 또는 분할 오류가 보이면 [Proxy Bake 문제 해결](/docs/ko/proxy-bake-troubleshooting)을 확인하세요.
 
 ## 생성 파일을 찾지 못할 때
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DocLanguage } from "@/content/docs";
 import { BrandMark } from "./BrandMark";
-import { currentRelease, links } from "@/content/release";
+import { release, releaseTitle, links } from "@/content/release";
 
 const disclaimer = {
   en: "PlanetX was independently developed by LabX while participating in the Epic Project, a developer-support program of the KRAFTON JUNGLE GameTech Lab. All rights, title, and interest in the product are exclusively vested in LabX. KRAFTON was not involved in its development or distribution and assumes no responsibility or liability for consequences arising from its use.",
@@ -35,7 +35,7 @@ export function SiteFooter() {
             <strong>{ko ? "제품" : "Product"}</strong>
             <a className="outbound" href={links.fab} target="_blank" rel="noreferrer">Fab</a>
             <a className="outbound" href={links.video} target="_blank" rel="noreferrer">YouTube</a>
-            <Link href={currentRelease.href}>{ko ? "릴리스 노트" : "Release notes"}</Link>
+            <Link href={release.href}>{ko ? "릴리스 노트" : "Release notes"}</Link>
           </nav>
           <nav aria-label={ko ? "지원" : "Support"}>
             <strong>{ko ? "지원" : "Support"}</strong>
@@ -51,7 +51,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="legal">{disclaimer[language]}</p>
-        <small>© 2026 LabX · PlanetX {currentRelease.version}</small>
+        <small>© 2026 LabX · {releaseTitle(language)}</small>
       </div>
     </footer>
   );

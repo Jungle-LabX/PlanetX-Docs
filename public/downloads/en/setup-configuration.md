@@ -2,7 +2,7 @@
 
 ## Plugin does not load
 
-Check `PlanetX.uplugin` and the project's EngineAssociation. The current baseline is UE 5.8 with Runtime and Editor modules. GeometryProcessing and PCG must be enabled, and the target-platform toolchain must be installed.
+Check `PlanetX.uplugin` and the project's EngineAssociation. Use the 5.7, 5.8 or 5.9 package that matches your project. The plugin includes Runtime and Editor modules. GeometryProcessing and PCG must be enabled, and the target-platform toolchain must be installed.
 
 Inspect the first module-load error in the Editor log. Later compile failures can be cascading results.
 

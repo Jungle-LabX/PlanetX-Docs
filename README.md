@@ -44,7 +44,7 @@ npm run build:pages
 | --- | --- |
 | `app/` | 랜딩, 문서 UI, 검색, 반응형 레이아웃 |
 | `source-docs/en`, `source-docs/ko` | 공개 핵심 문서와 웹 전용 보충 문서의 보존 원본 |
-| `source-docs/docs-manifest.json` | 11개 카테고리, 언어별 48개 핵심 문서, 순서, 제목, 기본 문서, alias의 기준 정보 |
+| `source-docs/docs-manifest.json` | 11개 카테고리, 언어별 51개 핵심 문서, 순서, 제목, 기본 문서, alias의 기준 정보 |
 | `content/generated-docs.json` | 빌드용 생성 데이터; 직접 편집 금지 |
 | `scripts/compile-docs.mjs` | Markdown 정규화·메타데이터·검색 데이터 생성 |
 | `scripts/check-docs.mjs` | 언어별 문서 대응과 품질 검사 |
@@ -68,11 +68,17 @@ npm run docs:generate
 npm run docs:check
 ```
 
-2026-08-11 기준으로 언어별 48개 핵심 문서는 EN/KO가 모두 대응하며, FAQ와 Known Issues를 합쳐 총 100개 온라인 레코드를 생성합니다. 기본 문서는 `quick-start-same-world`이고 기존 URL은 manifest alias로 보존합니다. PlanetX 1.0의 공개 계약은 Unreal Engine 5.8, Win64, 필수 플러그인 GeometryProcessing과 PCG입니다. 그 밖의 제품 호환성, 콘솔 변수, 퍼블릭 API 또는 지원 정책은 근거 없이 추정하지 않습니다.
+1.1.0 문서는 언어별 핵심 문서 51개와 웹 전용 FAQ, Known Issues를 포함해 한영 레코드 106개를 생성합니다. 이전 1.0.1 안내와 `support-release-notes` 별칭은 `version-1-0`에서 유지합니다. 업데이트와 성능 측정, 업그레이드 절차는 각각 `version-1-1`, `benchmarks-1-1`, `upgrade-1-1`에 있습니다.
+
+## Fab release status
+
+`source-docs/docs-manifest.json`의 `releaseStatus`가 표시 상태를 결정합니다. 심사 중에는 `in-review`를 사용합니다. Fab에서 실제 공개를 확인한 뒤 `released`로 바꾸고 문서 생성과 검증, GitHub Pages 빌드를 다시 실행하세요. 홈페이지, 릴리스 노트, 설치와 호환성, FAQ, 알려진 문제, 인쇄본과 전체 다운로드가 같은 상태를 사용합니다. 심사 상태가 바뀌어도 개발 빌드 측정값은 그대로 구분합니다.
+
+릴리스 노트 비교 그래프의 원본은 `content/forest-bake.json`입니다. 숫자를 교체할 때는 두 언어의 `benchmarks-1-1.md`에서 맵과 측정 횟수, 실행 조건과 결과를 함께 검토하세요. `npm test`가 기본 수치와 문서 표를 비교합니다.
 
 ## Versioning policy
 
-- 현재 문서 버전은 플러그인 `VersionName`과 맞춘 `1.0`입니다.
+- 문서 버전은 플러그인 `VersionName`과 맞춥니다.
 - 패치 릴리스는 현행 문서를 갱신하고 Release Notes에 기록합니다.
 - 호환되지 않는 주요 변경은 새 버전 문서 스냅샷을 만든 후 기본 버전을 전환합니다.
 - `migration/document-map.json`의 안정적인 subject와 slug를 유지하여 기존 링크를 보호합니다.

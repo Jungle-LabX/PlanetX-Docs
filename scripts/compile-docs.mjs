@@ -51,6 +51,10 @@ function resolveAlias(slug, aliases) {
 function validateManifest(manifest) {
   invariant(manifest?.version === 1, "source-docs/docs-manifest.json must use version 1.");
   invariant(/^\d{4}-\d{2}-\d{2}$/.test(manifest.lastReviewed), "Manifest lastReviewed must be YYYY-MM-DD.");
+  invariant(["in-review", "released"].includes(manifest.releaseStatus), "Unknown release status.");
+  for (const lang of LANGUAGES) {
+    invariant(manifest.statusLabels?.[manifest.releaseStatus]?.[lang], "Missing release status label.");
+  }
   invariant(Array.isArray(manifest.categories) && manifest.categories.length > 0, "Manifest has no categories.");
   invariant(Array.isArray(manifest.supplemental), "Manifest supplemental must be an array.");
 
@@ -153,7 +157,7 @@ async function listFilesRecursive(directory, predicate) {
   return files;
 }
 
-async function loadSources(definitions) {
+async function loadSources(definitions, manifest) {
   const expectedSources = new Set(definitions.map((definition) => definition.sourceRelative.toLowerCase()));
   const actualSources = (await listFilesRecursive(
     SOURCE_ROOT,
@@ -171,7 +175,8 @@ async function loadSources(definitions) {
     invariant(isInside(SOURCE_ROOT, absolutePath), `Source path escapes source-docs: ${definition.sourceRelative}`);
     await access(absolutePath);
     const raw = (await readFile(absolutePath, "utf8")).replace(/\r\n?/g, "\n");
-    sources.set(`${definition.lang}:${definition.slug}`, { absolutePath, raw });
+    const status = manifest.statusLabels[manifest.releaseStatus][definition.lang];
+    sources.set(`${definition.lang}:${definition.slug}`, { absolutePath, raw: raw.replaceAll("{{releaseStatus}}", status) });
   }
   return sources;
 }
@@ -533,7 +538,7 @@ async function writeMarkdownDownloads(documents, manifest) {
     const combined = [
       `# ${editionName}`,
       "",
-      `Version ${manifest.productVersion} · Last reviewed ${manifest.lastReviewed}`,
+      `Version ${manifest.productVersion} · ${manifest.statusLabels[manifest.releaseStatus][lang]} · ${lang === "ko" ? "검토일" : "Last reviewed"} ${manifest.lastReviewed}`,
       "",
       ...languageDocuments.flatMap((doc) => [buildDownloadDocument(doc, 2).trim(), ""]),
     ].join("\n");
@@ -551,7 +556,7 @@ async function main() {
   const manifest = await readJson(MANIFEST_FILE);
   validateManifest(manifest);
   const definitions = buildDefinitions(manifest);
-  const sources = await loadSources(definitions);
+  const sources = await loadSources(definitions, manifest);
   const imageRegistry = await collectImageAssets(definitions, sources);
   const definitionsBySource = new Map(definitions.map((definition) => [definition.sourceRelative.toLowerCase(), definition]));
   const definitionsBySlug = new Map(definitions.map((definition) => [definition.slug, definition]));

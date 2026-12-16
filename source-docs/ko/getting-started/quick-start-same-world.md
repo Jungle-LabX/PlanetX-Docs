@@ -1,6 +1,8 @@
 # 여기서 시작 — Same World 빠른 시작
 
-이 문서는 공식 첫 사용 및 제품 검토 경로입니다. Unreal Engine의 기본 **Open World** Level 템플릿으로 시작해 Level을 `GroundLevel`로 저장하고, 이를 PlanetX의 **Same World Section**으로 연결한 뒤 실제 Ground 콘텐츠와의 런타임 전환을 확인합니다.
+Unreal Engine의 **Open World** 템플릿으로 `GroundLevel`을 만들고 **Same World Section**에 연결해 첫 프록시를 베이크합니다. 같은 월드에서 표현이 전환되는 과정을 살펴봅니다.
+
+> 여기서는 에디터에 연 월드의 Landscape를 베이크합니다. 별도의 World Partition 지표 레벨로 런타임에 진입하는 기능은 지원하지 않습니다. 실제 진입을 시험하려면 처음부터 World Partition을 사용하지 않는 지표 레벨을 준비하세요. [지원 범위](../overview/compatibility-limitations.md)를 먼저 확인하세요.
 
 완료하면 다음과 같은 구성이 만들어집니다.
 
@@ -20,7 +22,7 @@
 
 다음 항목을 준비해 주세요.
 
-- PlanetX가 설치되고 활성화된 Unreal Engine 5.8 프로젝트
+- PlanetX가 설치되고 활성화된 Unreal Engine 5.7, 5.8 또는 5.9 프로젝트
 
 미리 준비한 Ground Level은 필요하지 않습니다. 2단계에서 Unreal Engine의 기본 **Open World** 템플릿으로 새 Level을 만들고 `GroundLevel`로 저장합니다. 이 템플릿의 Landscape를 재현 가능한 Source로 사용하며, 런타임 전환 테스트에 필요한 Player Actor는 11단계에서 준비합니다.
 
@@ -55,7 +57,7 @@
 
 **File > New Level**을 선택하고 Unreal Engine의 기본 **Open World** 템플릿을 연 뒤 즉시 `GroundLevel`로 저장합니다.
 
-Open World 템플릿에는 World Partition Landscape가 포함되어 있으며, 이 빠른 시작에서는 동일한 결과를 재현하기 위한 Ground Source로 사용합니다. 이 흐름을 성공한 뒤에는 프로젝트의 실제 Gameplay Level에서도 같은 과정을 반복할 수 있습니다.
+Open World의 Landscape를 베이크 입력으로 사용할 수 있습니다. 런타임 진입을 시험하는 경우에는 준비한 비분할 지표 레벨을 대신 엽니다.
 
 Proxy Bake를 열기 전에 Level 탭이 `Untitled`가 아니라 `GroundLevel`인지 확인하고 한 번 더 저장하세요.
 
@@ -663,6 +665,8 @@ Validation Error가 있다면 PIE로 넘어가기 전에 먼저 해결하세요.
 ---
 
 ## 15. PIE에서 Orbit ↔ Ground 전환 확인하기
+
+World Partition 템플릿으로 베이크를 따라왔다면 궤도 프리뷰까지 확인하세요. 아래 지표 진입 절차는 비분할 지표 레벨을 사용합니다.
 
 이제 **Play**를 눌러 PIE를 시작합니다.
 

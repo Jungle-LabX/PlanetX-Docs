@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import type { DocLanguage, DocRecord } from "@/content/docs";
 import { getCanonicalDocDescription, getCanonicalDocTitle } from "@/content/navigation";
 import { MarkdownContent } from "./MarkdownContent";
-import { ReleaseAnnouncement } from "./ReleaseAnnouncement";
+import { ReleaseBenchmark } from "./ReleaseBenchmark";
 import { SiteHeader } from "./SiteHeader";
 
 type StandaloneKind = "known-issues" | "faq" | "release-notes" | "about";
@@ -18,15 +18,15 @@ type StandalonePageProps = {
 
 const pageCopy = {
   en: {
-    "known-issues": { eyebrow: "Product status", title: "Known Issues", intro: "Publication status and reporting guidance for product-reviewed issues." },
+    "known-issues": { eyebrow: "Product status", title: "Known Issues", intro: "Limitations and troubleshooting by plugin version." },
     faq: { eyebrow: "Product guidance", title: "Frequently Asked Questions", intro: "Direct answers about PlanetX scope, runtime ownership, Bake, and integration." },
-    "release-notes": { eyebrow: "PlanetX updates", title: "Release Notes", intro: "Published and pending PlanetX update notes." },
+    "release-notes": { eyebrow: "PlanetX updates", title: "Release Notes", intro: "PlanetX updates and previous releases." },
     about: { eyebrow: "Independent product team", title: "About LabX", intro: "LabX builds focused tools that make ambitious Unreal Engine workflows easier to author, review, and ship." },
   },
   ko: {
     "known-issues": { eyebrow: "제품 상태", title: "알려진 문제", intro: "제품 검토를 거친 이슈의 게시 상태와 문제 보고 준비 사항을 안내합니다." },
     faq: { eyebrow: "제품 안내", title: "자주 묻는 질문", intro: "PlanetX의 범위, Runtime 책임, Bake, 통합 과정에 관한 핵심 답변을 확인하세요." },
-    "release-notes": { eyebrow: "PlanetX 업데이트", title: "릴리스 노트", intro: "공개 및 예정된 PlanetX 업데이트 노트입니다." },
+    "release-notes": { eyebrow: "PlanetX 업데이트", title: "릴리스 노트", intro: "PlanetX 업데이트와 이전 버전 안내입니다." },
     about: { eyebrow: "독립 개발 팀", title: "LabX 소개", intro: "LabX는 Unreal Engine의 복잡한 제작 과정을 더 쉽게 구성하고 검토하며 배포할 수 있도록 집중도 높은 도구를 만듭니다." },
   },
 } as const;
@@ -100,7 +100,7 @@ export function StandalonePage({ kind, documents, initialLanguage = "en" }: Stan
           <p>{intro}</p>
         </header>
 
-        {kind === "release-notes" && <ReleaseAnnouncement language={language} />}
+        {kind === "release-notes" && <ReleaseBenchmark language={language} />}
         {kind === "about" ? (
           <div className="about-sections">
             <article><h2>{about.productTitle}</h2><p>{about.productBody}</p></article>

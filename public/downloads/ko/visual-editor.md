@@ -2,6 +2,10 @@
 
 Planet Asset Editor의 **Preview** 탭은 전용 미리보기 World에서 Planet visual contract를 제작합니다. **Basic**은 자주 쓰는 항목, **Advanced**는 생성·환경 세부 설정을 제공합니다.
 
+## Planet Asset 저장
+
+소스 제어를 사용하는 프로젝트에서는 **Apply & Build**로 변경 사항을 저장하기 전에 Planet Asset을 체크아웃하세요. Planet Asset이 읽기 전용이어도 **Build Padding Material Preview**로 머티리얼을 준비할 수 있습니다. 저장에 실패했다면 생성 파일을 유지하고 쓰기 권한을 확보한 다음 같은 설정으로 **Apply & Build**를 다시 실행하세요. 기존 결과를 재사용할 수 있는지 확인합니다. 프로젝트를 공유할 때는 연결된 비주얼과 패딩 에셋도 포함하세요.
+
 ## Basic
 
 Basic의 Planet, Sections, Environment 영역에서 다음을 빠르게 조정합니다.

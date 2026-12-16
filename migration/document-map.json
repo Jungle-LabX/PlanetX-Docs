@@ -1221,10 +1221,8 @@
     "translationStatus": "current"
   },
   {
-    "slug": "version-1-0",
-    "aliases": [
-      "support-release-notes"
-    ],
+    "slug": "version-1-1",
+    "aliases": [],
     "order": 46,
     "category": "release-notes",
     "categoryOrder": 9,
@@ -1233,6 +1231,86 @@
     "routes": {
       "en": "/release-notes",
       "ko": "/release-notes"
+    },
+    "documentRoutes": {
+      "en": "/docs/en/version-1-1",
+      "ko": "/docs/ko/version-1-1"
+    },
+    "sources": {
+      "en": "source-docs/en/release-notes/version-1-1.md",
+      "ko": "source-docs/ko/release-notes/version-1-1.md"
+    },
+    "ids": {
+      "en": "en-version-1-1",
+      "ko": "ko-version-1-1"
+    },
+    "translationStatus": "current"
+  },
+  {
+    "slug": "benchmarks-1-1",
+    "aliases": [],
+    "order": 47,
+    "category": "release-notes",
+    "categoryOrder": 9,
+    "scope": "offline",
+    "reviewFocus": "Keep aligned with the canonical PlanetX 1.0 documentation snapshot.",
+    "routes": {
+      "en": "/docs/en/benchmarks-1-1",
+      "ko": "/docs/ko/benchmarks-1-1"
+    },
+    "documentRoutes": {
+      "en": "/docs/en/benchmarks-1-1",
+      "ko": "/docs/ko/benchmarks-1-1"
+    },
+    "sources": {
+      "en": "source-docs/en/release-notes/benchmarks-1-1.md",
+      "ko": "source-docs/ko/release-notes/benchmarks-1-1.md"
+    },
+    "ids": {
+      "en": "en-benchmarks-1-1",
+      "ko": "ko-benchmarks-1-1"
+    },
+    "translationStatus": "current"
+  },
+  {
+    "slug": "upgrade-1-1",
+    "aliases": [],
+    "order": 48,
+    "category": "release-notes",
+    "categoryOrder": 9,
+    "scope": "offline",
+    "reviewFocus": "Keep aligned with the canonical PlanetX 1.0 documentation snapshot.",
+    "routes": {
+      "en": "/docs/en/upgrade-1-1",
+      "ko": "/docs/ko/upgrade-1-1"
+    },
+    "documentRoutes": {
+      "en": "/docs/en/upgrade-1-1",
+      "ko": "/docs/ko/upgrade-1-1"
+    },
+    "sources": {
+      "en": "source-docs/en/release-notes/upgrade-1-1.md",
+      "ko": "source-docs/ko/release-notes/upgrade-1-1.md"
+    },
+    "ids": {
+      "en": "en-upgrade-1-1",
+      "ko": "ko-upgrade-1-1"
+    },
+    "translationStatus": "current"
+  },
+  {
+    "slug": "version-1-0",
+    "aliases": [
+      "support-release-notes"
+    ],
+    "order": 49,
+    "category": "release-notes",
+    "categoryOrder": 9,
+    "scope": "offline",
+    "reviewFocus": "Keep aligned with the canonical PlanetX 1.0 documentation snapshot.",
+    "routes": {
+      "en": "/docs/en/version-1-0",
+      "ko": "/docs/ko/version-1-0"
     },
     "documentRoutes": {
       "en": "/docs/en/version-1-0",
@@ -1251,7 +1329,7 @@
   {
     "slug": "third-party-notices",
     "aliases": [],
-    "order": 47,
+    "order": 50,
     "category": "licenses",
     "categoryOrder": 10,
     "scope": "offline",
@@ -1277,7 +1355,7 @@
   {
     "slug": "faq",
     "aliases": [],
-    "order": 48,
+    "order": 51,
     "category": "support",
     "categoryOrder": 11,
     "scope": "web-supplemental",
@@ -1303,7 +1381,7 @@
   {
     "slug": "known-issues",
     "aliases": [],
-    "order": 49,
+    "order": 52,
     "category": "support",
     "categoryOrder": 11,
     "scope": "web-supplemental",

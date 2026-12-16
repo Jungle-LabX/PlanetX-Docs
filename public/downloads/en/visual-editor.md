@@ -2,6 +2,10 @@
 
 The **Preview** tab in the Planet Asset Editor authors the planet visual contract in a dedicated preview World. **Basic** exposes frequent controls; **Advanced** exposes generation and environment details.
 
+## Saving a Planet Asset
+
+In a source-controlled project, check out the Planet Asset before using **Apply & Build** to save changes. **Build Padding Material Preview** can still prepare the material while the Planet Asset is read-only. If a previous save failed, keep the generated files, obtain write access and retry **Apply & Build** with the same settings. PlanetX checks whether it can reuse the existing output. Include the linked visual and padding assets when sharing a project.
+
 ## Basic
 
 The Planet, Sections, and Environment areas provide quick access to:

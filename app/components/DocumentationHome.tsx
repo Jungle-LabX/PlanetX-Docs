@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DocLanguage } from "@/content/docs";
 import manifest from "@/source-docs/docs-manifest.json";
-import { currentRelease, assetRoot } from "@/content/release";
+import { releaseTitle, assetRoot } from "@/content/release";
 import { DocumentationDownloads } from "./DocumentationDownloads";
 import { SiteHeader } from "./SiteHeader";
 
@@ -40,7 +40,7 @@ export function DocumentationHome() {
       <main id="main-content" tabIndex={-1}>
         <header className="docs-cover" style={{ backgroundImage: `url("${assetRoot}/images/docs/overview-introduction-0.png")` }}>
           <div>
-            <p className="kicker">PlanetX {currentRelease.version}</p>
+            <p className="kicker">{releaseTitle(language)}</p>
             <h1>{ko ? "기술 문서" : "Documentation"}</h1>
             <p>{ko ? `설치부터 첫 착륙까지, ${count}개 가이드를 한국어와 영어로 제공합니다.` : `${count} documentation guides in English and Korean, from installation to your first landing.`}</p>
             <button type="button" className="docs-search" onClick={() => window.dispatchEvent(new CustomEvent("planetx:open-search"))}>
@@ -50,6 +50,11 @@ export function DocumentationHome() {
           </div>
         </header>
         <div className="editorial">
+          <nav className="release-links" aria-label={ko ? "1.1.0 업데이트" : "1.1.0 update"}>
+            <Link className="arrow" href={`/docs/${language}/version-1-1#main-content`}>{ko ? "1.1.0 변경 사항" : "What’s new in 1.1.0"}</Link>
+            <Link className="arrow" href={`/docs/${language}/benchmarks-1-1#main-content`}>{ko ? "Electric Dreams 성능 측정" : "Electric Dreams benchmarks"}</Link>
+            <Link className="arrow" href={`/docs/${language}/upgrade-1-1#main-content`}>{ko ? "업그레이드 가이드" : "Upgrade guide"}</Link>
+          </nav>
           <section className="section-grid docs-start">
             <div>
               <h2>{ko ? "어디서 시작할까요?" : "Where to start"}</h2>

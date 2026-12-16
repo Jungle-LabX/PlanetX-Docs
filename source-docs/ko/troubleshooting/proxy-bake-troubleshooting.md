@@ -1,5 +1,19 @@
 # Proxy Bake 문제
 
+## 첫 External Level 베이크가 저장 단계에서 중단됨
+
+`Generated RuntimePreviewWorld is impure` 뒤의 액터 이름과 최초 실패 단계를 확인하세요. UE 5.8.4에서 `PlanetAssetCommitAndSave` 중 `ChaosDebugDrawActor`가 표시됐다면 1.1.0의 임시 액터 처리 수정 대상입니다. 같은 설정으로 다시 시도하세요. 생성 폴더 삭제와 콘솔 변수 변경은 필요하지 않습니다. 다른 영구 액터가 표시되면 이름, 클래스와 생성 경로를 확인하세요.
+
+`WriteGeneratedVisualSnapshot`에서 종료됐다면 크래시 직전의 첫 베이크 오류부터 확인합니다. 에디터 로그, 크래시 컨텍스트와 베이크 보고서를 보관하세요. 1.1.0은 롤백 후 Planet Asset을 다시 찾아 실패 보고서를 작성합니다.
+
+## Partition clipping area conservation failed
+
+경계 근처의 작은 오차로 중단된 2 × 2 사례는 1.1.0에서 원래 배치와 그리드를 유지해 재시도하세요. 예를 들어 0.015240 cm²가 허용값 0.010000 cm²를 초과한 사례가 있었습니다. 계속 실패하면 소스 번호, 그리드, 실제 오차와 허용값을 기록하세요. 면적 손실이나 중복을 확인해야 하므로 검사를 끄지 마세요.
+
+## 오류를 보고할 때
+
+개인 정보와 로컬 경로를 가리고 UE와 PlanetX 버전, 실행 방식, Presentation, 품질, 파티션 수, 첫 실패 단계와 원문 오류를 보내 주세요. [1.1.0 변경 사항](../release-notes/version-1-1.md)에서 검증 범위를 확인할 수 있습니다.
+
 ## Scan Sources가 비활성
 
 대상 Planet Asset, Section과 Source World가 유효한지 확인합니다. PIE를 종료하고 외부 Worker가 다른 작업을 소유하지 않는지 확인하세요. External Level Section을 다른 Level에서 열었다면 Editor가 필요한 Level 이동을 요청할 수 있습니다.

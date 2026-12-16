@@ -57,3 +57,11 @@ Solar System Scope and INOVE do not endorse, sponsor, or officially support Plan
 ## Everything else
 
 Apart from the planet surface textures and the space background texture identified above, PlanetX uses no third-party works. All other source code, Materials, Meshes, icons, documentation, and Proxy Bake Monitor web resources were authored by LabX. The documentation site loads no external scripts, fonts, or stylesheets and works without a network connection.
+
+## Electric Dreams images and test scenes
+
+The PCG Forest and PCG Close Range views in the [benchmarks](../release-notes/benchmarks-1-1.md) and release notes use [Electric Dreams Environment by Epic Games](https://www.fab.com/listings/d79688f5-29be-4fb2-a650-2d4a813f5306). LabX captured these views with PlanetX in Unreal Engine. The sample project and its source assets are available separately and are excluded from the plugin.
+
+PlanetX uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.
+
+Unreal® Engine © 1998–2026 Epic Games, Inc. All rights reserved. LabX developed PlanetX independently of Epic Games.

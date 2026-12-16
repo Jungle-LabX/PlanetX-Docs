@@ -1,12 +1,12 @@
 # Installation
 
-PlanetX can be installed for Unreal Engine through Fab.
+**PlanetX 1.1.0 · In Fab review**. Check the version and engine options currently available on Fab. The previous release, [PlanetX 1.0.1](/docs/en/version-1-0), targets UE 5.8. See [Upgrading from 1.0.1](/docs/en/upgrade-1-1).
 
 ## Prerequisites
 
 Before installing PlanetX, please confirm the following environment:
 
-- Unreal Engine 5.8
+- Unreal Engine 5.7, 5.8 or 5.9 on 64-bit Windows
 - GeometryProcessing plugin
 - PCG plugin
 
@@ -20,7 +20,7 @@ PlanetX is configured to enable the required Unreal Engine plugins alongside it.
 2. Go to **Unreal Engine > Library**.
 3. Find PlanetX in your **Fab Library**.
 4. Select **Install to Engine**.
-5. Choose a supported Unreal Engine 5.8 installation.
+5. Choose the engine version your project uses. For a UE 5.7 project, install the 5.7 package.
 6. After installation completes, launch Unreal Editor.
 
 The Fab Library lists only the Unreal Engine versions supported by PlanetX as installation targets.
@@ -30,6 +30,8 @@ Open your project and confirm that PlanetX is enabled under **Edit > Plugins**. 
 ## Manual installation
 
 If you need to install a separately supplied PlanetX package without Fab, place it directly in the project's `Plugins` directory.
+
+Source packages do not contain precompiled binaries. Use the package for your engine version and install the C++ toolchain and Windows SDK it requires.
 
 1. Close Unreal Editor.
 2. Copy the PlanetX directory to:

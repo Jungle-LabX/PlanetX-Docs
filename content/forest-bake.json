@@ -1,0 +1,14 @@
+{
+  "previous": {
+    "seconds": 25.3,
+    "newBytes": 290875990,
+    "workingSetBytes": 6069088256,
+    "missing": 110
+  },
+  "current": {
+    "seconds": 14.249,
+    "newBytes": 121999298,
+    "workingSetBytes": 6087454720,
+    "missing": 0
+  }
+}

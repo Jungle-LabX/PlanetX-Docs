@@ -1,6 +1,6 @@
 # PlanetX Official Documentation
 
-Version 1.0.2 · Last reviewed 2026-08-23
+Version 1.1.0 · In Fab review · Last reviewed 2026-12-17
 
 ## Welcome to the PlanetX Documentation!
 
@@ -147,26 +147,27 @@ Before using PlanetX, please review the supported Unreal Engine version and plat
 
 | Item | Supported range |
 | --- | --- |
-| Plugin version | 1.0.2 |
-| Unreal Engine | Unreal Engine 5.8 |
+| Plugin version | 1.1.0 · In Fab review |
+| Unreal Engine | 5.7, 5.8, 5.9 |
 | Supported platforms | Windows 64-bit (Win64) |
 | Required plugins | GeometryProcessing, PCG |
 | Content included | Supported |
-| World Partition | Source discovery and partitioned baking in the editor. Runtime entry into a World Partition ground level is unsupported. |
 
 Planet authoring, Proxy Bake, the Planet Asset Editor **Preview** tab, and other authoring tools are used in Unreal Editor.
 The packaged game uses the required Planet Assets together with the baked planet and Proxy data at runtime.
 
+We built and ran Win64 projects on UE 5.7.4, 5.8.4 and 5.9.0. We reopened a PlanetX 1.0.1 sample made in UE 5.8 on both 5.8 and 5.9. Keep a copy of your project and its baked assets before upgrading. Older engine versions may be unable to open assets saved by a newer version.
+
 ### Recommended system specifications
 
-Because PlanetX runs on top of Unreal Engine Editor, we recommend a CPU and GPU that meet or exceed the **recommended specifications for Unreal Engine 5.8**.
+Because PlanetX runs on top of Unreal Engine Editor, we recommend a CPU and GPU that meet or exceed the **recommended specifications for your engine version**.
 
 Proxy Bake and the Planet Asset Editor **Preview** tab may hold geometry from large Levels and intermediate generated data in memory. We therefore recommend providing more system memory than a typical Unreal Engine project may require.
 
 | Component | Minimum | Recommended |
 | --- | --- | --- |
-| CPU | Unreal Engine 5.8 recommended specification | Unreal Engine 5.8 recommended specification or better |
-| GPU | Unreal Engine 5.8 recommended specification | Unreal Engine 5.8 recommended specification or better |
+| CPU | Recommended specification for your engine version | Recommended specification for your engine version or better |
+| GPU | Recommended specification for your engine version | Recommended specification for your engine version or better |
 | System memory | **32 GB RAM** | **64 GB RAM or more** |
 
 > **Memory notice**
@@ -202,6 +203,10 @@ When PlanetX encounters an unsupported visual element, it records the omission i
 
 If Proxy Bake finishes as **Completed With Warnings**, the Proxy itself was generated successfully, but some content may have been excluded. Please review the result and its warnings.
 
+### World Partition
+
+The editor can scan World Partition sources and bake partitioned proxies. Runtime entry into a World Partition ground level is unsupported. Use a non-partitioned ground level to test entry. See the [Electric Dreams measurements](/docs/en/benchmarks-1-1) for the scope of each test.
+
 ### Scope of runtime representations
 
 The Proxy and Runtime Preview used in Orbit are **visual data for distant representation**, not copies of the actual Ground Level.
@@ -229,7 +234,9 @@ For complex, large-scale Levels, adjust Proxy detail and the Bake source scope a
 
 ## Start Here — Same World Quick Start
 
-This is the official first-use and product-review path. It starts from Unreal Engine's built-in **Open World** Level template, saves that Level as `GroundLevel`, connects it to PlanetX as a **Same World Section**, and verifies the runtime transition into the actual Ground content.
+Create `GroundLevel` from the Unreal Engine **Open World** template, connect a **Same World Section** and bake your first proxy. This guide shows how representations change within one world.
+
+> This workflow bakes the landscape in the open editor world. Runtime entry into a World Partition ground level is unsupported. To test ground entry, start with a non-partitioned ground level. See [compatibility](/docs/en/compatibility-limitations) before choosing a map.
 
 When finished, you will have:
 
@@ -249,7 +256,7 @@ When finished, you will have:
 
 Please prepare:
 
-- An Unreal Engine 5.8 project with PlanetX installed and enabled
+- An Unreal Engine 5.7, 5.8 or 5.9 project with PlanetX installed and enabled
 
 You do not need a prepared Ground Level. Step 2 creates a new Level from Unreal Engine's built-in **Open World** template and saves it as `GroundLevel`. The Open World template supplies the reproducible Landscape source used by this guide. Step 11 then prepares the Player Actor used for the runtime transition test.
 
@@ -284,7 +291,7 @@ The first Proxy Bake automatically creates the required Section and Level Pair f
 
 Choose **File > New Level**, select Unreal Engine's built-in **Open World** template, and save it immediately as `GroundLevel`.
 
-The Open World template supplies a World Partition Landscape and is the reproducible Ground source used by this Quick Start. After this workflow succeeds, you can repeat it with your own gameplay Level.
+The Open World template provides a World Partition landscape for the editor bake. If you plan to test runtime entry, open your prepared non-partitioned ground level instead.
 
 Before opening Proxy Bake, confirm that the Level tab shows `GroundLevel` rather than `Untitled` and save once more.
 
@@ -838,6 +845,8 @@ Resolve Validation Errors before starting PIE. PlanetX may block PIE for certain
 
 ### 15. Verify the Orbit ↔ Ground transition in PIE
 
+If you followed the bake with the World Partition template, check the orbit preview. The ground entry steps below require a non-partitioned ground level.
+
 Select **Play** to start PIE.
 
 Open the **Runtime** Palette in PlanetX Mode, or press `Alt+2`. It shows the current Planet registration and transition state.
@@ -926,13 +935,13 @@ You can now refine the surface and environment in **Planet Asset Editor > Previe
 
 ## Installation
 
-PlanetX can be installed for Unreal Engine through Fab.
+**PlanetX 1.1.0 · In Fab review**. Check the version and engine options currently available on Fab. The previous release, [PlanetX 1.0.1](/docs/en/version-1-0), targets UE 5.8. See [Upgrading from 1.0.1](/docs/en/upgrade-1-1).
 
 ### Prerequisites
 
 Before installing PlanetX, please confirm the following environment:
 
-- Unreal Engine 5.8
+- Unreal Engine 5.7, 5.8 or 5.9 on 64-bit Windows
 - GeometryProcessing plugin
 - PCG plugin
 
@@ -946,7 +955,7 @@ PlanetX is configured to enable the required Unreal Engine plugins alongside it.
 2. Go to **Unreal Engine > Library**.
 3. Find PlanetX in your **Fab Library**.
 4. Select **Install to Engine**.
-5. Choose a supported Unreal Engine 5.8 installation.
+5. Choose the engine version your project uses. For a UE 5.7 project, install the 5.7 package.
 6. After installation completes, launch Unreal Editor.
 
 The Fab Library lists only the Unreal Engine versions supported by PlanetX as installation targets.
@@ -956,6 +965,8 @@ Open your project and confirm that PlanetX is enabled under **Edit > Plugins**. 
 ### Manual installation
 
 If you need to install a separately supplied PlanetX package without Fab, place it directly in the project's `Plugins` directory.
+
+Source packages do not contain precompiled binaries. Use the package for your engine version and install the C++ toolchain and Windows SDK it requires.
 
 1. Close Unreal Editor.
 2. Copy the PlanetX directory to:
@@ -3167,6 +3178,15 @@ The Game Instance facade provides:
 
 When controlling an actor directly, use AssignPreviewBakeData, LoadPreviewFromBakeData, SetPreviewVisible, UnloadPreview, and the renderable and component-count queries.
 
+### Preparing the first approach
+
+External Level endpoints on the Orbit side prepare the preview automatically. With **Preview Lead Distance** at 0 cm, preparation starts half an outer radius before the cylinder, up to 1 km early. A positive distance overrides the automatic range. Earlier preparation may use memory sooner. The transition boundary and player movement stay unchanged.
+
+1. Check that the player or camera enters the preload range. A request may not have started while you are still far away.
+2. If your game controls departure, poll **Get External Preview Status**. Begin the approach when `State` is `Ready` and `Renderable Content Ready` is true. Keep the game thread running so streaming can progress.
+3. Stop waiting on `Failed` or a timeout appropriate for your project. Check `Failure` and `Seconds Without Progress`. Keep the orbit view available or let the player retry.
+4. Start a fresh game session and compare the first and second descents. Earlier preparation can still leave rendering costs from dense instances and shader permutations.
+
 ### Presentation boundary
 
 Runtime Preview realizes proxy Static Meshes and baked ISM/HISM/Foliage instance batches under one root. It intentionally excludes gameplay-actor duplication, collision, navigation, and tick-based behavior.
@@ -3215,6 +3235,10 @@ Resolve binding validation before investigating presentation alpha.
 ## Preview Tab
 
 The **Preview** tab in the Planet Asset Editor authors the planet visual contract in a dedicated preview World. **Basic** exposes frequent controls; **Advanced** exposes generation and environment details.
+
+### Saving a Planet Asset
+
+In a source-controlled project, check out the Planet Asset before using **Apply & Build** to save changes. **Build Padding Material Preview** can still prepare the material while the Planet Asset is read-only. If a previous save failed, keep the generated files, obtain write access and retry **Apply & Build** with the same settings. PlanetX checks whether it can reuse the existing output. Include the linked visual and padding assets when sharing a project.
 
 ### Basic
 
@@ -4623,7 +4647,7 @@ Generated-mesh data, boundary reconstruction intermediates, bake passes, interna
 
 ### Plugin does not load
 
-Check `PlanetX.uplugin` and the project's EngineAssociation. The current baseline is UE 5.8 with Runtime and Editor modules. GeometryProcessing and PCG must be enabled, and the target-platform toolchain must be installed.
+Check `PlanetX.uplugin` and the project's EngineAssociation. Use the 5.7, 5.8 or 5.9 package that matches your project. The plugin includes Runtime and Editor modules. GeometryProcessing and PCG must be enabled, and the target-platform toolchain must be installed.
 
 Inspect the first module-load error in the Editor log. Later compile failures can be cascading results.
 
@@ -4645,6 +4669,20 @@ When multiple actors share one Planet ID, provide Planet Binding ID. The Section
 `EPlanetXActorSpatialLoadingPolicy::PlanetXManaged` keeps Orbit actors non-spatial. With `ActorManaged`, the project owns Is Spatially Loaded. Data Layers and Streaming Sources are not modified automatically. Use `GetActorSpatialLoadingPolicy`, `ShouldForceOwnerAlwaysLoaded`, and `ApplySpatialLoadingPolicyToOwner` when diagnosing the effective setting.
 
 ## Proxy Bake Issues
+
+### First External Level bake stops during save
+
+Check the actor name after `Generated RuntimePreviewWorld is impure` and the first failing pass. If `ChaosDebugDrawActor` appears during `PlanetAssetCommitAndSave` on UE 5.8.4, retry with the same settings on 1.1.0. It handles transient helpers without deleting the generated folder or changing a console variable. For other persistent actors, check their names, classes and origins.
+
+If the editor closed in `WriteGeneratedVisualSnapshot`, look for the first bake error before the crash. Keep the editor log, crash context and bake report. In 1.1.0 the report resolves the Planet Asset again after rollback.
+
+### Partition clipping area conservation failed
+
+For a small error near a boundary, retry on 1.1.0 with the original layout and grid. One reported 2 × 2 case measured 0.015240 cm² against a limit of 0.010000 cm². If it persists, record the source number, grid, error and allowance. Keep the check enabled so actual loss or duplication can be investigated.
+
+### Reporting a failure
+
+Remove private data and local paths. Include your UE and PlanetX versions, execution mode, presentation, quality, partition count, first failing pass and full error text. See the [1.1.0 release notes](/docs/en/version-1-1) for what we verified.
 
 ### Scan Sources is disabled
 
@@ -4746,25 +4784,199 @@ Memory reports runtime resources and budget; Resources reports counts; Proxy rep
 
 Record the reproduction World, Planet/Binding/Section IDs, asset validation, Proxy Bake revision and omissions, Travel Result error, and relevant Stat or Dump output. Review path data for sensitive information before external sharing.
 
-## PlanetX 1.0.2
+## PlanetX 1.1.0
 
-PlanetX 1.0.2 is the current Fab release. This guide covers Windows 64-bit projects in Unreal Engine 5.8.
+In Fab review · Win64 · Unreal Engine 5.7, 5.8 and 5.9. This update changes how PlanetX saves a bake, collects foliage and prepares the first descent.
 
-### Check your 1.0.2 installation
+### Should I bake again?
+
+Open a copy of your project and try the existing Planet Asset first. If its preview, ground and return trip look right, keep the bake. If you see gaps in foliage or a flat gray landscape, bake the affected section again to regenerate those files. A plugin update alone cannot restore instances that were never saved.
+
+[Upgrade checklist](/docs/en/upgrade-1-1) · [Electric Dreams measurements](/docs/en/benchmarks-1-1) · [PlanetX 1.0.1](/docs/en/version-1-0)
+
+### First bake of an External Level
+
+A UE 5.8.4 report helped us track down two failures in **Bake in Editor**. With a World Partition ground map, High quality, 236 sources and one output partition, the first save stopped at `PlanetAssetCommitAndSave`. On one attempt the editor then crashed while writing the failure report.
+
+- **Unexpected actor.** The generated preview world check now skips temporary engine helpers such as `ChaosDebugDrawActor`. It still blocks unexpected actors that would be saved. You can retry the original settings without deleting the generated folder or disabling Chaos drawing.
+- **Crash while writing the report.** Rollback can reload the Planet Asset. PlanetX resolves it again before `WriteGeneratedVisualSnapshot` reads it. We reproduced the blocked editor save and tested report writing after a forced failure. We did not reproduce the exact access violation on the original project.
+- **A separate 2 × 2 clipping failure.** Intersections retain their height and source edge through clipping. PlanetX still checks for gaps, overlap and reversed triangles. On a synthetic wall matching the reported error, the area difference fell from 0.015240144 to 0.000000410576 cm². We checked 10,053 synthetic inputs and two Electric Dreams maps. The original geometry was unavailable.
+
+For the exact messages and retry steps, see [Proxy Bake issues](/docs/en/proxy-bake-troubleshooting).
+
+### Source selection, geometry and storage
+
+- **Scan Sources** distinguishes helper components from visible content, respects explicit roles and records omissions. Inspect unfamiliar renderable components in Source Review. A new engine component may still need an adapter.
+- **PCG, ISM and HISM** use placement and parent information to keep repeated and nested instances distinct. An instance can contribute at a partition edge even if its pivot is outside. This recovered 110 missing instances in the Forest test. A separate nested Level Instance scene recovered all 32 previously missing placements.
+- **Landscape** prepares the materials used by the source components. The four Forest color textures that had baked to one neutral color contained distinct image data after regeneration.
+- **Repeated edits** can reuse unchanged instance pages. PlanetX packs transforms more tightly and checks landscape cache size and integrity. In one High bake on PCG Forest, time inside the plugin fell from 25.300 to 14.249 seconds. Peak working set rose slightly. [See the setup, output sizes and limits](/docs/en/benchmarks-1-1).
+- **Cancel or retry.** PlanetX stages output and checks which files belong to the job before cleanup. Tested failures and cancellation preserved the earlier files. If a disk write or rollback fails, keep the report and check the saved references before retrying.
+
+### Planet Asset Editor and PlanetX Mode
+
+- Focus a selected section with **F**. The editor distinguishes a stale link from missing files and points to repair, restore or rebake as appropriate. Restore missing referenced assets from the same revision first.
+- **Build Padding Material Preview** can recover an empty package after a failed load. Existing files and unsaved edits stay protected. **Apply & Build** tells you when the Planet Asset needs to be checked out before saving.
+- If only a generated material revision path changes, a compatible single slot can show the current proxy surface at runtime. Run **Apply & Build** and save to rebuild the boundary blend. Compare **Reduce Edge Streaks** with the default before adopting it, since it can change contrast and color.
+
+### Orbit, Transition and Ground
+
+- External Level previews start earlier with the default lead distance. Ready groups can appear while others stream in. Terrain LOD changes in stages and the handoff checks ground, proxy and rendering readiness. This also addresses a dark first ground view seen on UE 5.7. Fast approaches can still show progressive loading or long frames.
+- Multiple placements of one planet keep separate preview state. Previews follow a moved planet. If an arrival times out, use **Get Last Travel Attempt** to inspect the cause.
+- For Movie Render Queue, use the section preparation time observed in PIE as a starting point for **Engine Warm Up Count**. Check the first frame of each shot at the target quality level.
+
+[Preparing the first approach](/docs/en/runtime-preview-budget) · [Preview and material editing](/docs/en/visual-editor) · [Known issues](/known-issues)
+
+### Engine versions and packaging
+
+Win64 builds were tested on UE 5.7.4, 5.8.4 and 5.9.0. Each package passed 47 automated checks, including three with expected warnings, and loaded all 24 supplied assets. The cooker requests the default sphere and space background for a runtime-spawned Environment. The large-map runs and packaged travel checks used earlier development builds.
+
+World Partition maps can supply bake input. Runtime entry into a World Partition ground level remains unsupported. Keep PCG output generated and saved before building. See [Compatibility and limitations](/docs/en/compatibility-limitations).
+
+## Electric Dreams benchmarks
+
+One PCG Forest bake took 25.300 seconds with PlanetX 1.0.1 and 14.249 seconds with a 1.1.0 development build. Most of the difference was in generation and saving.
+
+### What we compared
+
+These are two recorded runs, **one per build**. We did not repeat this comparison on the final Fab packages. The numbers describe this scene and machine. They do not predict the speed of your project.
+
+![Approaching the tree canopy in ElectricDreams_PCGForest with PlanetX](/images/docs/ed-forest.png)
+
+LabX captured this approach separately in Unreal Engine using [Electric Dreams Environment by Epic Games](https://dev.epicgames.com/documentation/en-us/unreal-engine/electric-dreams-environment-in-unreal-engine). The sample is available separately from PlanetX.
+
+| Setting | Forest bake |
+| --- | --- |
+| Ground level | `ElectricDreams_PCGForest` |
+| Engine | UE 5.8.4, Win64, DirectX 12, Shader Model 6 |
+| Proxy Bake | Bake in External Process · External Level · High |
+| Source mode | Original Actors · 411 accepted sources · 8 output partitions |
+| Starting state | Same job and matching SHA-256 hashes for the ground map, orbit map and Planet Asset. No existing bake output in either copy. |
+| Result | Both saved with `CompletedWithWarnings`. A brush and an oversized mesh were excluded in both runs. |
+
+### Test machine
+
+| Component | LabX workstation |
+| --- | --- |
+| CPU | Intel Core i5-13600KF · 14 cores / 20 threads |
+| GPU | NVIDIA GeForce RTX 4070 · 12 GB VRAM |
+| System memory | 32 GiB |
+| Operating system | Windows 11 Pro · build 26300 |
+| Graphics driver | NVIDIA 621.40 in a Forest test log |
+| Storage | WD_BLACK SN850X 2 TB NVMe, checked on the workstation after testing |
+
+The CPU, GPU, memory and Windows build match our Forest logs. We did not separately verify the drive and driver for each timed run. These specifications describe our machine. See [compatibility](/docs/en/compatibility-limitations) for installation requirements.
+
+### Time, files and memory
+
+| Metric | 1.0.1 | 1.1.0 candidate | Change |
+| --- | ---: | ---: | ---: |
+| Plugin bake, EndToEnd | 25.300 s | 14.249 s | −43.7% |
+| Scan and plan | 7.648 s | 7.291 s | −4.7% |
+| Generate and save | 17.796 s | 7.089 s | −60.2% |
+| External process, start to exit | 45.812 s | 35.276 s | −23.0% |
+| New files | 152 | 64 | −88 files |
+| Size of new files | 290.876 MB | 121.999 MB | −58.1% |
+| Peak working set | 5.652 GiB | 5.669 GiB | +0.3% |
+| Highest sampled private bytes | 9.683 GiB | 9.807 GiB | +1.3% |
+
+**Time.** EndToEnd is the plugin timer. The stage intervals overlap. Do not add them. The process timer also includes engine startup and shutdown. The runs took place on different dates with different Derived Data Cache states. After saving, 1.0.1 exited with code 1 during a Landscape diagnostic. The candidate exited with code 0. Treat the process times with particular caution.
+
+**Storage.** We counted newly created files, excluding the one Planet Asset rewritten in each run. The exact totals were 290,875,990 and 121,999,298 bytes. One MB is 1,000,000 bytes. The figures do not measure project size, the installer or a cooked game.
+
+**Memory.** The working set measures resident process memory. We also sampled private bytes about every 250 ms, with 154 and 125 samples respectively. One GiB is 1,073,741,824 bytes. Neither measure showed a reduction. Percentages use unrounded values relative to 1.0.1.
+
+### Did the smaller output lose detail?
+
+We compared the accepted input against the saved records and reopened the landscape color textures.
+
+| Check | 1.0.1 | 1.1.0 candidate |
+| --- | ---: | ---: |
+| Stored ISM instances out of 572,150 | 572,040 | 572,150 |
+| Missing at boundaries | 110 | 0 |
+| Instances in excess of the source count | 0 | 0 |
+| Distinct RGB checksums across four landscape textures | 1 | 4 |
+
+All four older textures contained a uniform neutral color. No pixels matched that neutral-color test after regeneration. Counts and checksums cannot establish that every transform, material or pixel is correct. We checked nested Level Instances separately.
+
+### A separate first-descent test
+
+![First descent toward the rocks and trees in ElectricDreams_PCGCloseRange](/images/docs/ed-close-range.png)
+
+LabX capture of Epic Games’ [Electric Dreams Environment](https://www.fab.com/listings/d79688f5-29be-4fb2-a650-2d4a813f5306) in Unreal Engine. This frame shows the approach on `ElectricDreams_PCGCloseRange`.
+
+We compared **two development builds of 1.1.0** before and after earlier preview preparation. We used the same path in UE 5.8.4 game mode, D3D12 SM6, Epic quality, 960 × 540, with 170 frames in orbit. We left lead distance at its default and did not pause the player for readiness.
+
+| First descent | Earlier build | Updated build | Updated repeat |
+| --- | ---: | ---: | ---: |
+| Frames with zero visible instances | 69 / 82 | 0 / 82 | 0 / 82 |
+| Frames with partial coverage | 13 / 82 | 82 / 82 | 31 / 82 |
+| Frames with full coverage | 0 / 82 | 0 / 82 | 51 / 82 |
+| Time waiting for ground readiness | 1,205 ms | 1,063 ms | 298 ms |
+| 95th percentile tick time | 30.9 ms | 50.4 ms | 40.2 ms |
+
+Trees appeared earlier. On the first updated run, all 82 approach frames still had partial coverage. Waiting time sums ticks where the transition had reached full ground weight but the ground was still preparing, including the landing hold. Tick times include screen capture and increased at the 95th percentile. These runs do not demonstrate an FPS gain or eliminate all pop-in.
+
+On the ground, we counted 49,487 ISM and 64 HISM instances in each sampled frame. This scene had no nested Level Instances.
+
+### How to compare your own project
+
+1. Make two copies of the same input revision. Match the engine, settings, source roles and partition plan. Keep your working bake safe.
+2. Compare fresh outputs separately from incremental rebuilds. Record the cache state and keep warm runs separate from cold runs.
+3. Use the same timer in both logs. Record warnings and process exit codes. Repeat each case several times and compare medians.
+4. Check the saved instance counts and colors. Travel the same route twice at the target resolution and quality. Record the first descent separately from the return.
+
+[What changed in 1.1.0](/docs/en/version-1-1) · [Upgrade checklist](/docs/en/upgrade-1-1) · [Image credits](/docs/en/third-party-notices)
+
+## Upgrading from PlanetX 1.0.1
+
+PlanetX 1.1.0 · In Fab review. Check the version offered for your engine on Fab and confirm the installed version under **Edit → Plugins** before following these steps.
+
+### Keep a working copy
+
+1. Save and close the editor. Back up the project or record a source-control revision containing the maps, Planet Assets, proxies, generated materials and runtime visuals together.
+2. Install the matching Win64 plugin for UE 5.7, 5.8 or 5.9 in a copy of the project. Enable GeometryProcessing and PCG. Keep the original engine version for your first check where possible.
+3. Open the existing Planet Asset. Check **Preview** and run **Full Validate** in Diagnostics before changing source roles or saving new output.
+
+In a UE 5.8 sample baked with 1.0.1, all 33 tracked files were preserved when tested on UE 5.8 and 5.9. We did not try to open those 5.8 assets in 5.7. Install the 5.7 plugin for a native 5.7 project. It cannot downgrade newer engine assets.
+
+### Which action fits the symptom?
+
+| What you see | Next step |
+| --- | --- |
+| Preview, material and round trip look correct | Keep the existing bake. |
+| First External Level save stopped on `ChaosDebugDrawActor` | Retry the original grid and quality on 1.1.0. Keep the generated folder intact. |
+| Gaps along partition edges or neutral gray terrain | Check the source and saved PCG output. Run **Scan Sources**, review exclusions and bake the affected section again. |
+| A missing package or mismatched revision | Restore the matching files first, then run **Full Validate**. If only a transition mesh is missing and the source and saved information match, use **Repair in Editor** when offered. |
+| Material changed after a rebake | Check the slot in Preview. Check out the Planet Asset, run **Build Padding Material Preview**, then **Apply & Build** and save. |
+| Read-only asset or unsaved changes | Resolve checkout or save the intended edits first. Keep unrelated edits and packages intact. |
+| Commit and rollback both failed | Stop. Preserve the log and files. Compare the Planet Asset and manifest on disk with the last good revision before another write. |
+
+### Validate before replacing the original
+
+- Check orbit, descent, landing and return twice in PIE. Look for missing foliage, a surface color change, a stale boundary blend and delays on the first visit.
+- Start with the default **Preview Lead Distance** of 0 cm. External Level previews begin half an outer radius early, capped at 1 km. An explicit positive value takes precedence. Earlier requests can use memory sooner.
+- Check the same route in a packaged Win64 build at the target scalability level. Confirm the background, travel destination and first rendered frame. The World Partition ground-entry restriction still applies.
+- If you need to roll back, restore the original project, generated files, engine and plugin together. Keep the trial copy until you have checked the original.
+
+[Install the plugin](/docs/en/installation) · [Proxy Bake issues](/docs/en/proxy-bake-troubleshooting) · [1.0.1 release notes](/docs/en/version-1-0)
+
+## PlanetX 1.0.1
+
+Released August 23, 2026 for UE 5.8 on Win64. This update improved the external bake monitor, transform editing in PlanetX Mode and actor visibility across presentations.
+
+[What changed in 1.1.0](/docs/en/version-1-1) · [Upgrading from 1.0.1](/docs/en/upgrade-1-1)
+
+### Check your installation
 
 Open **Edit → Plugins** in Unreal Editor and check the PlanetX version. Enable **GeometryProcessing** and **PCG**. If you moved a project, check that the proxies and generated materials referenced by each Planet Asset came with it.
 
-### 1.0.1
-
-**Released** August 23, 2026
-
-#### Fixes
+### Fixes
 
 - **External Browser Monitor:** a missing browser acknowledgement no longer makes the Monitor endpoint or an external bake appear to have failed. Browser launch is best-effort and the endpoint remains available for recovery.
 - **PlanetX Mode transform gizmo:** ordinary Actors and multi-selection now fall back to Unreal Engine's native transform gizmo. PlanetX keeps its specialized gizmo for one selected Actor with a Coordinate Component.
 - **Global presentation:** `UPlanetXCoordinateComponent` now exposes **Presentation Scope**. Set it to **Global** when an Actor must remain visible in Ground, Orbit, and Transition. This is presentation-only; its Representation Domain, coordinates, Proxy Bake eligibility, and physical-frame ownership do not change.
 
-#### Compatibility note
+### Compatibility note
 
 - Existing content remains **Domain Only** by default and preserves its prior presentation behavior.
 - Use **Global** only for Actors that intentionally need their authored presentation preserved across all three states.
@@ -4829,3 +5041,11 @@ Solar System Scope and INOVE do not endorse, sponsor, or officially support Plan
 ### Everything else
 
 Apart from the planet surface textures and the space background texture identified above, PlanetX uses no third-party works. All other source code, Materials, Meshes, icons, documentation, and Proxy Bake Monitor web resources were authored by LabX. The documentation site loads no external scripts, fonts, or stylesheets and works without a network connection.
+
+### Electric Dreams images and test scenes
+
+The PCG Forest and PCG Close Range views in the [benchmarks](/docs/en/benchmarks-1-1) and release notes use [Electric Dreams Environment by Epic Games](https://www.fab.com/listings/d79688f5-29be-4fb2-a650-2d4a813f5306). LabX captured these views with PlanetX in Unreal Engine. The sample project and its source assets are available separately and are excluded from the plugin.
+
+PlanetX uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.
+
+Unreal® Engine © 1998–2026 Epic Games, Inc. All rights reserved. LabX developed PlanetX independently of Epic Games.

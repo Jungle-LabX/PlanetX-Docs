@@ -2,6 +2,14 @@
 
 Quick answers to common PlanetX product, editor, runtime, and documentation questions.
 
+## Do I have to rebake everything for 1.1.0?
+
+Try the existing bake first. Regenerate the affected sections to recover landscape colors or missing boundary instances. See the [upgrade checklist](/docs/en/upgrade-1-1) for material updates and file recovery.
+
+## Will my level bake faster by the same amount?
+
+The result depends on your inputs, cache and machine. See the [Electric Dreams measurements](/docs/en/benchmarks-1-1) for timing, output size and memory on 1.0.1 and a 1.1.0 development build.
+
 ## Is PlanetX a runtime planet generator?
 
 PlanetX connects an authored Unreal Engine Level to a curved planet surface and a baked proxy representation. It does not replace the original Ground gameplay content or generate a complete Game World at runtime.
@@ -30,7 +38,7 @@ In the editor, you can scan World Partition sources and bake partitions. Runtime
 
 ## Which Unreal Engine versions are supported?
 
-PlanetX 1.0.2 targets Unreal Engine 5.8 and Win64, and requires GeometryProcessing and PCG. Review [Compatibility and Limitations](/docs/en/compatibility-limitations) before integrating it into a project.
+PlanetX 1.1.0 ({{releaseStatus}}) targets UE 5.7, 5.8 and 5.9 on Win64. The previous release, [PlanetX 1.0.1](/docs/en/version-1-0), targets UE 5.8. GeometryProcessing and PCG are required. See [Compatibility and limitations](/docs/en/compatibility-limitations).
 
 ## What should I include in a problem report?
 

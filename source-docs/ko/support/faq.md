@@ -2,6 +2,14 @@
 
 PlanetX 제품, Editor, Runtime, 기술 문서에 관해 자주 묻는 질문을 정리합니다.
 
+## 1.1.0으로 바꾸면 전부 다시 베이크해야 하나요?
+
+정상적인 기존 베이크는 그대로 확인해 보세요. 지형 색이나 경계 식생을 다시 생성하려면 해당 섹션을 재베이크하세요. [증상별 작업](/docs/ko/upgrade-1-1)에서 재질 갱신과 파일 복구 방법도 확인할 수 있습니다.
+
+## 내 레벨에서도 베이크 시간이 같은 비율로 줄어드나요?
+
+입력, 캐시 상태와 장비에 따라 달라집니다. [Electric Dreams 측정 조건](/docs/ko/benchmarks-1-1)에서 1.0.1과 1.1.0 개발 빌드의 시간, 파일 수와 메모리를 비교하세요.
+
 ## PlanetX는 Runtime 행성 생성기인가요?
 
 PlanetX는 제작한 Unreal Engine Level을 곡면 행성 표면 및 Bake된 Proxy 표현과 연결합니다. 기존 Ground Gameplay 콘텐츠를 대체하거나 완전한 Game World를 Runtime에 자동 생성하지 않습니다.
@@ -30,7 +38,7 @@ PlanetX는 제작한 Unreal Engine Level을 곡면 행성 표면 및 Bake된 Pro
 
 ## 어떤 Unreal Engine 버전을 지원하나요?
 
-PlanetX 1.0.2은 Unreal Engine 5.8과 Win64를 대상으로 하며 GeometryProcessing 및 PCG가 필요합니다. 프로젝트에 통합하기 전에 [호환성과 제한사항](/docs/ko/compatibility-limitations)을 확인하세요.
+PlanetX 1.1.0({{releaseStatus}})은 Win64의 UE 5.7, 5.8, 5.9를 대상으로 합니다. 이전 버전인 [PlanetX 1.0.1](/docs/ko/version-1-0)은 UE 5.8용입니다. GeometryProcessing과 PCG가 필요합니다. [호환성과 제한 사항](/docs/ko/compatibility-limitations)을 확인하세요.
 
 ## 문제 보고에 무엇을 포함해야 하나요?
 

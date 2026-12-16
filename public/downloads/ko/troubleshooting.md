@@ -2,7 +2,7 @@
 
 ## 플러그인이 로드되지 않음
 
-`PlanetX.uplugin`과 프로젝트의 EngineAssociation을 확인합니다. 현재 기준은 UE 5.8이며 Runtime과 Editor 두 모듈이 있습니다. GeometryProcessing과 PCG 플러그인이 활성화되고 대상 플랫폼 toolchain이 설치되어야 합니다.
+`PlanetX.uplugin`과 프로젝트의 EngineAssociation을 확인합니다. 프로젝트의 UE 버전과 같은 5.7, 5.8 또는 5.9용 패키지를 선택하세요. 플러그인에는 Runtime과 Editor 모듈이 있습니다. GeometryProcessing과 PCG 플러그인이 활성화되고 대상 플랫폼 toolchain이 설치되어야 합니다.
 
 Editor 로그에서 module load 실패의 첫 오류를 확인하세요. 이후 compile 오류는 연쇄 결과일 수 있습니다.
 

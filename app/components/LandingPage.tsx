@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { DocLanguage } from "@/content/docs";
-import { assetRoot, currentRelease, links, upcomingRelease } from "@/content/release";
+import { assetRoot, inReview, links, release, releaseTitle } from "@/content/release";
 import { SiteHeader } from "./SiteHeader";
 import { ReleaseAnnouncement } from "./ReleaseAnnouncement";
 import { FlightMesh } from "./FlightMesh";
@@ -37,7 +37,7 @@ const intro = {
       ["한 월드 안에서 이동", "궤도와 지표를 하나의 월드에 두고 표현을 전환합니다. 처음 왕복을 만들어 볼 때 권장합니다.", "Same World 시작하기"],
       ["두 레벨을 연결", "궤도와 지표 레벨을 따로 관리할 때 위치와 방향, 이동 정보를 프로젝트의 레벨 로딩 코드로 넘깁니다.", "Level Handoff 시작하기"],
     ],
-    current: "현재 버전", compatibility: "설치 전 확인할 사항",
+    current: inReview ? "현재 공개 버전" : "이전 버전", compatibility: "설치 전 확인할 사항",
     requirements: ["대상 환경", "필수 플러그인", "World Partition"],
     partition: "에디터에서 소스를 검색하고 구역을 나눠 베이크할 수 있습니다. 런타임에 World Partition 지표로 진입하는 기능은 지원하지 않습니다.",
     limits: "지원 범위와 제한 사항", notes: "릴리스 노트",
@@ -70,7 +70,7 @@ const intro = {
       ["Travel within one world", "Keep the planet and ground in one world and switch between representations. Start here for your first round trip.", "Start with Same World"],
       ["Connect two levels", "Keep orbit and ground in separate levels. Pass position, orientation and movement to your project’s level loader.", "Start with Level Handoff"],
     ],
-    current: "Current release", compatibility: "Before you install",
+    current: inReview ? "Current release" : "Previous release", compatibility: "Before you install",
     requirements: ["Platform", "Required plugins", "World Partition"],
     partition: "Scan sources and bake partitions in the editor. Runtime entry into a World Partition ground level is not supported.",
     limits: "Compatibility and limitations", notes: "Release notes",
@@ -161,8 +161,8 @@ export function LandingPage() {
         </section>
         <div className="editorial">
           <div className="version-row">
-            <Link href={currentRelease.href}>{text.current} <strong>PlanetX {currentRelease.version}</strong></Link>
-            <a href="#upcoming">PlanetX {upcomingRelease} <span lang="en">Coming Soon</span><span aria-hidden="true">↓</span></a>
+            <Link href={guide("version-1-0")}>{text.current} <strong>PlanetX {release.previous}</strong></Link>
+            <a href="#upcoming">PlanetX {release.version} <span>{release.status[language]}</span><span aria-hidden="true">↓</span></a>
           </div>
           <FlightMesh language={language} {...position} onChange={setPosition} />
           <section className="workflow section-grid" aria-labelledby="workflow-title">
@@ -207,18 +207,18 @@ export function LandingPage() {
           </section>
           <section className="requirements section-grid" aria-labelledby="requirements-title">
             <div>
-              <p className="kicker">PlanetX {currentRelease.version}</p>
+              <p className="kicker">{releaseTitle(language)}</p>
               <h2 id="requirements-title">{text.compatibility}</h2>
               <p>{text.included}</p>
               <a className="outbound" href={links.demo} target="_blank" rel="noreferrer">{text.demo}</a>
             </div>
             <div>
               <dl className="lined-list">
-                {[`${currentRelease.engine} · ${currentRelease.platform}`, "GeometryProcessing, PCG", text.partition].map((desc,i) =>
+                {[`${release.engine} · ${release.platform}`, "GeometryProcessing, PCG", text.partition].map((desc,i) =>
                   <div key={i}><dt>{text.requirements[i]}</dt><dd>{desc}</dd></div>)}
               </dl>
               <div className="row-links"><Link className="arrow" href={guide("compatibility-limitations")}>{text.limits}</Link>
-                <Link className="arrow" href={currentRelease.href}>{text.notes}</Link></div>
+                <Link className="arrow" href={release.href}>{text.notes}</Link></div>
             </div>
           </section>
           <ReleaseAnnouncement language={language} />

@@ -1,6 +1,6 @@
 # PlanetX 공식 문서
 
-Version 1.0.2 · Last reviewed 2026-08-23
+Version 1.1.0 · Fab 심사 중 · 검토일 2026-12-17
 
 ## PlanetX 문서에 오신 것을 환영합니다!
 
@@ -145,26 +145,27 @@ PlanetX를 사용하기 전에 지원하는 Unreal Engine 버전과 플랫폼, P
 
 | 항목 | 지원 범위 |
 | --- | --- |
-| 플러그인 버전 | 1.0.2 |
-| Unreal Engine | Unreal Engine 5.8 |
+| 플러그인 버전 | 1.1.0 · Fab 심사 중 |
+| Unreal Engine | 5.7, 5.8, 5.9 |
 | 지원 플랫폼 | Windows 64-bit (Win64) |
 | 필수 플러그인 | GeometryProcessing, PCG |
 | 콘텐츠 포함 | 지원 |
-| World Partition | 에디터에서 소스 검색과 분할 베이크를 지원합니다. 런타임 지표 진입은 지원하지 않습니다. |
 
 PlanetX의 행성 제작, Proxy Bake, Planet Asset Editor의 **Preview** 탭 등의 제작 도구는 Unreal Editor에서 사용합니다.  
 완성된 게임에서는 필요한 Planet Asset과 Bake된 행성 및 Proxy 데이터를 Runtime에서 사용합니다.
 
+Win64에서 UE 5.7.4, 5.8.4, 5.9.0으로 각각 빌드와 실행을 확인했습니다. UE 5.8의 기존 1.0.1 샘플은 5.8과 5.9에서 다시 열었습니다. 이전 엔진에서 새 버전으로 저장한 프로젝트를 열 수 있다고 가정하지 마세요. 업그레이드 전 프로젝트 사본과 베이크 결과를 보관하세요.
+
 ### 권장 시스템 사양
 
-PlanetX는 Unreal Engine Editor 위에서 동작하므로 CPU와 GPU는 기본적으로 **Unreal Engine 5.8의 권장 시스템 사양 이상**을 권장합니다.
+PlanetX는 Unreal Engine Editor 위에서 동작하므로 CPU와 GPU는 기본적으로 **사용할 엔진 버전의 권장 시스템 사양 이상**을 권장합니다.
 
 다만 Proxy Bake와 Planet Asset Editor의 **Preview** 탭에서는 큰 Level의 Geometry와 중간 생성 데이터를 메모리에 유지하는 작업이 발생할 수 있으므로, 일반적인 Unreal Engine 프로젝트보다 충분한 시스템 메모리를 확보하는 것을 권장합니다.
 
 | 항목 | 최소 사양 | 권장 사양 |
 | --- | --- | --- |
-| CPU | Unreal Engine 5.8 권장 사양 기준 | Unreal Engine 5.8 권장 사양 이상 |
-| GPU | Unreal Engine 5.8 권장 사양 기준 | Unreal Engine 5.8 권장 사양 이상 |
+| CPU | 사용할 엔진 버전 권장 사양 기준 | 사용할 엔진 버전 권장 사양 이상 |
+| GPU | 사용할 엔진 버전 권장 사양 기준 | 사용할 엔진 버전 권장 사양 이상 |
 | 시스템 메모리 | **32 GB RAM** | **64 GB RAM 이상** |
 
 > **⚠️ 메모리 안내**  
@@ -200,6 +201,10 @@ PCG로 생성된 Static Mesh나 Instance, Level Instance, Packed Level Actor, HL
 
 Proxy Bake가 **Completed With Warnings**로 완료되었다면 Proxy 생성 자체는 성공했지만 일부 콘텐츠가 제외되었을 수 있으므로 결과와 경고 내용을 확인하는 것을 권장합니다.
 
+### World Partition 사용 범위
+
+에디터에서 World Partition 소스를 스캔하고 프록시를 분할 베이크할 수 있습니다. 런타임에 World Partition 지표 레벨로 진입하는 기능은 지원하지 않습니다. 지표 진입을 시험할 때는 비분할 지표 레벨을 사용하세요. [Electric Dreams 시험](/docs/ko/benchmarks-1-1)에서 확인한 범위는 각 측정 조건을 참고하세요.
+
 ### Runtime 표현의 범위
 
 Orbit에서 사용하는 Proxy와 Runtime Preview는 실제 Ground Level을 복제한 것이 아니라 **원거리 표현을 위한 시각 데이터**입니다.
@@ -227,7 +232,9 @@ Level Handoff를 사용하는 경우에도 Level을 불러오는 방식이나 Pa
 
 ## 여기서 시작 — Same World 빠른 시작
 
-이 문서는 공식 첫 사용 및 제품 검토 경로입니다. Unreal Engine의 기본 **Open World** Level 템플릿으로 시작해 Level을 `GroundLevel`로 저장하고, 이를 PlanetX의 **Same World Section**으로 연결한 뒤 실제 Ground 콘텐츠와의 런타임 전환을 확인합니다.
+Unreal Engine의 **Open World** 템플릿으로 `GroundLevel`을 만들고 **Same World Section**에 연결해 첫 프록시를 베이크합니다. 같은 월드에서 표현이 전환되는 과정을 살펴봅니다.
+
+> 여기서는 에디터에 연 월드의 Landscape를 베이크합니다. 별도의 World Partition 지표 레벨로 런타임에 진입하는 기능은 지원하지 않습니다. 실제 진입을 시험하려면 처음부터 World Partition을 사용하지 않는 지표 레벨을 준비하세요. [지원 범위](/docs/ko/compatibility-limitations)를 먼저 확인하세요.
 
 완료하면 다음과 같은 구성이 만들어집니다.
 
@@ -247,7 +254,7 @@ Level Handoff를 사용하는 경우에도 Level을 불러오는 방식이나 Pa
 
 다음 항목을 준비해 주세요.
 
-- PlanetX가 설치되고 활성화된 Unreal Engine 5.8 프로젝트
+- PlanetX가 설치되고 활성화된 Unreal Engine 5.7, 5.8 또는 5.9 프로젝트
 
 미리 준비한 Ground Level은 필요하지 않습니다. 2단계에서 Unreal Engine의 기본 **Open World** 템플릿으로 새 Level을 만들고 `GroundLevel`로 저장합니다. 이 템플릿의 Landscape를 재현 가능한 Source로 사용하며, 런타임 전환 테스트에 필요한 Player Actor는 11단계에서 준비합니다.
 
@@ -282,7 +289,7 @@ Level Handoff를 사용하는 경우에도 Level을 불러오는 방식이나 Pa
 
 **File > New Level**을 선택하고 Unreal Engine의 기본 **Open World** 템플릿을 연 뒤 즉시 `GroundLevel`로 저장합니다.
 
-Open World 템플릿에는 World Partition Landscape가 포함되어 있으며, 이 빠른 시작에서는 동일한 결과를 재현하기 위한 Ground Source로 사용합니다. 이 흐름을 성공한 뒤에는 프로젝트의 실제 Gameplay Level에서도 같은 과정을 반복할 수 있습니다.
+Open World의 Landscape를 베이크 입력으로 사용할 수 있습니다. 런타임 진입을 시험하는 경우에는 준비한 비분할 지표 레벨을 대신 엽니다.
 
 Proxy Bake를 열기 전에 Level 탭이 `Untitled`가 아니라 `GroundLevel`인지 확인하고 한 번 더 저장하세요.
 
@@ -891,6 +898,8 @@ Validation Error가 있다면 PIE로 넘어가기 전에 먼저 해결하세요.
 
 ### 15. PIE에서 Orbit ↔ Ground 전환 확인하기
 
+World Partition 템플릿으로 베이크를 따라왔다면 궤도 프리뷰까지 확인하세요. 아래 지표 진입 절차는 비분할 지표 레벨을 사용합니다.
+
 이제 **Play**를 눌러 PIE를 시작합니다.
 
 PlanetX Mode의 **Runtime** Palette를 엽니다.
@@ -985,13 +994,13 @@ Orbit ↔ Ground
 
 ## 설치
 
-PlanetX는 Fab을 통해 Unreal Engine에 설치할 수 있습니다.
+**PlanetX 1.1.0 · Fab 심사 중**. 먼저 Fab에 표시되는 버전과 엔진 지원 범위를 확인하세요. 이전 공개 버전인 [PlanetX 1.0.1](/docs/ko/version-1-0)은 UE 5.8용입니다. [기존 프로젝트 업그레이드](/docs/ko/upgrade-1-1)를 참고하세요.
 
 ### 사전 조건
 
 PlanetX를 설치하기 전에 다음 환경을 확인해 주세요.
 
-- Unreal Engine 5.8
+- Windows 64비트에서 Unreal Engine 5.7, 5.8 또는 5.9
 - GeometryProcessing 플러그인
 - PCG 플러그인
 
@@ -1005,7 +1014,7 @@ PlanetX는 필요한 Unreal Engine 플러그인을 함께 활성화하도록 구
 2. **Unreal Engine > Library**로 이동합니다.
 3. **Fab Library**에서 PlanetX를 찾습니다.
 4. **Install to Engine**을 클릭합니다.
-5. PlanetX를 사용할 Unreal Engine 5.8 설치를 선택합니다.
+5. 프로젝트에서 사용하는 엔진과 같은 버전을 선택합니다. 예를 들어 UE 5.7 프로젝트에는 5.7용 플러그인을 설치합니다.
 6. 설치가 완료되면 Unreal Editor를 실행합니다.
 
 Fab Library에는 PlanetX가 지원하는 Unreal Engine 버전만 설치 대상으로 표시됩니다.
@@ -1016,6 +1025,8 @@ Fab Library에는 PlanetX가 지원하는 Unreal Engine 버전만 설치 대상�
 ### 수동 설치
 
 Fab을 사용하지 않고 별도로 제공된 PlanetX 패키지를 설치해야 하는 경우에는 프로젝트의 `Plugins` 디렉터리에 직접 설치할 수 있습니다.
+
+소스 패키지에는 미리 컴파일한 바이너리가 없습니다. 프로젝트와 같은 엔진 버전의 패키지를 준비하고 해당 버전에서 사용할 수 있는 C++ 빌드 도구와 Windows SDK를 설치하세요.
 
 1. Unreal Editor를 종료합니다.
 2. PlanetX 디렉터리를 다음 위치에 복사합니다.
@@ -3372,6 +3383,15 @@ Game Instance facade는 다음을 제공합니다.
 
 직접 Actor를 사용할 때는 AssignPreviewBakeData, LoadPreviewFromBakeData, SetPreviewVisible, UnloadPreview와 renderable/component count query를 사용합니다.
 
+### 첫 진입 준비
+
+External Level의 Orbit 쪽 Transition Endpoint는 기본값 **Preview Lead Distance** 0 cm에서 자동으로 프리뷰 준비를 시작합니다. 외곽 원통 반경의 절반만큼 앞에서 시작하며 자동 거리는 최대 1 km입니다. 양수 값을 지정하면 그 거리를 사용합니다. 가까이 진입할수록 더 이른 시점부터 메모리가 필요할 수 있습니다. 이동 경계는 그대로이며 플레이어가 멈추지 않습니다.
+
+1. 플레이어나 카메라가 미리 로드할 범위에 들어오는지 확인하세요. 멀리 떨어져 있으면 아직 요청이 시작되지 않을 수 있습니다.
+2. 출발 시점을 제어할 수 있다면 **Get External Preview Status**를 주기적으로 확인하세요. `State`가 `Ready`이고 `Renderable Content Ready`가 참일 때 접근을 시작합니다. 게임 스레드를 멈추면 비동기 로딩도 진행되지 않습니다.
+3. `Failed` 또는 프로젝트에서 정한 제한 시간에 도달하면 대기를 끝내고 `Failure`와 `Seconds Without Progress`를 확인하세요. 궤도 화면을 유지하거나 다시 시도할 수 있게 하세요.
+4. 게임을 새로 실행해 첫 하강과 두 번째 하강을 비교하세요. 준비 시간을 앞당겨도 높은 인스턴스 밀도와 셰이더 조합에 따른 렌더링 부하는 남을 수 있습니다.
+
 ### 표현 범위
 
 Runtime Preview는 Proxy Static Mesh, baked ISM/HISM/Foliage instance batch를 하나의 root 아래에 만듭니다. gameplay Actor 복제, collision, navigation, tick 기반 동작은 의도적으로 포함하지 않습니다.
@@ -3420,6 +3440,10 @@ Orbit cloud/atmosphere render quality와 tracing override는 Apply/Restore 쌍�
 ## Preview 탭
 
 Planet Asset Editor의 **Preview** 탭은 전용 미리보기 World에서 Planet visual contract를 제작합니다. **Basic**은 자주 쓰는 항목, **Advanced**는 생성·환경 세부 설정을 제공합니다.
+
+### Planet Asset 저장
+
+소스 제어를 사용하는 프로젝트에서는 **Apply & Build**로 변경 사항을 저장하기 전에 Planet Asset을 체크아웃하세요. Planet Asset이 읽기 전용이어도 **Build Padding Material Preview**로 머티리얼을 준비할 수 있습니다. 저장에 실패했다면 생성 파일을 유지하고 쓰기 권한을 확보한 다음 같은 설정으로 **Apply & Build**를 다시 실행하세요. 기존 결과를 재사용할 수 있는지 확인합니다. 프로젝트를 공유할 때는 연결된 비주얼과 패딩 에셋도 포함하세요.
 
 ### Basic
 
@@ -4828,7 +4852,7 @@ PublicDependencyModuleNames.AddRange(new[] { "PlanetX" });
 
 ### 플러그인이 로드되지 않음
 
-`PlanetX.uplugin`과 프로젝트의 EngineAssociation을 확인합니다. 현재 기준은 UE 5.8이며 Runtime과 Editor 두 모듈이 있습니다. GeometryProcessing과 PCG 플러그인이 활성화되고 대상 플랫폼 toolchain이 설치되어야 합니다.
+`PlanetX.uplugin`과 프로젝트의 EngineAssociation을 확인합니다. 프로젝트의 UE 버전과 같은 5.7, 5.8 또는 5.9용 패키지를 선택하세요. 플러그인에는 Runtime과 Editor 모듈이 있습니다. GeometryProcessing과 PCG 플러그인이 활성화되고 대상 플랫폼 toolchain이 설치되어야 합니다.
 
 Editor 로그에서 module load 실패의 첫 오류를 확인하세요. 이후 compile 오류는 연쇄 결과일 수 있습니다.
 
@@ -4850,6 +4874,20 @@ Coordinate Component에서 Reference Planet Actor가 유효하면 Planet ID보�
 `EPlanetXActorSpatialLoadingPolicy::PlanetXManaged`는 Orbit Actor를 non-spatial 상태로 유지합니다. `ActorManaged`를 선택하면 Is Spatially Loaded를 프로젝트가 직접 관리해야 합니다. Data Layer와 Streaming Source는 자동 변경되지 않습니다. 실제 적용 상태는 `GetActorSpatialLoadingPolicy`, `ShouldForceOwnerAlwaysLoaded`, `ApplySpatialLoadingPolicyToOwner`로 확인하세요.
 
 ## Proxy Bake 문제
+
+### 첫 External Level 베이크가 저장 단계에서 중단됨
+
+`Generated RuntimePreviewWorld is impure` 뒤의 액터 이름과 최초 실패 단계를 확인하세요. UE 5.8.4에서 `PlanetAssetCommitAndSave` 중 `ChaosDebugDrawActor`가 표시됐다면 1.1.0의 임시 액터 처리 수정 대상입니다. 같은 설정으로 다시 시도하세요. 생성 폴더 삭제와 콘솔 변수 변경은 필요하지 않습니다. 다른 영구 액터가 표시되면 이름, 클래스와 생성 경로를 확인하세요.
+
+`WriteGeneratedVisualSnapshot`에서 종료됐다면 크래시 직전의 첫 베이크 오류부터 확인합니다. 에디터 로그, 크래시 컨텍스트와 베이크 보고서를 보관하세요. 1.1.0은 롤백 후 Planet Asset을 다시 찾아 실패 보고서를 작성합니다.
+
+### Partition clipping area conservation failed
+
+경계 근처의 작은 오차로 중단된 2 × 2 사례는 1.1.0에서 원래 배치와 그리드를 유지해 재시도하세요. 예를 들어 0.015240 cm²가 허용값 0.010000 cm²를 초과한 사례가 있었습니다. 계속 실패하면 소스 번호, 그리드, 실제 오차와 허용값을 기록하세요. 면적 손실이나 중복을 확인해야 하므로 검사를 끄지 마세요.
+
+### 오류를 보고할 때
+
+개인 정보와 로컬 경로를 가리고 UE와 PlanetX 버전, 실행 방식, Presentation, 품질, 파티션 수, 첫 실패 단계와 원문 오류를 보내 주세요. [1.1.0 변경 사항](/docs/ko/version-1-1)에서 검증 범위를 확인할 수 있습니다.
 
 ### Scan Sources가 비활성
 
@@ -4951,25 +4989,199 @@ Memory는 runtime resource와 budget을, Resources는 수량을, Proxy는 렌더
 
 문제를 재현한 World, Planet/Binding/Section ID, Asset validation result, Proxy Bake revision과 omission, Travel Result error, 관련 Stat/Dump를 함께 기록하세요. 경로에 민감 정보가 있을 수 있으므로 외부 공유 전 redaction을 확인합니다.
 
-## PlanetX 1.0.2
+## PlanetX 1.1.0
 
-현재 Fab 버전은 PlanetX 1.0.2입니다. 이 가이드는 Unreal Engine 5.8의 Windows 64비트 프로젝트를 기준으로 합니다.
+Fab 심사 중 · Win64 · Unreal Engine 5.7, 5.8, 5.9. 이번 버전에서는 베이크 저장과 식생 수집 방식을 개선하고 첫 하강 전에 지표를 더 일찍 준비합니다.
 
-### 1.0.2 설치 확인
+### 다시 베이크해야 하나요?
+
+먼저 프로젝트 사본에서 기존 Planet Asset을 열어 보세요. 미리보기와 착륙, 궤도 복귀가 정상이면 기존 베이크를 유지할 수 있습니다. 식생이 비거나 지형이 회색으로 보이면 해당 섹션을 다시 베이크하세요. 플러그인을 업데이트해도 이전 파일에 저장되지 않은 인스턴스는 자동으로 복구되지 않습니다.
+
+[업그레이드 체크리스트](/docs/ko/upgrade-1-1) · [Electric Dreams 측정 결과](/docs/ko/benchmarks-1-1) · [PlanetX 1.0.1](/docs/ko/version-1-0)
+
+### External Level의 첫 베이크
+
+UE 5.8.4 사용자의 제보를 통해 **Bake in Editor**에서 이어서 발생할 수 있는 두 문제를 확인했습니다. World Partition 지표 맵을 High로 베이크한 사례로, 소스 236개와 출력 파티션 1개를 처리한 뒤 `PlanetAssetCommitAndSave` 단계에서 첫 저장이 중단됐습니다. 한 번은 실패 보고서를 쓰다가 에디터도 종료됐습니다.
+
+- **예상하지 못한 액터 오류**가 발생한 원인은 `ChaosDebugDrawActor` 같은 임시 엔진 보조 액터였습니다. 생성된 프리뷰 월드를 검사할 때 저장되지 않는 보조 액터를 제외합니다. 실제로 저장될 예상 밖의 액터는 계속 차단합니다. 생성 폴더를 지우거나 Chaos 표시 설정을 바꾸지 않고 같은 조건으로 다시 시도하세요.
+- **오류 보고 중 크래시**가 발생한 경로를 수정했습니다. 롤백 과정에서 Planet Asset이 다시 로드될 수 있어 `WriteGeneratedVisualSnapshot` 실행 전에 에셋을 다시 찾습니다. 내부에서 에디터 첫 저장 차단을 재현하고 강제로 저장에 실패시킨 뒤 보고서 작성을 확인했습니다. 제보 프로젝트의 접근 위반 자체는 재현하지 못했습니다.
+- **2 × 2 분할 면적 오류**는 별개의 문제였습니다. 절단 과정에서 교차점 높이와 원래 모서리 정보를 보존하며 누락, 중복과 삼각형 방향을 계속 검사합니다. 제보 수치를 재현한 합성 벽의 면적 오차가 0.015240144에서 0.000000410576 cm²로 줄었습니다. 합성 입력 10,053건과 Electric Dreams 맵 두 개를 확인했으며 제보자의 원본 지오메트리는 확보하지 못했습니다.
+
+실제 오류 문구와 재시도 방법은 [Proxy Bake 문제 해결](/docs/ko/proxy-bake-troubleshooting)에서 확인하세요.
+
+### 소스 선택과 형상, 저장 공간
+
+- **Scan Sources**가 보조 컴포넌트와 표시할 대상을 구분하고 사용자가 지정한 역할을 우선합니다. 제외 사유도 기록합니다. 새로운 엔진 컴포넌트는 별도 처리가 필요할 수 있으니 화면에 보여야 하는 대상이 Source Review에서 빠지지 않았는지 확인하세요.
+- **PCG, ISM, HISM**은 부모와 배치 정보를 함께 사용해 반복 배치와 중첩된 인스턴스를 구분합니다. 피벗이 파티션 밖에 있어도 형상이 경계에 걸치면 포함할 수 있습니다. Forest에서 누락되던 110개가 복구됐습니다. 중첩 Level Instance는 별도 장면에서 기존에 누락된 32개가 모두 저장되는 것을 확인했습니다.
+- **Landscape**는 원본 컴포넌트가 실제로 쓰는 재질을 준비합니다. 단일 중성색으로 저장되던 Forest 지형 색상 텍스처 4장을 다시 생성한 뒤 각기 다른 색상 데이터가 담긴 것을 확인했습니다.
+- **반복 작업**에서 변경되지 않은 인스턴스 페이지를 재사용할 수 있습니다. 변환 데이터를 더 작게 저장하고 지형 캐시 크기와 무결성을 확인합니다. PCG Forest의 High 단일 실행에서 플러그인 내부 시간은 25.300초에서 14.249초로 줄고 최대 작업 집합은 소폭 늘었습니다. [측정 환경과 용량, 해석 범위](/docs/ko/benchmarks-1-1)를 함께 확인하세요.
+- **취소와 재시도**를 위해 새 출력을 별도로 준비하고 해당 작업의 파일인지 확인한 뒤 정리합니다. 실패와 취소 시험에서 이전 파일이 유지됐습니다. 디스크 저장이나 롤백에 실패했다면 보고서를 보관하고 디스크의 참조 상태를 확인한 뒤 재시도하세요.
+
+### Planet Asset 에디터와 PlanetX Mode
+
+- 섹션을 선택하고 **F**를 누르면 해당 위치에 초점이 맞춰집니다. 에디터는 오래된 링크와 실제 파일 누락을 구분하고 수리, 복원, 재베이크 중 필요한 작업을 안내합니다. 참조 파일이 없다면 먼저 같은 리비전에서 복원하세요.
+- **Build Padding Material Preview**는 로드에 실패한 뒤 남은 빈 패키지를 복구할 수 있습니다. 기존 파일과 저장 전 편집 내용은 보호합니다. **Apply & Build**로 저장하려는 Planet Asset이 읽기 전용이면 체크아웃 방법을 안내합니다.
+- 생성 재질의 리비전 경로만 바뀐 호환 단일 슬롯은 런타임에서 현재 프록시 표면을 표시할 수 있습니다. 경계 블렌딩까지 갱신하려면 **Apply & Build** 후 저장하세요. **Reduce Edge Streaks**를 켜면 색과 명암도 바뀔 수 있으므로 기본 상태와 비교하세요.
+
+### 궤도에서 지표까지 왕복
+
+- 기본 설정에서 External Level 프리뷰를 더 일찍 준비합니다. 준비가 끝난 묶음부터 표시하고 지형 LOD를 단계적으로 전환합니다. 지표, 프록시, 렌더링 상태를 확인해 UE 5.7에서 첫 지표가 어둡게 보이던 문제도 완화했습니다. 빠르게 하강하면 순차 표시나 긴 프레임이 남을 수 있습니다.
+- 같은 행성을 여러 번 배치해도 프리뷰 상태를 따로 유지하고 행성을 옮기면 프리뷰도 따라갑니다. 도착 시간이 초과됐다면 **Get Last Travel Attempt**에서 원인을 확인하세요.
+- Movie Render Queue를 사용할 때는 PIE에서 관측한 섹션 준비 시간을 **Engine Warm Up Count**의 시작값으로 활용하세요. 목표 품질 설정에서 컷마다 첫 프레임을 확인하는 것이 좋습니다.
+
+[첫 진입 준비](/docs/ko/runtime-preview-budget) · [미리보기와 재질 편집](/docs/ko/visual-editor) · [알려진 문제](/known-issues)
+
+### 엔진 버전과 패키징
+
+Win64에서 UE 5.7.4, 5.8.4, 5.9.0을 확인했습니다. 각 패키지에서 자동 검사 47건이 모두 통과했고 이 중 3건은 예상한 경고가 있었습니다. 기본 제공 에셋 24개도 모두 로드했습니다. 런타임에 Environment를 생성해도 기본 배경을 사용할 수 있도록 쿠킹할 때 구체 메시와 우주 배경 재질을 포함합니다. 대형 맵과 패키징 왕복 시험은 앞선 개발 빌드에서 진행했습니다.
+
+World Partition 맵은 베이크 입력으로 쓸 수 있습니다. 런타임에 World Partition 지표 레벨로 진입하는 기능은 지원하지 않습니다. PCG 결과는 빌드 전에 생성하고 저장하세요. 자세한 내용은 [호환성과 제한 사항](/docs/ko/compatibility-limitations)을 참고하세요.
+
+## Electric Dreams 성능 측정
+
+PCG Forest를 한 번 베이크했을 때 PlanetX 1.0.1은 25.300초, 1.1.0 개발 빌드는 14.249초가 걸렸습니다. 가장 큰 차이는 생성과 저장 구간에서 나타났습니다.
+
+### 무엇을 비교했나요?
+
+**각 빌드에서 한 번씩** 실행한 기록입니다. 비교 대상은 1.0.1과 1.1.0 개발 빌드입니다. Fab에 제출한 최종 패키지로는 이 비교를 다시 실행하지 않았습니다. 수치는 아래 장면과 PC에서 관측한 값이며 프로젝트마다 차이가 있습니다.
+
+![PlanetX로 ElectricDreams_PCGForest의 수관을 향해 하강하는 장면](/images/docs/ed-forest.png)
+
+Epic Games의 [Electric Dreams Environment](https://dev.epicgames.com/documentation/en-us/unreal-engine/electric-dreams-environment-in-unreal-engine)를 사용해 LabX가 Unreal Engine에서 별도로 촬영한 진입 장면입니다. 샘플은 PlanetX에 포함되지 않습니다.
+
+| 비교 조건 | Forest 베이크 |
+| --- | --- |
+| 지표 레벨 | `ElectricDreams_PCGForest` |
+| 엔진 | UE 5.8.4, Win64, DirectX 12, Shader Model 6 |
+| Proxy Bake | Bake in External Process · External Level · High |
+| 소스 방식 | Original Actors · 채택한 소스 411개 · 출력 파티션 8개 |
+| 시작 상태 | 작업 파일이 같고 지표 맵, 궤도 맵, Planet Asset의 SHA-256이 일치합니다. 두 사본 모두 기존 베이크 출력이 없는 상태에서 시작했습니다. |
+| 저장 결과 | 양쪽 모두 `CompletedWithWarnings`로 저장했습니다. 브러시와 투영 범위를 넘는 대형 메시를 양쪽에서 제외했습니다. |
+
+### 테스트 PC 사양
+
+| 항목 | LabX 테스트 PC |
+| --- | --- |
+| CPU | Intel Core i5-13600KF · 14코어 / 20스레드 |
+| GPU | NVIDIA GeForce RTX 4070 · VRAM 12 GB |
+| 시스템 메모리 | 32 GiB |
+| 운영체제 | Windows 11 Pro · 빌드 26300 |
+| 그래픽 드라이버 | Forest 테스트 로그에서 확인한 NVIDIA 621.40 |
+| 저장장치 | 측정 후 현재 PC에서 확인한 WD_BLACK SN850X 2 TB NVMe |
+
+CPU, GPU, 메모리, Windows 빌드는 Forest 로그와 일치합니다. 두 실행 각각의 드라이버와 저장장치는 별도로 확인하지 못했습니다. 설치에 필요한 사양은 [호환성과 제한 사항](/docs/ko/compatibility-limitations)을 참고하세요.
+
+### 시간과 생성 파일, 메모리
+
+| 항목 | 1.0.1 | 1.1.0 후보 | 변화 |
+| --- | ---: | ---: | ---: |
+| 플러그인 전체 베이크 EndToEnd | 25.300초 | 14.249초 | −43.7% |
+| 스캔과 계획 | 7.648초 | 7.291초 | −4.7% |
+| 생성과 저장 | 17.796초 | 7.089초 | −60.2% |
+| 외부 프로세스 시작부터 종료까지 | 45.812초 | 35.276초 | −23.0% |
+| 새 파일 수 | 152개 | 64개 | 88개 감소 |
+| 새 파일 합계 | 290.876 MB | 121.999 MB | −58.1% |
+| 최대 작업 집합 | 5.652 GiB | 5.669 GiB | +0.3% |
+| 표본 최대 Private Bytes | 9.683 GiB | 9.807 GiB | +1.3% |
+
+**시간**은 플러그인 내부의 EndToEnd를 기준으로 비교했습니다. 각 단계는 시간 일부가 겹쳐 단순 합산할 수 없습니다. 외부 프로세스 시간에는 UE 실행과 종료도 포함됩니다. 측정일과 Derived Data Cache 상태가 달랐습니다. 1.0.1은 저장 후 종료 중 Landscape 진단 오류로 종료 코드 1을, 후보는 0을 반환했습니다. 특히 프로세스 시간은 이 차이를 감안해 해석해야 합니다.
+
+**용량**은 각 실행에서 갱신한 Planet Asset 1개를 제외한 신규 파일만 집계했습니다. 정확한 합계는 290,875,990바이트와 121,999,298바이트입니다. 1 MB는 1,000,000바이트입니다. 프로젝트 전체 크기나 설치 파일, 쿠킹한 게임 용량은 측정하지 않았습니다.
+
+**메모리**는 프로세스가 물리 메모리에 올린 작업 집합의 최댓값과 약 250ms 간격으로 수집한 Private Bytes를 확인했습니다. 표본은 각각 154개와 125개입니다. 1 GiB는 1,073,741,824바이트입니다. 두 지표 모두 사용량 감소를 확인하지 못했습니다. 변화율은 반올림 전 수치를 사용해 1.0.1 대비로 계산했습니다.
+
+### 저장 용량이 줄면서 데이터가 빠지지는 않았나요?
+
+채택한 입력과 저장된 레코드를 대조하고 지형 색상 텍스처를 다시 열어 확인했습니다.
+
+| 검사 항목 | 1.0.1 | 1.1.0 후보 |
+| --- | ---: | ---: |
+| ISM 572,150개 중 저장된 수 | 572,040 | 572,150 |
+| 경계에서 누락된 수 | 110 | 0 |
+| 입력보다 많이 저장된 수 | 0 | 0 |
+| 지형 텍스처 4장의 서로 다른 RGB 체크섬 수 | 1 | 4 |
+
+기존 텍스처 4장은 모두 같은 중성색이었습니다. 재생성 후에는 같은 중성색 검사에 해당하는 픽셀이 없었습니다. 개수와 체크섬만으로 모든 위치, 재질과 픽셀의 정확성을 판정할 수는 없습니다. 중첩 Level Instance는 별도 장면에서 확인했습니다.
+
+### 별도 시험으로 확인한 첫 하강
+
+![ElectricDreams_PCGCloseRange에서 바위와 나무 쪽으로 하강하는 첫 진입 장면](/images/docs/ed-close-range.png)
+
+Epic Games의 [Electric Dreams Environment](https://www.fab.com/listings/d79688f5-29be-4fb2-a650-2d4a813f5306) 중 `ElectricDreams_PCGCloseRange`를 LabX가 Unreal Engine에서 촬영했습니다.
+
+프리뷰 준비를 앞당기기 전후의 **1.1.0 개발 빌드 두 개**를 비교했습니다. UE 5.8.4 게임 모드, D3D12 SM6, Epic 품질, 960 × 540 해상도에서 궤도에 170프레임 머문 뒤 같은 경로로 하강했습니다. 준비 거리는 기본값을 사용했고 준비 완료를 기다리도록 플레이어를 멈추지 않았습니다.
+
+| 첫 하강 | 변경 전 | 변경 후 첫 실행 | 변경 후 재실행 |
+| --- | ---: | ---: | ---: |
+| 인스턴스가 하나도 보이지 않은 프레임 | 69 / 82 | 0 / 82 | 0 / 82 |
+| 일부만 표시된 프레임 | 13 / 82 | 82 / 82 | 31 / 82 |
+| 전부 표시된 프레임 | 0 / 82 | 0 / 82 | 51 / 82 |
+| 지표 준비 대기 | 1,205 ms | 1,063 ms | 298 ms |
+| 틱 시간 95백분위 | 30.9 ms | 50.4 ms | 40.2 ms |
+
+나무가 더 일찍 나타났습니다. 변경 후 첫 실행에서는 하강 82프레임 모두 일부만 표시됐습니다. 대기 시간은 하강과 착지 유지 중 지표 전환 비율이 100%에 도달해도 준비가 끝나지 않은 틱을 합산한 값입니다. 화면 캡처 비용을 포함한 틱 시간의 95백분위는 증가했습니다. 이 결과로 FPS 개선이나 팝핑의 완전한 해소를 확인할 수는 없습니다.
+
+지표에서는 관측한 프레임마다 ISM 49,487개와 HISM 64개를 확인했습니다. 이 맵에는 중첩 Level Instance가 없었습니다.
+
+### 내 프로젝트에서 비교하는 방법
+
+1. 같은 입력 리비전의 사본 두 개를 준비합니다. 엔진, 설정, 소스 역할과 파티션 계획을 맞추고 작업 중인 베이크는 따로 보관합니다.
+2. 처음부터 생성하는 경우와 일부를 수정하는 경우를 나눕니다. 캐시 상태를 기록하고 첫 실행과 캐시가 준비된 실행을 분리합니다.
+3. 양쪽 로그에서 같은 시간 항목을 사용합니다. 경고와 종료 코드도 기록합니다. 각 조건을 여러 번 반복해 중앙값을 비교합니다.
+4. 저장된 인스턴스 수와 색을 확인합니다. 목표 해상도와 품질로 같은 경로를 두 번 왕복해 첫 진입과 재진입을 분리해서 기록합니다.
+
+[1.1.0 변경 사항](/docs/ko/version-1-1) · [업그레이드 체크리스트](/docs/ko/upgrade-1-1) · [이미지 출처](/docs/ko/third-party-notices)
+
+## PlanetX 1.0.1에서 업그레이드
+
+PlanetX 1.1.0 · Fab 심사 중. 먼저 Fab에서 사용 중인 엔진에 제공되는 버전을 확인하세요. 아래 절차를 따르기 전에 **편집 → 플러그인**에서 실제 설치 버전도 확인하세요.
+
+### 정상 작동하는 사본 보관
+
+1. 저장 후 에디터를 닫습니다. 맵, Planet Asset, 프록시, 생성 재질과 런타임 비주얼을 함께 백업하거나 소스 관리 리비전을 기록합니다.
+2. 프로젝트 사본에 맞는 UE 5.7, 5.8 또는 5.9용 Win64 플러그인을 설치합니다. GeometryProcessing과 PCG를 활성화합니다. 가능하면 첫 확인에서는 원래 엔진 버전을 유지합니다.
+3. 기존 Planet Asset을 엽니다. 소스 역할을 바꾸거나 새 출력을 저장하기 전에 **Preview**와 Diagnostics의 **Full Validate**를 확인합니다.
+
+UE 5.8에서 1.0.1로 베이크한 샘플을 UE 5.8과 5.9에서 확인했을 때 추적한 파일 33개가 유지됐습니다. 이 5.8 에셋을 5.7로 여는 시험은 하지 않았습니다. 5.7용 플러그인은 5.7 프로젝트에 사용하세요. 상위 엔진에서 저장한 에셋을 하위 버전으로 변환하지 않습니다.
+
+### 증상에 맞는 작업 선택
+
+| 지금 보이는 현상 | 다음 작업 |
+| --- | --- |
+| 미리보기, 재질과 왕복이 모두 정상 | 기존 베이크를 유지합니다. |
+| External Level 첫 저장 중 `ChaosDebugDrawActor` 오류 | 생성 폴더를 그대로 두고 1.1.0에서 같은 그리드와 품질로 재시도합니다. |
+| 파티션 경계의 식생 누락 또는 회색 지형 | 원본과 저장된 PCG 결과를 확인합니다. **Scan Sources** 후 제외 항목을 검토하고 해당 섹션을 다시 베이크합니다. |
+| 패키지 누락 또는 리비전 불일치 | 일치하는 파일부터 복원하고 **Full Validate**를 실행합니다. 전환 메시만 없고 원본과 저장 정보가 맞을 때 **Repair in Editor**가 표시되면 사용합니다. |
+| 재베이크 후 재질 변경 | Preview에서 슬롯을 확인합니다. Planet Asset을 체크아웃하고 **Build Padding Material Preview**, **Apply & Build** 순서로 실행한 뒤 저장합니다. |
+| 읽기 전용 에셋 또는 저장 전 편집 내용 | 체크아웃을 확인하거나 의도한 변경을 먼저 저장합니다. 다른 편집 내용과 패키지는 그대로 둡니다. |
+| 커밋과 롤백 모두 실패 | 추가 저장을 멈추고 로그와 파일을 보관합니다. 디스크의 Planet Asset과 매니페스트를 마지막 정상 리비전과 대조합니다. |
+
+### 원본 교체 전 확인
+
+- PIE에서 궤도, 하강, 착륙, 복귀를 두 차례 확인합니다. 식생 누락과 지형 색, 경계 블렌딩, 첫 진입 지연을 살펴보세요.
+- **Preview Lead Distance**는 기본값 0 cm로 시작합니다. External Level은 외곽 반경의 절반만큼, 최대 1 km 앞에서 준비합니다. 양수를 직접 입력하면 그 값이 우선합니다. 일찍 준비하는 만큼 메모리도 일찍 사용할 수 있습니다.
+- Win64 패키징 빌드에서 목표 품질로 같은 경로를 확인합니다. 배경과 이동 목적지, 첫 프레임도 확인하세요. World Partition 지표 진입 제한은 유지됩니다.
+- 이전 상태로 돌아가려면 원본 프로젝트와 생성 파일, 엔진, 플러그인을 함께 복원합니다. 원본을 확인할 때까지 시험한 사본도 보관하세요.
+
+[플러그인 설치](/docs/ko/installation) · [Proxy Bake 문제](/docs/ko/proxy-bake-troubleshooting) · [1.0.1 릴리스 노트](/docs/ko/version-1-0)
+
+## PlanetX 1.0.1
+
+2026년 8월 23일에 공개한 UE 5.8용 Win64 버전입니다. 외부 베이크 모니터, PlanetX Mode의 트랜스폼 편집과 액터 표시 설정을 개선했습니다.
+
+[1.1.0 변경 사항](/docs/ko/version-1-1) · [1.0.1에서 업그레이드](/docs/ko/upgrade-1-1)
+
+### 설치 버전 확인
 
 Unreal Editor에서 **편집 → 플러그인**을 열어 PlanetX 버전을 확인하세요. **GeometryProcessing**과 **PCG**가 모두 활성화되어 있어야 합니다. 기존 프로젝트를 옮긴 경우 Planet Asset이 참조하는 프록시와 생성 재질도 함께 복사되었는지 확인하세요.
 
-### 1.0.1
-
-**공개일** 2026년 8월 23일
-
-#### 수정 사항
+### 수정 사항
 
 - **외부 Browser Monitor:** 브라우저 acknowledgement가 없더라도 Monitor endpoint나 외부 Bake가 실패한 것처럼 처리되지 않습니다. 브라우저 실행은 best-effort이며 endpoint는 복구를 위해 계속 사용할 수 있습니다.
 - **PlanetX Mode Transform Gizmo:** 일반 Actor와 다중 선택은 Unreal Engine Native Transform Gizmo로 fallback됩니다. PlanetX 전용 Gizmo는 Coordinate Component가 있는 Actor 하나를 선택한 경우에만 사용합니다.
 - **Global Presentation:** `UPlanetXCoordinateComponent`에 **Presentation Scope**가 추가되었습니다. Actor가 Ground, Orbit, Transition에서 계속 보여야 하면 **Global**로 설정하세요. 이는 presentation 전용이며 Representation Domain, coordinate, Proxy Bake 대상 여부, physical-frame 소유권은 바꾸지 않습니다.
 
-#### 호환성 참고
+### 호환성 참고
 
 - 기존 콘텐츠는 기본값 **Domain Only**를 유지하며 기존 presentation 동작을 보존합니다.
 - 세 상태에서 authored presentation을 의도적으로 유지해야 하는 Actor에만 **Global**을 사용하세요.
@@ -5038,3 +5250,9 @@ Solar System Scope와 INOVE는 PlanetX를 보증하거나 후원하지 않으며
 ### 그 밖의 구성 요소
 
 위에 명시한 행성 표면 텍스처와 우주 배경 텍스처 외에 PlanetX가 사용하는 외부 저작물은 없습니다. 그 밖의 소스 코드, Material, Mesh, 아이콘, 문서, Proxy Bake Monitor 웹 리소스는 모두 LabX가 직접 제작했습니다. 문서 사이트는 외부 스크립트, 폰트, 스타일시트를 내려받지 않으며 네트워크 연결 없이 동작합니다.
+
+### Electric Dreams 화면과 테스트 장면
+
+[성능 측정](/docs/ko/benchmarks-1-1)과 릴리스 노트에 표시한 PCG Forest 및 PCG Close Range 장면은 Epic Games의 [Electric Dreams Environment](https://www.fab.com/listings/d79688f5-29be-4fb2-a650-2d4a813f5306)를 사용합니다. LabX가 PlanetX를 적용해 Unreal Engine에서 직접 촬영했습니다. 샘플 프로젝트와 원본 에셋은 플러그인에 포함되지 않습니다.
+
+PlanetX는 Unreal® Engine을 사용합니다. Unreal®은 미국 및 기타 국가에서 Epic Games, Inc.의 상표 또는 등록 상표입니다. Unreal® Engine © 1998–2026 Epic Games, Inc. 모든 권리 보유. LabX는 Epic Games와 독립적으로 PlanetX를 개발했습니다.

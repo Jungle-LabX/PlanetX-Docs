@@ -6,26 +6,27 @@ PlanetX를 사용하기 전에 지원하는 Unreal Engine 버전과 플랫폼, P
 
 | 항목 | 지원 범위 |
 | --- | --- |
-| 플러그인 버전 | 1.0.2 |
-| Unreal Engine | Unreal Engine 5.8 |
+| 플러그인 버전 | 1.1.0 · Fab 심사 중 |
+| Unreal Engine | 5.7, 5.8, 5.9 |
 | 지원 플랫폼 | Windows 64-bit (Win64) |
 | 필수 플러그인 | GeometryProcessing, PCG |
 | 콘텐츠 포함 | 지원 |
-| World Partition | 에디터에서 소스 검색과 분할 베이크를 지원합니다. 런타임 지표 진입은 지원하지 않습니다. |
 
 PlanetX의 행성 제작, Proxy Bake, Planet Asset Editor의 **Preview** 탭 등의 제작 도구는 Unreal Editor에서 사용합니다.  
 완성된 게임에서는 필요한 Planet Asset과 Bake된 행성 및 Proxy 데이터를 Runtime에서 사용합니다.
 
+Win64에서 UE 5.7.4, 5.8.4, 5.9.0으로 각각 빌드와 실행을 확인했습니다. UE 5.8의 기존 1.0.1 샘플은 5.8과 5.9에서 다시 열었습니다. 이전 엔진에서 새 버전으로 저장한 프로젝트를 열 수 있다고 가정하지 마세요. 업그레이드 전 프로젝트 사본과 베이크 결과를 보관하세요.
+
 ## 권장 시스템 사양
 
-PlanetX는 Unreal Engine Editor 위에서 동작하므로 CPU와 GPU는 기본적으로 **Unreal Engine 5.8의 권장 시스템 사양 이상**을 권장합니다.
+PlanetX는 Unreal Engine Editor 위에서 동작하므로 CPU와 GPU는 기본적으로 **사용할 엔진 버전의 권장 시스템 사양 이상**을 권장합니다.
 
 다만 Proxy Bake와 Planet Asset Editor의 **Preview** 탭에서는 큰 Level의 Geometry와 중간 생성 데이터를 메모리에 유지하는 작업이 발생할 수 있으므로, 일반적인 Unreal Engine 프로젝트보다 충분한 시스템 메모리를 확보하는 것을 권장합니다.
 
 | 항목 | 최소 사양 | 권장 사양 |
 | --- | --- | --- |
-| CPU | Unreal Engine 5.8 권장 사양 기준 | Unreal Engine 5.8 권장 사양 이상 |
-| GPU | Unreal Engine 5.8 권장 사양 기준 | Unreal Engine 5.8 권장 사양 이상 |
+| CPU | 사용할 엔진 버전 권장 사양 기준 | 사용할 엔진 버전 권장 사양 이상 |
+| GPU | 사용할 엔진 버전 권장 사양 기준 | 사용할 엔진 버전 권장 사양 이상 |
 | 시스템 메모리 | **32 GB RAM** | **64 GB RAM 이상** |
 
 > **⚠️ 메모리 안내**  
@@ -60,6 +61,10 @@ PCG로 생성된 Static Mesh나 Instance, Level Instance, Packed Level Actor, HL
 지원하지 않는 시각 요소가 발견되었을 때 PlanetX는 가능한 경우 이를 조용히 무시하지 않고 Bake 결과에 누락 항목으로 기록합니다.
 
 Proxy Bake가 **Completed With Warnings**로 완료되었다면 Proxy 생성 자체는 성공했지만 일부 콘텐츠가 제외되었을 수 있으므로 결과와 경고 내용을 확인하는 것을 권장합니다.
+
+## World Partition 사용 범위
+
+에디터에서 World Partition 소스를 스캔하고 프록시를 분할 베이크할 수 있습니다. 런타임에 World Partition 지표 레벨로 진입하는 기능은 지원하지 않습니다. 지표 진입을 시험할 때는 비분할 지표 레벨을 사용하세요. [Electric Dreams 시험](/docs/ko/benchmarks-1-1)에서 확인한 범위는 각 측정 조건을 참고하세요.
 
 ## Runtime 표현의 범위
 
