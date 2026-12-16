@@ -1,50 +1,39 @@
 # 알려진 문제
 
-PlanetX 사용 시 확인할 제한 사항과 버전별 대응 방법을 정리했습니다.
+언리얼 에디터의 편집 → 플러그인에서 설치한 버전을 먼저 확인하세요.
 
-## 현재 상태
+## 1.0.1에서 첫 베이크가 멈출 때
 
-- **PlanetX 1.1.0 · {{releaseStatus}}** · [변경 사항](/docs/ko/version-1-1) · [1.0.1 릴리스 노트](/docs/ko/version-1-0)
-- **문제 신고:** [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)
+- **마지막 저장에서 `ChaosDebugDrawActor`가 표시됩니다.** UE 5.8.4에서 임시 디버그 액터가 저장을 막던 문제를 1.1.0에서 수정했습니다. 생성 폴더를 지우거나 콘솔 설정을 바꿀 필요는 없습니다.
+- **`Partition clipping area conservation failed`가 표시됩니다.** 1.1.0에서는 경계의 높이를 더 정확히 유지합니다. 원래 배치와 분할 수로 다시 시도하세요. 계속 실패하면 소스 번호와 오차, 허용값을 기록해 주세요.
+- **실패 직후 에디터가 종료됩니다.** 종료 직전의 첫 베이크 오류와 크래시 로그를 보관하세요. 1.1.0에서 보고서 작성 경로를 수정했습니다. 제보와 동일한 접근 위반은 재현하지 못했습니다.
 
-## 첫 하강과 기존 베이크
+[오류별 대처법과 테스트 결과](/release-notes#bake)
 
-1.1.0은 프리뷰를 더 일찍 준비하지만 첫 방문에는 식생이 순차 표시되거나 긴 프레임이 남을 수 있습니다. [실제 하강 측정](/docs/ko/benchmarks-1-1)을 참고하세요. 재베이크 후 경계 블렌딩을 갱신하려면 **Apply & Build** 후 저장하세요. 1.0.1에서 첫 저장 중 ChaosDebugDrawActor 또는 분할 오류가 보이면 [Proxy Bake 문제 해결](/docs/ko/proxy-bake-troubleshooting)을 확인하세요.
+## 지형이나 나무가 빠질 때
 
-## 생성 파일을 찾지 못할 때
+- **베이크한 지형이 회색이거나 경계에서 나무가 빠집니다.** 1.1.0에서 해당 섹션만 다시 베이크하세요. 경계 재질만 어긋난다면 Preview에서 **Apply & Build** 후 저장하세요. 복잡한 Landscape 재질은 프록시 전용 재질과 비교해 보세요.
+- **PCG로 만든 오브젝트가 전환 중에 사라집니다.** Transition Resource를 빌드하기 전에 PCG 결과를 생성하고 저장하세요. 패키징한 게임에도 결과가 포함됐는지 확인하세요. PlanetX는 이 과정을 자동으로 처리하지 않습니다.
 
-프로젝트를 다른 PC로 옮긴 뒤 패딩 미리보기나 **Apply & Build**가 실패하면 출력 로그에서 먼저 누락된 패키지 경로를 확인하세요. Planet Asset과 같은 리비전의 프록시, 생성 재질 및 런타임 비주얼이 모두 필요합니다. 다른 해시 폴더의 이름을 바꾸거나 생성 폴더를 통째로 삭제하지 마세요. 원본 파일을 찾을 수 없으면 프로젝트 사본을 보존하고 로그와 함께 문의해 주세요.
+## 첫 착륙이나 원거리에서 늦게 보일 때
 
-## 활성 이슈
+- **처음 하강할 때 식생이 갑자기 나타납니다.** 1.1.0은 프리뷰를 미리 준비하지만 빠르게 접근하면 일부 식생이 늦게 나타나거나 화면이 잠시 끊길 수 있습니다. 같은 경로로 두 번 착륙해 차이를 확인해 보세요.
+- **낮은 품질 설정이나 먼 거리에서 지형이 사라집니다.** Electric Dreams에서도 PCG와 Landscape 프록시가 보이지 않는 경우가 있었습니다. 같은 위치에서 PIE와 패키징한 Win64 빌드를 비교하고, 표시 거리와 런타임 예산, 리소스 로딩 상태를 확인하세요. 원인은 아직 확정되지 않았습니다.
 
-### Representation Domain 양방향 전환
+[첫 하강 측정 결과](/release-notes#performance) · [이동 문제 해결](/docs/ko/runtime-travel-troubleshooting)
 
-Actor를 Ground와 Orbit 사이에서 변경해도 이전 상태가 양방향으로 복원되지는 않습니다. **Presentation Scope: Global**은 authored visibility를 표현 상태 전반에서 유지할 뿐이며, coordinate, transform, loading, state를 변환하지 않습니다.
+## 프로젝트를 옮긴 뒤 빌드가 실패할 때
 
-### Transition Resource Build와 PCG 출력
+**Build Padding Material Preview**나 **Apply & Build**가 실패하면 출력 로그에서 처음 누락된 파일을 찾으세요. Planet Asset과 같은 리비전의 프록시, 생성 재질, 런타임 비주얼을 복원하세요. 다른 폴더의 이름을 바꾸거나 생성 폴더를 통째로 지우면 참조가 깨질 수 있습니다.
 
-생성된 PCG 출력이 없거나 stale 또는 미저장 상태라면 Transition Resource에서 PCG Resource가 빠질 수 있습니다. PlanetX는 PCG 출력을 자동으로 generate, save, cook하지 않습니다. Build 전과 패키지 Build에서 generated resource를 확인하세요.
+저장과 롤백이 모두 실패했다면 추가 저장을 멈추고 원본과 로그를 보관하세요. [파일 복구 방법](/docs/ko/upgrade-1-1)
 
-### 낮은 Scalability Preset의 Section Proxy
+## 액터 표시와 패딩의 제약
 
-Section Proxy 가시성은 Scalability, Runtime Budget, authored cull distance, residency, generated resource 존재 여부에 영향을 받을 수 있습니다. 프로젝트의 목표 preset을 PIE와 패키지 Win64에서 검증해야 하며, 낮은 프리셋에서는 자동 대체를 기대하기 전에 결과를 직접 확인하세요.
+- **Ground와 Orbit을 전환하면 이전 상태가 복원되지 않습니다.** **Presentation Scope**의 **Global**은 액터의 표시를 유지합니다. 좌표, 트랜스폼, 로딩 상태는 따로 관리해야 합니다.
+- **PlanetX Mode에서 액터가 숨겨집니다.** 모드의 표시 필터가 적용될 수 있습니다. 모드를 종료하고 프로젝트의 표시 설정과 비교하세요.
+- **떨어진 지형마다 다른 패딩이 필요합니다.** 소스를 분리하거나 각 영역에 충분한 간격을 두세요.
 
-### PCG·Landscape 콘텐츠의 Runtime 거리 Culling
+## 해결되지 않았다면
 
-Electric Dreams 재현 환경에서 PCG와 Landscape 기반 Section Proxy가 Runtime 거리에서 보이지 않을 수 있습니다. rendering 수정 전에는 authored culling, Runtime Budget, residency/loading, generated resource coverage 중 원인을 분리해야 합니다.
-
-### PlanetX Mode Visibility Filtering
-
-PlanetX Mode는 editor에서 presentation filtering을 계속 적용할 수 있습니다. 1.0.1의 Native Gizmo fallback에는 저장되는 사용자 제어 Visibility Filter가 포함되지 않습니다. 프로젝트가 소유하는 visibility filtering이 필요하면 PlanetX Mode를 종료하세요.
-
-### Landscape Material 호환성
-
-복잡하거나 프로젝트 전용 경로를 사용하는 Landscape Material Graph는 Proxy Bake 후 원본과 다르게 표현될 수 있습니다. 필요한 경우 Proxy 전용 Material을 사용하고 결과를 검증하세요.
-
-### Multi-island Padding
-
-Island마다 독립 Padding이 필요하면 Source를 분리하거나 명시적인 간격을 적용하세요.
-
-## 문제 보고 전 확인 사항
-
-PlanetX와 Unreal Engine 버전, 정확한 재현 절차, Editor·PIE·패키지 Win64 중 발생 환경, 관련 로그와 진단 결과를 포함하세요. 안전하게 공유할 수 있는 최소 재현을 [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)으로 보내주세요.
+[jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)으로 PlanetX와 언리얼 엔진 버전, 발생 환경(에디터, PIE, 패키징한 게임), 재현 순서와 첫 오류를 보내 주세요. 로그나 화면을 첨부할 때는 개인 정보와 로컬 경로를 가려 주세요.

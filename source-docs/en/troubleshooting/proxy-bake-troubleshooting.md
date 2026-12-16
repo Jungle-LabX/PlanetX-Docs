@@ -10,9 +10,15 @@ If the editor closed in `WriteGeneratedVisualSnapshot`, look for the first bake 
 
 For a small error near a boundary, retry on 1.1.0 with the original layout and grid. One reported 2 × 2 case measured 0.015240 cm² against a limit of 0.010000 cm². If it persists, record the source number, grid, error and allowance. Keep the check enabled so actual loss or duplication can be investigated.
 
+## What we verified in 1.1.0
+
+We reproduced the first save error in **Bake in Editor** on UE 5.8.4 and confirmed that the same bake completed after the fix. When we forced a final save to fail, the report was written and no new output or temporary files remained. We did not have the original map and could not reproduce the exact access violation.
+
+On a synthetic wall matching the reported clipping error, the area difference fell from 0.015240144 to 0.000000410576 cm². We checked 10,053 synthetic inputs and two Electric Dreams maps. The checks for missing or duplicated geometry remain in place.
+
 ## Reporting a failure
 
-Remove private data and local paths. Include your UE and PlanetX versions, execution mode, presentation, quality, partition count, first failing pass and full error text. See the [1.1.0 release notes](../release-notes/version-1-1.md) for what we verified.
+Remove private data and local paths. Include your UE and PlanetX versions, execution mode, presentation, quality, partition count, first failing pass and full error text.
 
 ## Scan Sources is disabled
 

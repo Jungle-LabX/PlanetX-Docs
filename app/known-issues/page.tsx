@@ -4,7 +4,7 @@ import { getDoc } from "@/content/docs";
 
 export const metadata: Metadata = {
   title: "Known Issues",
-  description: "Publication status and reporting guidance for product-reviewed PlanetX issues.",
+  description: "Find workarounds for bake errors, missing foliage, late terrain and lost file references. Report a problem to LabX.",
   alternates: { canonical: "/known-issues" },
 };
 

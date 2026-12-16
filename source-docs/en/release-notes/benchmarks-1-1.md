@@ -62,7 +62,7 @@ We compared the accepted input against the saved records and reopened the landsc
 | Instances in excess of the source count | 0 | 0 |
 | Distinct RGB checksums across four landscape textures | 1 | 4 |
 
-All four older textures contained a uniform neutral color. No pixels matched that neutral-color test after regeneration. Counts and checksums cannot establish that every transform, material or pixel is correct. We checked nested Level Instances separately.
+All four older textures contained a uniform neutral color. No pixels matched that neutral-color test after regeneration. Counts and checksums cannot establish that every transform, material or pixel is correct. In a separate scene with nested Level Instances, all 32 previously missing placements were saved.
 
 ## A separate first-descent test
 

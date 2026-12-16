@@ -222,6 +222,21 @@ export function LandingPage() {
             </div>
           </section>
           <ReleaseAnnouncement language={language} />
+          <section id="feedback" className="feedback section-grid" aria-labelledby="feedback-title">
+            <div>
+              <h2 id="feedback-title">{ko ? "PlanetX는 어떠셨나요?" : "How’s PlanetX working for you?"}</h2>
+              <a className="feedback-email" href={`mailto:${links.support}`}>{links.support}</a>
+            </div>
+            <div>
+              <p>{ko
+                ? "어떤 장면을 만들고 계신지, 어디에서 작업이 막혔는지 알려 주세요. 작은 불편도, 다음 버전에서 만나고 싶은 기능도 환영합니다."
+                : "Tell us what you’re building, where you got stuck, or what you’d like to see in the next version. Even small frustrations are worth sharing."}</p>
+              <p>{ko
+                ? "오류를 겪으셨다면 PlanetX와 언리얼 엔진 버전, 문제가 발생하기 직전에 하신 작업을 함께 적어 주세요."
+                : "If you ran into a bug, include your PlanetX and Unreal Engine versions and what you did just before it happened."}</p>
+              <Link className="arrow" href="/known-issues#main-content">{ko ? "알려진 문제와 해결 방법" : "Known issues and workarounds"}</Link>
+            </div>
+          </section>
         </div>
       </main>
     </div>

@@ -27,7 +27,13 @@ function slugify(value: string) {
     .replace(/^-+|-+$/g, "") || "section";
 }
 
-export function MarkdownContent({ content }: { content: string }) {
+type MarkdownProps = {
+  content: string;
+  idPrefix?: string;
+  localChapters?: ReadonlyMap<string, string>;
+};
+
+export function MarkdownContent({ content, idPrefix = "", localChapters }: MarkdownProps) {
   const headingCounts = new Map<string, number>();
 
   const heading = (level: 2 | 3 | 4) => {
@@ -36,7 +42,7 @@ export function MarkdownContent({ content }: { content: string }) {
       const base = slugify(nodeText(children));
       const count = headingCounts.get(base) ?? 0;
       headingCounts.set(base, count + 1);
-      const id = count ? `${base}-${count + 1}` : base;
+      const id = idPrefix + (count ? `${base}-${count + 1}` : base);
       return (
         <Component id={id} className="anchored-heading">
           <a href={`#${id}`} aria-label={`Link to ${nodeText(children)}`}>#</a>
@@ -51,9 +57,12 @@ export function MarkdownContent({ content }: { content: string }) {
     h3: heading(3),
     h4: heading(4),
     a({ href = "", children }) {
-      if (href.startsWith("#")) return <a href={href}>{children}</a>;
+      if (href.startsWith("#")) return <a href={"#" + idPrefix + href.slice(1)}>{children}</a>;
       if (href.startsWith("/")) {
-        return <Link href={href}>{children}</Link>;
+        const chapter = localChapters?.get(href);
+        if (chapter) return <a href={`#${chapter}`}>{children}</a>;
+        const target = /^\/docs\/(en|ko)\/[\w-]+\/?$/.test(href) ? `${href}#main-content` : href;
+        return <Link href={target}>{children}</Link>;
       }
       return <a href={href} target="_blank" rel="noreferrer">{children}</a>;
     },

@@ -17,6 +17,8 @@ The packaged game uses the required Planet Assets together with the baked planet
 
 We built and ran Win64 projects on UE 5.7.4, 5.8.4 and 5.9.0. We reopened a PlanetX 1.0.1 sample made in UE 5.8 on both 5.8 and 5.9. Keep a copy of your project and its baked assets before upgrading. Older engine versions may be unable to open assets saved by a newer version.
 
+In 1.1.0 the cooker includes the default sphere and space background for an Environment spawned at runtime. Each of the three submitted packages loaded all 24 supplied assets and passed 47 automated checks, including three with expected warnings. The large-map and packaged travel tests used earlier development builds.
+
 ## Recommended system specifications
 
 Because PlanetX runs on top of Unreal Engine Editor, we recommend a CPU and GPU that meet or exceed the **recommended specifications for your engine version**.

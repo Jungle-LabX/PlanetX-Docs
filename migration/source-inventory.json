@@ -711,7 +711,7 @@
         "categoryOrder": 8,
         "order": 43,
         "scope": "offline",
-        "headings": 9,
+        "headings": 10,
         "public": true,
         "verificationStatus": "verified",
         "translationStatus": "current"
@@ -791,7 +791,7 @@
         "categoryOrder": 9,
         "order": 48,
         "scope": "offline",
-        "headings": 4,
+        "headings": 5,
         "public": true,
         "verificationStatus": "verified",
         "translationStatus": "current"
@@ -855,7 +855,7 @@
         "categoryOrder": 11,
         "order": 52,
         "scope": "web-supplemental",
-        "headings": 13,
+        "headings": 7,
         "public": true,
         "verificationStatus": "needs-product-review",
         "translationStatus": "current"
@@ -1561,7 +1561,7 @@
         "categoryOrder": 8,
         "order": 43,
         "scope": "offline",
-        "headings": 9,
+        "headings": 10,
         "public": true,
         "verificationStatus": "verified",
         "translationStatus": "current"
@@ -1641,7 +1641,7 @@
         "categoryOrder": 9,
         "order": 48,
         "scope": "offline",
-        "headings": 4,
+        "headings": 5,
         "public": true,
         "verificationStatus": "verified",
         "translationStatus": "current"
@@ -1705,7 +1705,7 @@
         "categoryOrder": 11,
         "order": 52,
         "scope": "web-supplemental",
-        "headings": 13,
+        "headings": 7,
         "public": true,
         "verificationStatus": "needs-product-review",
         "translationStatus": "current"

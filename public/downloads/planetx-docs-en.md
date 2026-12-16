@@ -158,6 +158,8 @@ The packaged game uses the required Planet Assets together with the baked planet
 
 We built and ran Win64 projects on UE 5.7.4, 5.8.4 and 5.9.0. We reopened a PlanetX 1.0.1 sample made in UE 5.8 on both 5.8 and 5.9. Keep a copy of your project and its baked assets before upgrading. Older engine versions may be unable to open assets saved by a newer version.
 
+In 1.1.0 the cooker includes the default sphere and space background for an Environment spawned at runtime. Each of the three submitted packages loaded all 24 supplied assets and passed 47 automated checks, including three with expected warnings. The large-map and packaged travel tests used earlier development builds.
+
 ### Recommended system specifications
 
 Because PlanetX runs on top of Unreal Engine Editor, we recommend a CPU and GPU that meet or exceed the **recommended specifications for your engine version**.
@@ -4680,9 +4682,15 @@ If the editor closed in `WriteGeneratedVisualSnapshot`, look for the first bake 
 
 For a small error near a boundary, retry on 1.1.0 with the original layout and grid. One reported 2 × 2 case measured 0.015240 cm² against a limit of 0.010000 cm². If it persists, record the source number, grid, error and allowance. Keep the check enabled so actual loss or duplication can be investigated.
 
+### What we verified in 1.1.0
+
+We reproduced the first save error in **Bake in Editor** on UE 5.8.4 and confirmed that the same bake completed after the fix. When we forced a final save to fail, the report was written and no new output or temporary files remained. We did not have the original map and could not reproduce the exact access violation.
+
+On a synthetic wall matching the reported clipping error, the area difference fell from 0.015240144 to 0.000000410576 cm². We checked 10,053 synthetic inputs and two Electric Dreams maps. The checks for missing or duplicated geometry remain in place.
+
 ### Reporting a failure
 
-Remove private data and local paths. Include your UE and PlanetX versions, execution mode, presentation, quality, partition count, first failing pass and full error text. See the [1.1.0 release notes](/docs/en/version-1-1) for what we verified.
+Remove private data and local paths. Include your UE and PlanetX versions, execution mode, presentation, quality, partition count, first failing pass and full error text.
 
 ### Scan Sources is disabled
 
@@ -4786,51 +4794,47 @@ Record the reproduction World, Planet/Binding/Section IDs, asset validation, Pro
 
 ## PlanetX 1.1.0
 
-In Fab review · Win64 · Unreal Engine 5.7, 5.8 and 5.9. This update changes how PlanetX saves a bake, collects foliage and prepares the first descent.
+In Fab review · UE 5.7, 5.8, 5.9 · Win64
 
-### Should I bake again?
+### Do I need to rebake?
 
-Open a copy of your project and try the existing Planet Asset first. If its preview, ground and return trip look right, keep the bake. If you see gaps in foliage or a flat gray landscape, bake the affected section again to regenerate those files. A plugin update alone cannot restore instances that were never saved.
+**Keep sections that already look right in PlanetX 1.0.1.** In a copy of your project, open the existing Planet Asset and try landing and returning to orbit.
 
-[Upgrade checklist](/docs/en/upgrade-1-1) · [Electric Dreams measurements](/docs/en/benchmarks-1-1) · [PlanetX 1.0.1](/docs/en/version-1-0)
+If trees are missing or a landscape baked gray, rebake only the affected sections. Updating the plugin alone cannot restore data missing from a saved bake.
 
-### First bake of an External Level
+### When the first bake stops
 
-A UE 5.8.4 report helped us track down two failures in **Bake in Editor**. With a World Partition ground map, High quality, 236 sources and one output partition, the first save stopped at `PlanetAssetCommitAndSave`. On one attempt the editor then crashed while writing the failure report.
+**Saving an External Level.** A user on UE 5.8.4 reported that **Bake in Editor** stopped at the final save. PlanetX had mistaken a temporary debug actor for one the preview would save. We now skip temporary helpers that will never be saved. If you saw `ChaosDebugDrawActor`, retry on 1.1.0 with the same settings and folder.
 
-- **Unexpected actor.** The generated preview world check now skips temporary engine helpers such as `ChaosDebugDrawActor`. It still blocks unexpected actors that would be saved. You can retry the original settings without deleting the generated folder or disabling Chaos drawing.
-- **Crash while writing the report.** Rollback can reload the Planet Asset. PlanetX resolves it again before `WriteGeneratedVisualSnapshot` reads it. We reproduced the blocked editor save and tested report writing after a forced failure. We did not reproduce the exact access violation on the original project.
-- **A separate 2 × 2 clipping failure.** Intersections retain their height and source edge through clipping. PlanetX still checks for gaps, overlap and reversed triangles. On a synthetic wall matching the reported error, the area difference fell from 0.015240144 to 0.000000410576 cm². We checked 10,053 synthetic inputs and two Electric Dreams maps. The original geometry was unavailable.
+**Clipping a 2 × 2 grid.** Rounding the height of an intersection could change a triangle’s area at a partition edge. Clipping now preserves that height. Retry the original layout without moving the level into a single cell.
 
-For the exact messages and retry steps, see [Proxy Bake issues](/docs/en/proxy-bake-troubleshooting).
+**Editor crash after a failed save.** Rolling back can reload the Planet Asset. The error reporter now looks up the asset again before reading it. On cancellation or a failed save, PlanetX protects the previous output and cleans up temporary files belonging to that job.
 
-### Source selection, geometry and storage
+### Terrain and foliage
 
-- **Scan Sources** distinguishes helper components from visible content, respects explicit roles and records omissions. Inspect unfamiliar renderable components in Source Review. A new engine component may still need an adapter.
-- **PCG, ISM and HISM** use placement and parent information to keep repeated and nested instances distinct. An instance can contribute at a partition edge even if its pivot is outside. This recovered 110 missing instances in the Forest test. A separate nested Level Instance scene recovered all 32 previously missing placements.
-- **Landscape** prepares the materials used by the source components. The four Forest color textures that had baked to one neutral color contained distinct image data after regeneration.
-- **Repeated edits** can reuse unchanged instance pages. PlanetX packs transforms more tightly and checks landscape cache size and integrity. In one High bake on PCG Forest, time inside the plugin fell from 25.300 to 14.249 seconds. Peak working set rose slightly. [See the setup, output sizes and limits](/docs/en/benchmarks-1-1).
-- **Cancel or retry.** PlanetX stages output and checks which files belong to the job before cleanup. Tested failures and cancellation preserved the earlier files. If a disk write or rollback fails, keep the report and check the saved references before retrying.
+**Missing trees at section edges.** A tree could overlap a section but fall outside the bake because its pivot was beyond the edge. PlanetX now checks the bounds of ISM and HISM instances, including trees placed by PCG. It also distinguishes nested Level Instances by their parent placement.
 
-### Planet Asset Editor and PlanetX Mode
+**Gray landscapes and mismatched materials.** Baking now uses the materials assigned to the source landscape. If the surface looks right after a rebake but its edge still looks wrong, run **Apply & Build** in Preview and save to refresh the blend.
 
-- Focus a selected section with **F**. The editor distinguishes a stale link from missing files and points to repair, restore or rebake as appropriate. Restore missing referenced assets from the same revision first.
-- **Build Padding Material Preview** can recover an empty package after a failed load. Existing files and unsaved edits stay protected. **Apply & Build** tells you when the Planet Asset needs to be checked out before saving.
-- If only a generated material revision path changes, a compatible single slot can show the current proxy surface at runtime. Run **Apply & Build** and save to rebuild the boundary blend. Compare **Reduce Edge Streaks** with the default before adopting it, since it can change contrast and color.
+### Fewer steps in the editor
 
-### Orbit, Transition and Ground
+- **Find a section** — Select it in PlanetX Mode and press **F** to frame it.
+- **Check what will bake** — **Scan Sources** filters out helpers and shows why it skipped a component. Override its role in Source Review if it belongs in the bake.
+- **Retry padding** — If a failed load left an empty package, run **Build Padding Material Preview** again. If the asset is read-only, the editor prompts you to check it out before **Apply & Build**.
 
-- External Level previews start earlier with the default lead distance. Ready groups can appear while others stream in. Terrain LOD changes in stages and the handoff checks ground, proxy and rendering readiness. This also addresses a dark first ground view seen on UE 5.7. Fast approaches can still show progressive loading or long frames.
-- Multiple placements of one planet keep separate preview state. Previews follow a moved planet. If an arrival times out, use **Get Last Travel Attempt** to inspect the cause.
-- For Movie Render Queue, use the section preparation time observed in PIE as a starting point for **Engine Warm Up Count**. Check the first frame of each shot at the target quality level.
+### Landing and returning to orbit
 
-[Preparing the first approach](/docs/en/runtime-preview-budget) · [Preview and material editing](/docs/en/visual-editor) · [Known issues](/known-issues)
+Trees and terrain could appear all at once on first descent. Previews now load earlier and show each group as it becomes ready. Terrain switches between levels of detail (LODs) in stages. Leave **Preview Lead Distance** at **0 cm** for automatic preparation. Some vegetation can still appear late on fast approaches.
 
-### Engine versions and packaging
+On UE 5.7, PlanetX also checks rendering readiness to reduce dark terrain on first landing. If travel fails, **Get Last Travel Attempt** tells you why.
 
-Win64 builds were tested on UE 5.7.4, 5.8.4 and 5.9.0. Each package passed 47 automated checks, including three with expected warnings, and loaded all 24 supplied assets. The cooker requests the default sphere and space background for a runtime-spawned Environment. The large-map runs and packaged travel checks used earlier development builds.
+You can bake a World Partition map in the editor. Use a non-partitioned ground level for runtime entry.
 
-World Partition maps can supply bake input. Runtime entry into a World Partition ground level remains unsupported. Keep PCG output generated and saved before building. See [Compatibility and limitations](/docs/en/compatibility-limitations).
+### Bake time and output size
+
+PlanetX reuses unchanged instance data and writes it more efficiently. In Electric Dreams PCG Forest, bake time fell **from 25.300 to 14.249 seconds** and new files totaled **121.999 MB, down from 290.876 MB**. Peak memory use rose slightly.
+
+We ran 1.0.1 and a 1.1.0 development build once each on matching inputs. Cache and shutdown conditions differed. Results vary by project.
 
 ## Electric Dreams benchmarks
 
@@ -4896,7 +4900,7 @@ We compared the accepted input against the saved records and reopened the landsc
 | Instances in excess of the source count | 0 | 0 |
 | Distinct RGB checksums across four landscape textures | 1 | 4 |
 
-All four older textures contained a uniform neutral color. No pixels matched that neutral-color test after regeneration. Counts and checksums cannot establish that every transform, material or pixel is correct. We checked nested Level Instances separately.
+All four older textures contained a uniform neutral color. No pixels matched that neutral-color test after regeneration. Counts and checksums cannot establish that every transform, material or pixel is correct. In a separate scene with nested Level Instances, all 32 previously missing placements were saved.
 
 ### A separate first-descent test
 
@@ -4929,36 +4933,35 @@ On the ground, we counted 49,487 ISM and 64 HISM instances in each sampled frame
 
 ## Upgrading from PlanetX 1.0.1
 
-PlanetX 1.1.0 · In Fab review. Check the version offered for your engine on Fab and confirm the installed version under **Edit → Plugins** before following these steps.
+PlanetX 1.1.0 · In Fab review. Once Fab offers the update for your engine, try it in a copy of your project first.
 
-### Keep a working copy
+### Start with your existing bake
 
-1. Save and close the editor. Back up the project or record a source-control revision containing the maps, Planet Assets, proxies, generated materials and runtime visuals together.
-2. Install the matching Win64 plugin for UE 5.7, 5.8 or 5.9 in a copy of the project. Enable GeometryProcessing and PCG. Keep the original engine version for your first check where possible.
-3. Open the existing Planet Asset. Check **Preview** and run **Full Validate** in Diagnostics before changing source roles or saving new output.
+1. Close the editor. Back up the maps, Planet Assets, proxies, generated materials and runtime visuals at the same revision.
+2. Install the matching Win64 plugin. Under **Edit → Plugins**, confirm the PlanetX version and enable **GeometryProcessing** and **PCG**.
+3. Open the existing Planet Asset, check **Preview** and run **Full Validate** in Diagnostics. If landing and returning to orbit in PIE look right, keep the bake.
 
-In a UE 5.8 sample baked with 1.0.1, all 33 tracked files were preserved when tested on UE 5.8 and 5.9. We did not try to open those 5.8 assets in 5.7. Install the 5.7 plugin for a native 5.7 project. It cannot downgrade newer engine assets.
+### If the result looks different
 
-### Which action fits the symptom?
+- **Missing trees or gray terrain** — Check that PCG output was saved. Run **Scan Sources**, review exclusions and rebake just the affected section.
+- **A mismatched edge** — If the Planet Asset is read-only, check it out. In Preview, run **Build Padding Material Preview**, then **Apply & Build** and save.
+- **Missing files** — Restore the same revision first. If only a transition mesh is missing and the source still matches, use **Repair in Editor** when offered.
+- **Both commit and rollback failed** — Stop saving. Keep the log and files. Compare the Planet Asset and manifest on disk with the last working revision.
 
-| What you see | Next step |
-| --- | --- |
-| Preview, material and round trip look correct | Keep the existing bake. |
-| First External Level save stopped on `ChaosDebugDrawActor` | Retry the original grid and quality on 1.1.0. Keep the generated folder intact. |
-| Gaps along partition edges or neutral gray terrain | Check the source and saved PCG output. Run **Scan Sources**, review exclusions and bake the affected section again. |
-| A missing package or mismatched revision | Restore the matching files first, then run **Full Validate**. If only a transition mesh is missing and the source and saved information match, use **Repair in Editor** when offered. |
-| Material changed after a rebake | Check the slot in Preview. Check out the Planet Asset, run **Build Padding Material Preview**, then **Apply & Build** and save. |
-| Read-only asset or unsaved changes | Resolve checkout or save the intended edits first. Keep unrelated edits and packages intact. |
-| Commit and rollback both failed | Stop. Preserve the log and files. Compare the Planet Asset and manifest on disk with the last good revision before another write. |
+### Editor and rendering tips
 
-### Validate before replacing the original
+- Try **Reduce Edge Streaks** if you see streaks along the blend. Compare it with the default because it can also change color and contrast.
+- Placements of the same planet now keep separate previews. Move a planet and the preview follows it.
+- If the terrain appears late in a Movie Render Queue shot, use the preparation time observed in PIE as a starting point for **Engine Warm Up Count**.
+- The default **Preview Lead Distance** starts loading half an outer radius early, up to 1 km. A positive distance still overrides that setting.
 
-- Check orbit, descent, landing and return twice in PIE. Look for missing foliage, a surface color change, a stale boundary blend and delays on the first visit.
-- Start with the default **Preview Lead Distance** of 0 cm. External Level previews begin half an outer radius early, capped at 1 km. An explicit positive value takes precedence. Earlier requests can use memory sooner.
-- Check the same route in a packaged Win64 build at the target scalability level. Confirm the background, travel destination and first rendered frame. The World Partition ground-entry restriction still applies.
-- If you need to roll back, restore the original project, generated files, engine and plugin together. Keep the trial copy until you have checked the original.
+### Before replacing your project
 
-[Install the plugin](/docs/en/installation) · [Proxy Bake issues](/docs/en/proxy-bake-troubleshooting) · [1.0.1 release notes](/docs/en/version-1-0)
+Compare the first and second landings. Check the background, materials and destination in a packaged Win64 build. To roll back, restore the project, generated files, engine and plugin together.
+
+We reopened a 1.0.1 sample made on UE 5.8 in 5.8 and 5.9. Its 33 tracked files stayed intact. Use the 5.7 plugin with a native 5.7 project. It cannot downgrade assets saved in a newer engine.
+
+[Installation](/docs/en/installation) · [Proxy Bake issues](/docs/en/proxy-bake-troubleshooting) · [PlanetX 1.0.1](/docs/en/version-1-0)
 
 ## PlanetX 1.0.1
 

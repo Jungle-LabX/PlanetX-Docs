@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DocLanguage } from "@/content/docs";
 import manifest from "@/source-docs/docs-manifest.json";
-import { releaseTitle, assetRoot } from "@/content/release";
+import { release, releaseTitle, assetRoot } from "@/content/release";
 import { DocumentationDownloads } from "./DocumentationDownloads";
 import { SiteHeader } from "./SiteHeader";
 
@@ -51,9 +51,8 @@ export function DocumentationHome() {
         </header>
         <div className="editorial">
           <nav className="release-links" aria-label={ko ? "1.1.0 업데이트" : "1.1.0 update"}>
-            <Link className="arrow" href={`/docs/${language}/version-1-1#main-content`}>{ko ? "1.1.0 변경 사항" : "What’s new in 1.1.0"}</Link>
-            <Link className="arrow" href={`/docs/${language}/benchmarks-1-1#main-content`}>{ko ? "Electric Dreams 성능 측정" : "Electric Dreams benchmarks"}</Link>
-            <Link className="arrow" href={`/docs/${language}/upgrade-1-1#main-content`}>{ko ? "업그레이드 가이드" : "Upgrade guide"}</Link>
+            <Link className="arrow" href={release.href}>{ko ? "1.1.0 변경 사항과 업데이트 방법" : "What’s new in 1.1.0 and how to update"}</Link>
+            <Link className="arrow" href="/release-notes#performance">{ko ? "Electric Dreams 성능 비교" : "Electric Dreams performance"}</Link>
           </nav>
           <section className="section-grid docs-start">
             <div>

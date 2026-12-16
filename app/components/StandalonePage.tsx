@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { DocLanguage, DocRecord } from "@/content/docs";
 import { getCanonicalDocDescription, getCanonicalDocTitle } from "@/content/navigation";
+import { releaseTitle } from "@/content/release";
 import { MarkdownContent } from "./MarkdownContent";
-import { ReleaseBenchmark } from "./ReleaseBenchmark";
+import { ReleaseReader } from "./ReleaseReader";
 import { SiteHeader } from "./SiteHeader";
 
 type StandaloneKind = "known-issues" | "faq" | "release-notes" | "about";
@@ -18,41 +18,42 @@ type StandalonePageProps = {
 
 const pageCopy = {
   en: {
-    "known-issues": { eyebrow: "Product status", title: "Known Issues", intro: "Limitations and troubleshooting by plugin version." },
+    "known-issues": { eyebrow: "Support", title: "Known Issues", intro: "Find your symptom and what to try next." },
     faq: { eyebrow: "Product guidance", title: "Frequently Asked Questions", intro: "Direct answers about PlanetX scope, runtime ownership, Bake, and integration." },
     "release-notes": { eyebrow: "PlanetX updates", title: "Release Notes", intro: "PlanetX updates and previous releases." },
-    about: { eyebrow: "Independent product team", title: "About LabX", intro: "LabX builds focused tools that make ambitious Unreal Engine workflows easier to author, review, and ship." },
+    about: { eyebrow: "Independent product team", title: "About LabX", intro: "We’re the team behind PlanetX, a plugin for building planets from Unreal Engine levels." },
   },
   ko: {
-    "known-issues": { eyebrow: "제품 상태", title: "알려진 문제", intro: "제품 검토를 거친 이슈의 게시 상태와 문제 보고 준비 사항을 안내합니다." },
+    "known-issues": { eyebrow: "지원", title: "알려진 문제", intro: "발생한 증상에 따라 해결 방법을 확인하세요." },
     faq: { eyebrow: "제품 안내", title: "자주 묻는 질문", intro: "PlanetX의 범위, Runtime 책임, Bake, 통합 과정에 관한 핵심 답변을 확인하세요." },
     "release-notes": { eyebrow: "PlanetX 업데이트", title: "릴리스 노트", intro: "PlanetX 업데이트와 이전 버전 안내입니다." },
-    about: { eyebrow: "독립 개발 팀", title: "LabX 소개", intro: "LabX는 Unreal Engine의 복잡한 제작 과정을 더 쉽게 구성하고 검토하며 배포할 수 있도록 집중도 높은 도구를 만듭니다." },
+    about: { eyebrow: "독립 개발 팀", title: "LabX 소개", intro: "LabX는 언리얼 엔진에서 만든 레벨을 행성으로 연결하는 플러그인 PlanetX를 개발합니다." },
   },
 } as const;
+
+const team = [
+  { name: "Hojun Kim" },
+  { name: "HyunSeok Yang" },
+  { name: "KiHoon Kim", role: "Project Manager" },
+  { name: "MinJun Jang" },
+];
 
 const aboutCopy = {
   en: {
     productTitle: "What we are building",
-    productBody: "PlanetX connects a familiar flat Level-authoring workflow to a curved planetary representation. The plugin keeps Ground detail where it belongs and provides the data needed to hand off through Transition into Orbit.",
+    productBody: "Build a landscape in a flat level, then see it curve away beneath you as you climb into orbit. PlanetX uses a baked version of the level at a distance and keeps the original detail on the ground.",
     approachTitle: "How we work",
     approachBody: "Artists work in Unreal Editor and check each bake before integrating it. Game teams keep control of their level loading, player movement and network logic.",
     independentTitle: "Independent development",
     independentBody: "PlanetX was independently developed by LabX while participating in the Epic Project, a developer-support program of the KRAFTON JUNGLE GameTech Lab. All rights, title, and interest in the product are exclusively vested in LabX. KRAFTON was not involved in its development or distribution and assumes no responsibility or liability for consequences arising from its use.",
-    docs: "Read the documentation",
-    docsGithub: "View documentation source on GitHub",
-    sourceGithub: "View plugin source on GitHub",
   },
   ko: {
-    productTitle: "만들고 있는 것",
-    productBody: "PlanetX는 익숙한 평면 Level 제작 워크플로를 곡면 행성 표현과 연결합니다. Ground의 디테일은 그대로 유지하고, Transition을 거쳐 Orbit으로 전환하는 데 필요한 데이터를 제공합니다.",
+    productTitle: "PlanetX가 하는 일",
+    productBody: "평면 레벨로 만든 지형도 궤도에서 보면 행성의 곡면을 따라 이어집니다. 멀리서는 베이크한 지형을 보여 주고, 지표에 착륙하면 원본 레벨의 디테일을 그대로 살립니다.",
     approachTitle: "개발 원칙",
     approachBody: "아티스트는 언리얼 에디터에서 베이크 결과를 확인할 수 있습니다. 레벨 로딩, 플레이어 이동과 네트워크 구성은 프로젝트 팀이 직접 관리합니다.",
     independentTitle: "독립 개발 안내",
     independentBody: "PlanetX는 KRAFTON JUNGLE GameTech Lab의 개발자 지원 프로그램인 Epic Project 참여 기간에 LabX가 독립적으로 개발한 제품입니다. 제품에 관한 모든 권리와 소유권은 LabX에 있으며, KRAFTON은 개발 및 유통에 관여하지 않았고 제품 사용으로 발생하는 결과에 책임을 지지 않습니다.",
-    docs: "문서 보기",
-    docsGithub: "GitHub에서 문서 소스 보기",
-    sourceGithub: "GitHub에서 플러그인 소스 보기",
   },
 } as const;
 
@@ -95,23 +96,30 @@ export function StandalonePage({ kind, documents, initialLanguage = "en" }: Stan
       <SiteHeader language={language} onLanguageChange={changeLanguage} />
       <main id="main-content" tabIndex={-1}>
         <header className="standalone-hero">
-          <span className="kicker">{kind === "release-notes" ? copy.title : copy.eyebrow}</span>
+          <span className="kicker">{kind === "known-issues" ? releaseTitle(language) : kind === "release-notes" ? copy.title : copy.eyebrow}</span>
           <h1>{title}</h1>
           <p>{intro}</p>
         </header>
 
-        {kind === "release-notes" && <ReleaseBenchmark language={language} />}
         {kind === "about" ? (
           <div className="about-sections">
+            <article className="about-team">
+              <h2>{language === "ko" ? "팀원" : "The team"}</h2>
+              <ul lang="en">
+                {team.map(member => (
+                  <li key={member.name}>
+                    <span>{member.name}</span>
+                    {member.role && <span className="team-role">{member.role}</span>}
+                  </li>
+                ))}
+              </ul>
+            </article>
             <article><h2>{about.productTitle}</h2><p>{about.productBody}</p></article>
             <article><h2>{about.approachTitle}</h2><p>{about.approachBody}</p></article>
             <article className="about-sections__legal"><h2>{about.independentTitle}</h2><p>{about.independentBody}</p></article>
-            <nav className="about-actions" aria-label={language === "ko" ? "LabX 관련 링크" : "LabX links"}>
-              <Link className="button button--primary" href="/docs#main-content">{about.docs}</Link>
-              <a className="button button--text" href="https://github.com/Jungle-LabX/PlanetX-Docs" target="_blank" rel="noreferrer">{about.docsGithub} ↗</a>
-              <a className="button button--text" href="https://github.com/Jungle-LabX/PlanetX-Source" target="_blank" rel="noreferrer">{about.sourceGithub} ↗</a>
-            </nav>
           </div>
+        ) : kind === "release-notes" && document ? (
+          <ReleaseReader doc={document} standalone />
         ) : document ? (
           <section className="standalone-content" aria-label={title}>
             <MarkdownContent content={standaloneBody(document.content)} />

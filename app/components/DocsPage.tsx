@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { DocRecord } from "@/content/docs";
 import { defaultDocSlug, getAdjacentDocs, getAlternateDoc, getDocHref } from "@/content/docs";
 import { DocsSidebar } from "./DocsSidebar";
+import { ReleaseAnchors, ReleaseReader } from "./ReleaseReader";
 import { DocsToc } from "./DocsToc";
 import { MarkdownContent } from "./MarkdownContent";
 import { SiteHeader } from "./SiteHeader";
@@ -14,6 +15,12 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
   const isKorean = doc.lang === "ko";
   const title = doc.title;
   const category = doc.categoryTitle;
+  const inRelease = doc.slug === "version-1-1";
+  const returnSection = {
+    "benchmarks-1-1": "performance",
+    "upgrade-1-1": "upgrade",
+    "version-1-0": "history",
+  }[doc.slug];
 
   return (
     <div className="docs-site">
@@ -37,9 +44,13 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
 
           <header className="doc-header">
             <div className="doc-header__eyebrow">
-              {doc.slug === "version-1-0"
-                ? <Link href={release.href}>{isKorean ? "이전 버전 기록" : "Version history"}</Link>
-                : <Link href={release.href}>{releaseTitle(doc.lang)}</Link>}
+              {returnSection ? (
+                <Link href={`/release-notes#${returnSection}`}>
+                  ← {isKorean ? "릴리스 노트" : "Release notes"} · {releaseTitle(doc.lang)}
+                </Link>
+              ) : (
+                <Link href={release.href}>{inRelease ? doc.description : releaseTitle(doc.lang)}</Link>
+              )}
               {doc.verificationStatus !== "verified" && <span>{isKorean ? "제품 검토 필요" : "Product review required"}</span>}
             </div>
             <h1>{title.split(/(Same World|Level Handoff|Proxy Bake|World Partition)/g).map((part,i) =>
@@ -53,13 +64,14 @@ export function DocsPage({ doc }: { doc: DocRecord }) {
             ) : null}
           </header>
 
-          <MarkdownContent content={doc.content} />
+          {doc.slug === "upgrade-1-1" && <ReleaseAnchors doc={doc} />}
+          {inRelease ? <ReleaseReader doc={doc} /> : <MarkdownContent content={doc.content} />}
 
           <footer className="doc-footer">
-            <div className="doc-provenance">
+            {!inRelease && <div className="doc-provenance">
               <span>{isKorean ? "원본" : "Source"} <code>{doc.sourceFile}</code></span>
               <span>{isKorean ? "원문 검토일" : "Source reviewed"} {doc.lastReviewed}</span>
-            </div>
+            </div>}
             <nav className="doc-pagination" aria-label="Document pagination">
               {adjacent.previous ? (
                 <Link href={`${getDocHref(adjacent.previous.lang, adjacent.previous.slug)}#main-content`}>

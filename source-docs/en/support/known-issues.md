@@ -1,50 +1,39 @@
 # Known Issues
 
-Check the limitations that apply to your scene and the version installed in the editor.
+Check your installed version under Edit → Plugins in Unreal Editor.
 
-## Current status
+## The first bake stops in 1.0.1
 
-- **PlanetX 1.1.0 · {{releaseStatus}}** · [Changes](/docs/en/version-1-1) · [1.0.1 release notes](/docs/en/version-1-0)
-- **Report issues:** [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com)
+- **`ChaosDebugDrawActor` appears during the final save.** On UE 5.8.4 a temporary debug actor could block saving. We fixed that check in 1.1.0. Keep your generated folder and console settings intact.
+- **`Partition clipping area conservation failed` appears.** Version 1.1.0 preserves boundary heights more accurately. Retry with the original layout and grid. If it still fails, record the source number, error and allowed tolerance.
+- **The editor closes after a failed bake.** Keep the first bake error and the crash log. We updated the error reporter in 1.1.0. We could not reproduce the exact access violation reported.
 
-## First descent and existing bakes
+[Error messages and test results](/release-notes#bake)
 
-Earlier preview preparation in 1.1.0 still allows progressive foliage loading and long frames on a first visit. See the [descent measurements](/docs/en/benchmarks-1-1). After rebaking, use **Apply & Build** and save to refresh boundary blending. For ChaosDebugDrawActor or partition errors on 1.0.1, see [Proxy Bake issues](/docs/en/proxy-bake-troubleshooting).
+## A bake is missing trees or terrain color
 
-## Missing generated files
+- **The landscape looks gray or trees are missing along edges.** Rebake just the affected section in 1.1.0. If only the edge looks wrong, run **Apply & Build** in Preview and save. For complex Landscape materials, compare the result with a dedicated proxy material.
+- **PCG objects disappear during the transition.** Generate and save the PCG output before building the Transition Resource. Check that your packaged game includes it. PlanetX does not automatically generate, save or cook PCG output.
 
-If a padding preview or **Apply & Build** fails after a project move, check the first missing package in the Output Log. Verify that the proxies, generated materials and runtime visuals match the revision referenced by the Planet Asset. Keep the project intact. Renaming another revision or deleting the generated folder can break references. If you cannot recover the original files, keep a copy of the project and contact support with the log.
+## Foliage appears late or distant terrain disappears
 
-## Active issues
+- **Trees pop in on first descent.** Version 1.1.0 prepares previews earlier. Fast approaches can still show late foliage or brief stalls. Fly the same route twice and compare the first and second landings.
+- **A section disappears at a distance or on a lower quality preset.** We saw missing PCG and Landscape proxies in Electric Dreams. Compare the same view in PIE and a packaged Win64 build. Check cull distances, the runtime budget and which resources finished loading. The cause is still under investigation.
 
-### Bidirectional Representation Domain conversion
+[First descent measurements](/release-notes#performance) · [Troubleshoot travel](/docs/en/runtime-travel-troubleshooting)
 
-Changing an Actor between Ground and Orbit does not reconstruct the previous state in both directions. **Presentation Scope: Global** only keeps authored visibility across presentations; it is not coordinate, transform, loading, or state conversion.
+## A build fails after moving the project
 
-### Transition Resource Build and PCG output
+If **Build Padding Material Preview** or **Apply & Build** fails, find the first missing file in the Output Log. Restore proxies, generated materials and runtime visuals from the same revision as the Planet Asset. Renaming another folder or deleting the generated folder can break references.
 
-PCG-generated resources can be absent from a Transition Resource when the generated output is unavailable, stale, or unsaved. PlanetX does not automatically generate, save, or cook PCG output. Verify the generated resources before building and again in a packaged build.
+If both saving and rollback fail, stop saving and keep the original files and logs. [Recover missing files](/docs/en/upgrade-1-1)
 
-### Section Proxy at lower scalability presets
+## Actor visibility and padding limits
 
-Section Proxy visibility can depend on scalability, runtime budget, authored cull distance, residency, or generated-resource availability. Validate the project's target presets in PIE and packaged Win64 before relying on lower presets.
+- **Switching between Ground and Orbit does not restore the previous state.** Setting **Presentation Scope** to **Global** keeps the actor visible across presentations. Manage coordinates, transforms and loading separately.
+- **PlanetX Mode hides an actor.** Exit the mode to compare its visibility filter with your project settings.
+- **Separate islands need independent padding.** Split the sources or leave space between the islands.
 
-### Runtime distance culling with PCG and Landscape content
+## Still stuck?
 
-In the Electric Dreams reproduction, PCG- and Landscape-derived Section Proxies can stop rendering at runtime distance. The root cause must be isolated between authored culling, runtime budget, residency/loading, and generated-resource coverage before a rendering fix is released.
-
-### PlanetX Mode visibility filtering
-
-PlanetX Mode can still apply its presentation filtering in the editor. The 1.0.1 native-gizmo fallback does not add persisted user-controlled visibility filters. Exit PlanetX Mode when project-owned visibility filtering is required.
-
-### Landscape Material compatibility
-
-Complex or project-specific Landscape Material Graphs can diverge after Proxy Bake. Use and validate a dedicated proxy material where needed.
-
-### Multi-island padding
-
-Split the source or provide explicit spacing when independent island padding is required.
-
-## Before reporting
-
-Include the PlanetX and Unreal Engine versions, exact reproduction steps, whether the issue occurs in Editor, PIE, or packaged Win64, and relevant logs or diagnostics. Send the smallest safe reproduction to [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com).
+Email [jungle.labx@gmail.com](mailto:jungle.labx@gmail.com) with your PlanetX and Unreal Engine versions, where the issue occurred (Editor, PIE or packaged game), steps to reproduce it and the first error. Remove personal details and local paths from logs and screenshots.

@@ -18,6 +18,10 @@ test("server-renders the PlanetX product landing page", async () => {
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /Your level,/);
+  const feedback = html.match(/<section id="feedback"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(feedback, /mailto:jungle\.labx@gmail\.com/);
+  assert.match(feedback, /what you’d like to see/);
+  assert.match(feedback, /known-issues#main-content/);
   assert.match(html, /from orbit/);
   assert.match(html, /View on Fab/);
   assert.match(html, /Watch demo/);
@@ -102,11 +106,15 @@ test("renders standalone product information outside the documentation hierarchy
   }
   assert.match(htmlPages[0], /Frequently Asked Questions/);
   assert.match(htmlPages[1], /Known Issues/);
-  assert.match(htmlPages[1], /Bidirectional Representation Domain conversion/);
-  assert.match(htmlPages[1], /Transition Resource Build and PCG output/);
-  assert.match(htmlPages[1], /Landscape Material compatibility/);
-  assert.match(htmlPages[1], /Electric Dreams reproduction/);
-  assert.match(htmlPages[1], /PlanetX Mode visibility filtering/);
+  assert.match(htmlPages[1], /Presentation Scope/);
+  assert.match(htmlPages[1], /Transition Resource/);
+  assert.match(htmlPages[1], /Landscape materials/);
+  assert.match(htmlPages[1], /Electric Dreams/);
+  assert.match(htmlPages[1], /PlanetX Mode hides an actor/);
+  assert.match(htmlPages[1], /Separate islands need independent padding/);
+  assert.match(htmlPages[1], /Partition clipping area conservation failed/);
+  assert.match(htmlPages[1], /mailto:jungle\.labx@gmail\.com/);
+  assert.match(htmlPages[1], /release-notes#bake/);
   assert.match(htmlPages[1], /ChaosDebugDrawActor/);
   assert.match(htmlPages[2], /Release Notes/);
   assert.match(htmlPages[2], /WriteGeneratedVisualSnapshot/);
@@ -117,7 +125,12 @@ test("renders standalone product information outside the documentation hierarchy
   assert.match(history, /Global presentation/);
   assert.match(history, /August 23, 2026/);
   assert.match(htmlPages[3], /About LabX/);
-  assert.equal(htmlPages[3].includes("https://github.com/Jungle-LabX/PlanetX-Source"), true);
+  const about = htmlPages[3].match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
+  assert.doesNotMatch(about, /about-actions|github\.com|Read the documentation|<a\b/);
+  const people = [...about.matchAll(/<li><span>([^<]+)<\/span>/g)].map(match => match[1]);
+  assert.deepEqual(people, ["Hojun Kim", "HyunSeok Yang", "KiHoon Kim", "MinJun Jang"]);
+  assert.match(about, /KiHoon Kim<\/span><span class="team-role">Project Manager/);
+  assert.equal((about.match(/Project Manager/g) ?? []).length, 1);
 });
 
 test("keeps the Fab status consistent across the site and offline guides", async () => {
@@ -170,6 +183,38 @@ test("publishes scoped Electric Dreams comparisons in both languages", async () 
   }
 });
 
+test("keeps upgrade steps, bake errors, measurements and history on one page", async () => {
+  const chapters = ["upgrade", "bake", "terrain", "editor", "flight", "performance", "history"];
+  for (const path of ["/release-notes/", "/docs/en/version-1-1/", "/docs/ko/version-1-1/"]) {
+    const html = await (await render(path)).text();
+    const reader = html.slice(html.indexOf('class="release-reader"'), html.indexOf("</main>"));
+    const offsets = chapters.map(id => reader.indexOf(`id="${id}"`));
+    assert.ok(offsets.every((offset, i) => offset >= 0 && (!i || offsets[i-1] < offset)), path);
+    assert.equal((reader.match(/<details class="release-extra"/g) ?? []).length, 7);
+    assert.equal((reader.match(/class="release-chapter"/g) ?? []).length, 6);
+    assert.doesNotMatch(reader, /undefined|\{\{releaseStatus\}\}/);
+    const chaptersHtml = offsets.map((offset, i) => reader.slice(offset, offsets[i+1]));
+    assert.match(chaptersHtml[0], /Full Validate/);
+    assert.match(chaptersHtml[1], /ChaosDebugDrawActor/);
+    assert.match(chaptersHtml[1], /WriteGeneratedVisualSnapshot/);
+    assert.match(chaptersHtml[2], /Repair in Editor/);
+    assert.match(chaptersHtml[3], /Reduce Edge Streaks/);
+    assert.match(chaptersHtml[4], /5\.7\.4/);
+    assert.match(chaptersHtml[5], /13600KF/);
+    assert.match(chaptersHtml[5], /14\.249/);
+    assert.match(chaptersHtml[5], /PCGCloseRange/);
+    assert.match(chaptersHtml[6], /PlanetX 1\.0\.1/);
+    const ids = [...reader.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length);
+    if (path.startsWith("/release")) {
+      for (const id of chapters.slice(0, -1)) assert.ok(reader.includes(`href="#${id}"`));
+    } else {
+      assert.match(html, /aria-controls="docs-headings"/);
+      assert.match(html, /<details open/);
+    }
+  }
+});
+
 test("uses the canonical global navigation order", async () => {
   const html = await (await render("/")).text();
   const labels = ["Main", "Documentation", "Known Issues", "FAQ", "Release Notes", "About Us"];
@@ -196,6 +241,11 @@ test("publishes page and complete-edition documentation downloads", async () => 
   assert.equal((printHtml.match(/class="docs-print__document"/g) ?? []).length, 51);
   const printMain = printHtml.match(/<main\b[\s\S]*?<\/main>/i)?.[0] ?? "";
   assert.equal((printMain.match(/Thank you for downloading PlanetX\./g) ?? []).length, 1);
+  const printIds = [...printMain.matchAll(/ id="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(printIds).size, printIds.length);
+  assert.match(printMain, /href="#en-version-1-1"/);
+  assert.match(printMain, /href="#guide-index"/);
+  assert.doesNotMatch(printMain, /href="\/docs\/en\/installation/);
   assert.match(printHtml, /Last reviewed (?:<!-- -->)?\d{4}-\d{2}-\d{2}/);
   assert.match(englishMarkdown, /^# PlanetX Official Documentation/m);
   assert.match(koreanMarkdown, /^# PlanetX /m);
