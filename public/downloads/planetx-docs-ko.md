@@ -1,6 +1,6 @@
 # PlanetX 공식 문서
 
-Version 1.1.0 · Fab 심사 중 · 검토일 2026-12-17
+Version 1.1.0 · 출시됨 · 검토일 2026-12-17
 
 ## PlanetX 문서에 오신 것을 환영합니다!
 
@@ -145,7 +145,7 @@ PlanetX를 사용하기 전에 지원하는 Unreal Engine 버전과 플랫폼, P
 
 | 항목 | 지원 범위 |
 | --- | --- |
-| 플러그인 버전 | 1.1.0 · Fab 심사 중 |
+| 플러그인 버전 | 1.1.0 · 출시됨 |
 | Unreal Engine | 5.7, 5.8, 5.9 |
 | 지원 플랫폼 | Windows 64-bit (Win64) |
 | 필수 플러그인 | GeometryProcessing, PCG |
@@ -996,7 +996,7 @@ Orbit ↔ Ground
 
 ## 설치
 
-**PlanetX 1.1.0 · Fab 심사 중**. 먼저 Fab에 표시되는 버전과 엔진 지원 범위를 확인하세요. 이전 공개 버전인 [PlanetX 1.0.1](/docs/ko/version-1-0)은 UE 5.8용입니다. [기존 프로젝트 업그레이드](/docs/ko/upgrade-1-1)를 참고하세요.
+**PlanetX 1.1.0 · 출시됨**. 먼저 Fab에 표시되는 버전과 엔진 지원 범위를 확인하세요. 이전 공개 버전인 [PlanetX 1.0.1](/docs/ko/version-1-0)은 UE 5.8용입니다. [기존 프로젝트 업그레이드](/docs/ko/upgrade-1-1)를 참고하세요.
 
 ### 사전 조건
 
@@ -4999,7 +4999,7 @@ Memory는 runtime resource와 budget을, Resources는 수량을, Proxy는 렌더
 
 ## PlanetX 1.1.0
 
-Fab 심사 중 · UE 5.7, 5.8, 5.9 · Win64
+출시됨 · UE 5.7, 5.8, 5.9 · Win64
 
 ### 다시 베이크해야 하나요?
 
@@ -5138,7 +5138,7 @@ Epic Games의 [Electric Dreams Environment](https://www.fab.com/listings/d79688f
 
 ## PlanetX 1.0.1에서 업그레이드
 
-PlanetX 1.1.0 · Fab 심사 중. Fab에서 사용 중인 엔진에 맞는 버전이 보이면 프로젝트 사본으로 먼저 확인하세요.
+PlanetX 1.1.0 · 출시됨. Fab에서 사용 중인 언리얼 엔진 버전에 맞는 플러그인을 선택하고 프로젝트 사본에서 먼저 테스트하세요.
 
 ### 기존 베이크를 유지하면서 시작하기
 

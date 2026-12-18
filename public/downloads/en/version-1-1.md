@@ -1,6 +1,6 @@
 # PlanetX 1.1.0
 
-In Fab review · UE 5.7, 5.8, 5.9 · Win64
+Released · UE 5.7, 5.8, 5.9 · Win64
 
 ## Do I need to rebake?
 

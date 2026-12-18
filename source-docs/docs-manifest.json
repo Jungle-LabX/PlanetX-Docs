@@ -2,7 +2,7 @@
   "version": 1,
   "productVersion": "1.1.0",
   "previousVersion": "1.0.1",
-  "releaseStatus": "in-review",
+  "releaseStatus": "released",
   "statusLabels": {
     "in-review": { "en": "In Fab review", "ko": "Fab 심사 중" },
     "released": { "en": "Released", "ko": "출시됨" }

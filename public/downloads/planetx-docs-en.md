@@ -1,6 +1,6 @@
 # PlanetX Official Documentation
 
-Version 1.1.0 · In Fab review · Last reviewed 2026-12-17
+Version 1.1.0 · Released · Last reviewed 2026-12-17
 
 ## Welcome to the PlanetX Documentation!
 
@@ -147,7 +147,7 @@ Before using PlanetX, please review the supported Unreal Engine version and plat
 
 | Item | Supported range |
 | --- | --- |
-| Plugin version | 1.1.0 · In Fab review |
+| Plugin version | 1.1.0 · Released |
 | Unreal Engine | 5.7, 5.8, 5.9 |
 | Supported platforms | Windows 64-bit (Win64) |
 | Required plugins | GeometryProcessing, PCG |
@@ -937,7 +937,7 @@ You can now refine the surface and environment in **Planet Asset Editor > Previe
 
 ## Installation
 
-**PlanetX 1.1.0 · In Fab review**. Check the version and engine options currently available on Fab. The previous release, [PlanetX 1.0.1](/docs/en/version-1-0), targets UE 5.8. See [Upgrading from 1.0.1](/docs/en/upgrade-1-1).
+**PlanetX 1.1.0 · Released**. Check the version and engine options currently available on Fab. The previous release, [PlanetX 1.0.1](/docs/en/version-1-0), targets UE 5.8. See [Upgrading from 1.0.1](/docs/en/upgrade-1-1).
 
 ### Prerequisites
 
@@ -4794,7 +4794,7 @@ Record the reproduction World, Planet/Binding/Section IDs, asset validation, Pro
 
 ## PlanetX 1.1.0
 
-In Fab review · UE 5.7, 5.8, 5.9 · Win64
+Released · UE 5.7, 5.8, 5.9 · Win64
 
 ### Do I need to rebake?
 
@@ -4933,7 +4933,7 @@ On the ground, we counted 49,487 ISM and 64 HISM instances in each sampled frame
 
 ## Upgrading from PlanetX 1.0.1
 
-PlanetX 1.1.0 · In Fab review. Once Fab offers the update for your engine, try it in a copy of your project first.
+PlanetX 1.1.0 · Released. Choose the version for your Unreal Engine release on Fab and test it on a copy of your project first.
 
 ### Start with your existing bake
 

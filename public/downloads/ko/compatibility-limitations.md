@@ -6,7 +6,7 @@ PlanetX를 사용하기 전에 지원하는 Unreal Engine 버전과 플랫폼, P
 
 | 항목 | 지원 범위 |
 | --- | --- |
-| 플러그인 버전 | 1.1.0 · Fab 심사 중 |
+| 플러그인 버전 | 1.1.0 · 출시됨 |
 | Unreal Engine | 5.7, 5.8, 5.9 |
 | 지원 플랫폼 | Windows 64-bit (Win64) |
 | 필수 플러그인 | GeometryProcessing, PCG |

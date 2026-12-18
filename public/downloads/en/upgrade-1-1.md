@@ -1,6 +1,6 @@
 # Upgrading from PlanetX 1.0.1
 
-PlanetX 1.1.0 · In Fab review. Once Fab offers the update for your engine, try it in a copy of your project first.
+PlanetX 1.1.0 · Released. Choose the version for your Unreal Engine release on Fab and test it on a copy of your project first.
 
 ## Start with your existing bake
 

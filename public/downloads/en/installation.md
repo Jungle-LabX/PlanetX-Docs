@@ -1,6 +1,6 @@
 # Installation
 
-**PlanetX 1.1.0 · In Fab review**. Check the version and engine options currently available on Fab. The previous release, [PlanetX 1.0.1](/docs/en/version-1-0), targets UE 5.8. See [Upgrading from 1.0.1](/docs/en/upgrade-1-1).
+**PlanetX 1.1.0 · Released**. Check the version and engine options currently available on Fab. The previous release, [PlanetX 1.0.1](/docs/en/version-1-0), targets UE 5.8. See [Upgrading from 1.0.1](/docs/en/upgrade-1-1).
 
 ## Prerequisites
 
